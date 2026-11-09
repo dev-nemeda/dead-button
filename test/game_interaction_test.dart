@@ -448,9 +448,13 @@ void main() {
     ) async {
       tester.view.physicalSize = size;
       tester.view.devicePixelRatio = 1;
+      tester.view.padding = const FakeViewPadding(top: 24, bottom: 24);
+      tester.view.viewPadding = const FakeViewPadding(top: 24, bottom: 24);
       tester.platformDispatcher.textScaleFactorTestValue = 1.8;
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPadding);
+      addTearDown(tester.view.resetViewPadding);
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       final session = await mountGame(tester);
       await tester.tap(find.text('STARTEN'));
@@ -461,6 +465,8 @@ void main() {
       await tester.pump();
       expect(find.text('Ziel erreicht'), findsOneWidget);
       expect(tester.takeException(), isNull);
+      await tester.ensureVisible(find.text('LEVELS'));
+      await tester.pump();
       expect(find.text('LEVELS').hitTestable(), findsOneWidget);
       for (final key in [
         'primary-game-action',
@@ -468,10 +474,12 @@ void main() {
         'tool-rewind',
         'tool-reset',
       ]) {
-        expect(
-          tester.getRect(find.byKey(ValueKey(key))).bottom,
-          lessThanOrEqualTo(size.height),
-        );
+        await tester.ensureVisible(find.byKey(ValueKey(key)));
+        await tester.pump();
+        final rect = tester.getRect(find.byKey(ValueKey(key)));
+        expect(rect.height, greaterThanOrEqualTo(48));
+        expect(find.byKey(ValueKey(key)).hitTestable(), findsOneWidget);
+        expect(rect.bottom, lessThanOrEqualTo(size.height - 24));
       }
     });
   }

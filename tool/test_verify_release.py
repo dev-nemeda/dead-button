@@ -46,6 +46,19 @@ class ReleaseGateTest(unittest.TestCase):
         weakened = extra.replace('protectionLevel="signature"', 'protectionLevel="normal"')
         self.assertTrue(any('permission' in issue for issue in self.inspect(MANIFEST.replace('<application', weakened + '<application'))))
 
+    def test_bundletool_numeric_signature_level_is_accepted(self):
+        # bundletool 1.18.3 dumps this compiled value from the real release AAB.
+        name = 'dev.nemeda.deadbutton.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+        extra = f'<permission android:name="{name}" android:protectionLevel="0x00000002"/><uses-permission android:name="{name}"/>'
+        self.assertEqual(self.inspect(MANIFEST.replace('<application', extra + '<application')), [])
+
+    def test_numeric_non_signature_levels_do_not_bypass_permission_gate(self):
+        name = 'dev.nemeda.deadbutton.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+        for level in ['0x00000000', '0x00000001', '0x00000003', '0x00000012']:
+            with self.subTest(level=level):
+                extra = f'<permission android:name="{name}" android:protectionLevel="{level}"/><uses-permission android:name="{name}"/>'
+                self.assertTrue(any('permission' in issue for issue in self.inspect(MANIFEST.replace('<application', extra + '<application'))))
+
     def test_profileinstaller_receiver_requires_exact_platform_dump_guard(self):
         receiver = '<receiver android:name="androidx.profileinstaller.ProfileInstallReceiver" android:exported="true" android:permission="android.permission.DUMP"/>'
         self.assertEqual(self.inspect(MANIFEST.replace('</application>', receiver + '</application>')), [])

@@ -21,6 +21,110 @@ AppController loadController(MemoryStore store) => AppController(
 
 void main() {
   test(
+    'reopening the same level invalidates the outgoing screen token',
+    () async {
+      final controller = loadController(MemoryStore());
+      addTearDown(controller.dispose);
+      await controller.beginLevel('first_contact');
+      final oldToken = controller.runToken;
+      final oldRun = (PulseSimulation(
+        fixtureLevel(),
+      )..start()).exportSnapshot();
+      await controller.saveRun(oldRun, runToken: oldToken);
+      await controller.beginLevel('first_contact');
+      final currentRun = {...oldRun, 'tick': 9};
+      await controller.saveRun(currentRun, runToken: controller.runToken);
+      expect(await controller.saveRun(oldRun, runToken: oldToken), isFalse);
+      expect(
+        await controller.completeLevel('first_contact', runToken: oldToken),
+        isFalse,
+      );
+      expect(controller.runForLevel('first_contact'), currentRun);
+      expect(controller.progress.completed, isEmpty);
+      await controller.resetProgress();
+      expect(await controller.saveRun(oldRun, runToken: oldToken), isFalse);
+      expect(controller.runForLevel('first_contact'), isNull);
+    },
+  );
+
+  test('an outgoing level cannot overwrite the newly selected run', () async {
+    final store = MemoryStore();
+    final controller = loadController(store);
+    addTearDown(controller.dispose);
+    final oldRun = (PulseSimulation(fixtureLevel())..start()).exportSnapshot();
+    await controller.saveRun(oldRun);
+    await controller.completeLevel('first_contact');
+    await controller.beginLevel('level_02');
+    final newRun = {...oldRun, 'levelId': 'level_02', 'tick': 12};
+    await controller.saveRun(newRun);
+
+    expect(await controller.saveRun(oldRun), isFalse);
+    expect(controller.currentLevelId, 'level_02');
+    expect(controller.runForLevel('level_02'), newRun);
+    final reloaded = loadController(store);
+    addTearDown(reloaded.dispose);
+    expect(reloaded.currentLevelId, 'level_02');
+    expect(reloaded.runForLevel('level_02'), newRun);
+  });
+
+  for (final started in [false, true]) {
+    test(
+      'a completed-room replay survives reload (started: $started)',
+      () async {
+        final store = MemoryStore();
+        final controller = loadController(store);
+        addTearDown(controller.dispose);
+        await controller.completeLevel('first_contact');
+        await controller.beginLevel('first_contact');
+        final simulation = PulseSimulation(fixtureLevel());
+        if (started) {
+          simulation.start();
+          for (var tick = 0; tick < 30; tick++) {
+            simulation.step();
+          }
+        }
+        await controller.saveRun(simulation.exportSnapshot());
+        expect(controller.runForLevel('first_contact'), isNotNull);
+        final reloaded = loadController(store);
+        addTearDown(reloaded.dispose);
+        final session = GameSession(
+          level: fixtureLevel(),
+          onWon: () {},
+          onFeedback: (_) {},
+          snapshot: reloaded.runForLevel('first_contact'),
+        );
+        addTearDown(session.dispose);
+        expect(session.state.toJson(), simulation.state.toJson());
+        expect(session.suspended, started);
+        expect(reloaded.recommendedLevelId, 'first_contact');
+        expect(reloaded.progress.completed, {'first_contact'});
+        expect(reloaded.unlockedLevelIds, {'first_contact', 'level_02'});
+        await reloaded.completeLevel('first_contact');
+        expect(reloaded.runForLevel('first_contact'), isNull);
+        expect(reloaded.progress.completed, {'first_contact'});
+      },
+    );
+  }
+
+  for (final status in ['won', 'lost']) {
+    test('terminal $status snapshots never become resumable replays', () async {
+      final store = MemoryStore();
+      final repository = AppRepository(store)..load();
+      await repository.save(
+        const AppSettings(),
+        {'first_contact'},
+        unlocked: {'first_contact', 'level_02'},
+        activeRun: {'levelId': 'first_contact', 'status': status},
+      );
+      final controller = loadController(store);
+      addTearDown(controller.dispose);
+      expect(controller.runForLevel('first_contact'), isNull);
+      expect(controller.recommendedLevelId, 'level_02');
+      expect(controller.progress.completed, {'first_contact'});
+    });
+  }
+
+  test(
     'resume affordance notifies on a new run but not each checkpoint',
     () async {
       final controller = loadController(MemoryStore());

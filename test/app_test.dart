@@ -4,10 +4,12 @@ import 'dart:io';
 import 'package:dead_button/app/app_controller.dart';
 import 'package:dead_button/app/dead_button_app.dart';
 import 'package:dead_button/audio/feedback_service.dart';
+import 'package:dead_button/game/engine/dead_button_game.dart';
 import 'package:dead_button/levels/level_catalog.dart';
 import 'package:dead_button/game/simulation/pulse_simulation.dart';
 import 'package:dead_button/settings/app_settings.dart';
 import 'package:dead_button/storage/app_repository.dart';
+import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -33,6 +35,64 @@ AppController screenController(LevelCatalog catalog, [MemoryStore? store]) =>
     );
 
 void main() {
+  testWidgets('WEITER retains the next run after the old route is disposed', (
+    tester,
+  ) async {
+    final catalog = screenCatalog();
+    final store = MemoryStore();
+    final controller = screenController(catalog, store);
+    addTearDown(controller.dispose);
+    await tester.pumpWidget(
+      DeadButtonApp(
+        controller: controller,
+        level: catalog.levels.first,
+        catalog: catalog,
+      ),
+    );
+    await tester.tap(find.text('SPIELEN'));
+    await settleRoute(tester);
+    final firstGame = tester
+        .widget<GameWidget<DeadButtonGame>>(
+          find.byType(GameWidget<DeadButtonGame>),
+        )
+        .game!;
+    firstGame.pauseEngine();
+    final firstSession = firstGame.session..startOrResume();
+    for (final action in catalog.levels.first.solution!.actions) {
+      firstSession.simulation.schedule(action);
+    }
+    firstSession.advance(catalog.levels.first.solution!.maxTicks / 60);
+    await tester.pump();
+    expect(firstSession.state.status, SimulationStatus.won);
+    await tester.tap(find.text('WEITER'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 16));
+    final nextGame = tester
+        .widget<GameWidget<DeadButtonGame>>(
+          find.byWidgetPredicate(
+            (widget) =>
+                widget is GameWidget<DeadButtonGame> &&
+                widget.game!.session.simulation.level.id ==
+                    catalog.levels[1].id,
+          ),
+        )
+        .game!;
+    nextGame.pauseEngine();
+    final nextSession = nextGame.session..startOrResume();
+    nextSession.advance(0.1);
+    nextSession.checkpoint();
+    final nextTick = nextSession.state.tick;
+    await settleRoute(tester);
+    await controller.retrySave();
+    expect(controller.currentLevelId, catalog.levels[1].id);
+    expect(controller.runForLevel(catalog.levels[1].id)?['tick'], nextTick);
+    final reloaded = screenController(catalog, store);
+    addTearDown(reloaded.dispose);
+    expect(reloaded.currentLevelId, catalog.levels[1].id);
+    expect(reloaded.runForLevel(catalog.levels[1].id)?['tick'], nextTick);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets(
     'campaign shows every chapter with only the first room unlocked',
     (tester) async {

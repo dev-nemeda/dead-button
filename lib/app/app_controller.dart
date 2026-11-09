@@ -34,7 +34,8 @@ final class AppController extends ChangeNotifier {
     _activeRun = loaded.activeRun;
     if (_activeRun != null &&
         (!_unlocked.contains(_activeRun!['levelId']) ||
-            _completed.contains(_activeRun!['levelId']))) {
+            _activeRun!['levelId'] != _currentLevelId ||
+            !['ready', 'running'].contains(_activeRun!['status']))) {
       _activeRun = null;
     }
     loadNotice = loaded.notice;
@@ -51,9 +52,13 @@ final class AppController extends ChangeNotifier {
   String? loadNotice, saveError;
   Future<void> _writes = Future.value();
   bool _disposed = false;
+  int _runToken = 0;
 
   AppSettings get settings => _settings;
   String get currentLevelId => _currentLevelId;
+
+  /// Identifies the screen that owns checkpoints, including same-level replays.
+  int get runToken => _runToken;
   Set<String> get unlockedLevelIds => Set.unmodifiable(_unlocked);
   LevelProgress get progress =>
       LevelProgress(Set.unmodifiable(_completed), unlocked: unlockedLevelIds);
@@ -88,6 +93,7 @@ final class AppController extends ChangeNotifier {
     if (!_unlocked.contains(id) || !levelOrder.contains(id)) {
       throw ArgumentError('Level is locked.');
     }
+    _runToken++;
     _currentLevelId = id;
     if (_activeRun?['levelId'] != id) {
       _activeRun = null;
@@ -95,37 +101,44 @@ final class AppController extends ChangeNotifier {
     return _save(forceNotify: true);
   }
 
-  Future<bool> saveRun(Map<String, Object?> snapshot) {
+  Future<bool> saveRun(Map<String, Object?> snapshot, {int? runToken}) {
     final id = snapshot['levelId'];
-    if (id is! String || !_unlocked.contains(id)) return Future.value(false);
+    if (_disposed ||
+        id is! String ||
+        id != _currentLevelId ||
+        !_unlocked.contains(id) ||
+        (runToken != null && runToken != _runToken)) {
+      return Future.value(false);
+    }
     final previousRunId = _activeRun?['levelId'];
-    final previousLevelId = _currentLevelId;
-    _currentLevelId = id;
-    _activeRun =
-        !_completed.contains(id) &&
-            ['ready', 'running'].contains(snapshot['status'])
+    _activeRun = ['ready', 'running'].contains(snapshot['status'])
         ? Map<String, dynamic>.from(snapshot)
         : null;
     // No synchronous notify here: this callback also runs during route disposal.
-    return _save(
-      forceNotify:
-          previousRunId != _activeRun?['levelId'] || previousLevelId != id,
-    );
+    return _save(forceNotify: previousRunId != _activeRun?['levelId']);
   }
 
-  Future<bool> completeLevel(String id) {
+  Future<bool> completeLevel(String id, {int? runToken}) {
+    if (_disposed || (runToken != null && runToken != _runToken)) {
+      return Future.value(false);
+    }
     if (!_unlocked.contains(id)) {
       throw ArgumentError('Cannot complete a locked level.');
     }
-    if (!_completed.add(id)) return _writes.then((_) => saveError == null);
+    final newlyCompleted = _completed.add(id);
+    final clearedRun = _activeRun?['levelId'] == id;
+    if (!newlyCompleted && !clearedRun) {
+      return _writes.then((_) => saveError == null);
+    }
     final next = levelOrder.indexOf(id) + 1;
     if (next < levelOrder.length) _unlocked.add(levelOrder[next]);
-    if (_activeRun?['levelId'] == id) _activeRun = null;
+    if (clearedRun) _activeRun = null;
     _notify();
     return _save();
   }
 
   Future<bool> resetProgress() {
+    _runToken++;
     _completed.clear();
     _unlocked = {levelOrder.first};
     _currentLevelId = levelOrder.first;

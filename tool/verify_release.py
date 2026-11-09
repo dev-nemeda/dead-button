@@ -19,6 +19,8 @@ MINIMUM_TARGET = 36  # Official requirement checked on 2026-11-09.
 LAUNCHER = "dev.nemeda.deadbutton.MainActivity"
 FALSE_VALUES = {"false", "0", "0x0"}
 ALLOWED_PERMISSIONS = {"android.permission.VIBRATE"}
+# The merge XML uses the enum name; bundletool dumps PROTECTION_SIGNATURE as hex.
+SIGNATURE_LEVELS = {"signature", "0x00000002"}
 
 
 def inspect_manifest(path, application_id=None, *, require_sdk=True, version="1.0.0", version_code=100):
@@ -59,7 +61,7 @@ def inspect_manifest(path, application_id=None, *, require_sdk=True, version="1.
     )
     declared_internal = any(
         node.get(ANDROID + "name") == internal_receiver_permission
-        and node.get(ANDROID + "protectionLevel") == "signature"
+        and node.get(ANDROID + "protectionLevel") in SIGNATURE_LEVELS
         for node in manifest.findall("permission")
     )
     for permission in manifest:

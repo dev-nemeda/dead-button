@@ -55,11 +55,15 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    final runToken = widget.controller.runToken;
     _session = GameSession(
       level: widget.level,
       snapshot: widget.controller.runForLevel(widget.level.id),
-      onSnapshot: (snapshot) => unawaited(widget.controller.saveRun(snapshot)),
-      onWon: () => unawaited(widget.controller.completeLevel(widget.level.id)),
+      onSnapshot: (snapshot) =>
+          unawaited(widget.controller.saveRun(snapshot, runToken: runToken)),
+      onWon: () => unawaited(
+        widget.controller.completeLevel(widget.level.id, runToken: runToken),
+      ),
       onFeedback: (event) => unawaited(widget.controller.feedback.emit(event)),
     );
     _changes = Listenable.merge([_session, widget.controller]);
@@ -227,7 +231,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                           Expanded(child: stage),
                           SizedBox(
                             width: math.min(360, constraints.maxWidth * 0.60),
-                            child: controls,
+                            child: SingleChildScrollView(child: controls),
                           ),
                         ],
                       ),
