@@ -17,3 +17,5 @@ android/key.properties
 .superpowers/
 .impeccable/review/
 *.log
+__pycache__/
+*.pyc

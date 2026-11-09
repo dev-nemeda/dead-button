@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "first_contact",
+  "title": "Erstkontakt",
+  "source": "authored",
+  "seed": null,
+  "generatorVersion": null,
+  "width": 1000,
+  "height": 620,
+  "pulseRadius": 12,
+  "pulseSpeed": 4,
+  "path": [[120, 450], [320, 450], [320, 250], [820, 250], [820, 150], [900, 150]],
+  "barrier": {
+    "x": 560,
+    "width": 28,
+    "height": 180,
+    "minY": 150,
+    "maxY": 470,
+    "halfPeriodTicks": 100
+  }
+}
