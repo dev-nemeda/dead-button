@@ -1,4 +1,11 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:dead_button/app/app_controller.dart';
 import 'package:dead_button/app/dead_button_app.dart';
+import 'package:dead_button/audio/feedback_service.dart';
+import 'package:dead_button/levels/level_catalog.dart';
+import 'package:dead_button/game/simulation/pulse_simulation.dart';
 import 'package:dead_button/settings/app_settings.dart';
 import 'package:dead_button/storage/app_repository.dart';
 import 'package:flutter/material.dart';
@@ -13,60 +20,79 @@ Future<void> settleRoute(WidgetTester tester) async {
   await tester.pump();
 }
 
+LevelCatalog screenCatalog() => LevelCatalog.fromJson(
+  jsonDecode(File('assets/levels/campaign.json').readAsStringSync())
+      as Map<String, dynamic>,
+);
+
+AppController screenController(LevelCatalog catalog, [MemoryStore? store]) =>
+    AppController(
+      AppRepository(store ?? MemoryStore()),
+      FeedbackService(null),
+      levelOrder: catalog.ids,
+    );
+
 void main() {
-  testWidgets('home routes to levels, settings and the playable scene', (
+  testWidgets(
+    'campaign shows every chapter with only the first room unlocked',
+    (tester) async {
+      final catalog = screenCatalog();
+      final controller = screenController(catalog);
+      addTearDown(controller.dispose);
+      await tester.pumpWidget(
+        DeadButtonApp(
+          controller: controller,
+          level: catalog.levels.first,
+          catalog: catalog,
+        ),
+      );
+      await tester.ensureVisible(find.text('LEVELS'));
+      await tester.tap(find.text('LEVELS'));
+      await settleRoute(tester);
+      for (final chapter in LevelCatalog.chapters.indexed) {
+        expect(find.text('${chapter.$1 + 1} · ${chapter.$2}'), findsOneWidget);
+      }
+      for (final level in catalog.levels) {
+        expect(find.byKey(ValueKey('level-${level.id}')), findsOneWidget);
+      }
+      expect(find.text('Gesperrt'), findsNWidgets(19));
+      await tester.ensureVisible(find.text(catalog.levels[1].title));
+      await tester.tap(find.text(catalog.levels[1].title));
+      await settleRoute(tester);
+      expect(find.text('STARTEN'), findsNothing);
+    },
+  );
+
+  testWidgets('completion persists and unlocks exactly the next room', (
     tester,
   ) async {
-    final controller = fixtureController();
+    final catalog = screenCatalog();
+    final store = MemoryStore();
+    final before = screenController(catalog, store);
+    await before.completeLevel(catalog.levels.first.id);
+    before.dispose();
+    final controller = screenController(catalog, store);
     addTearDown(controller.dispose);
     await tester.pumpWidget(
-      DeadButtonApp(controller: controller, level: fixtureLevel()),
+      DeadButtonApp(
+        controller: controller,
+        level: catalog.levels.first,
+        catalog: catalog,
+      ),
     );
-    expect(find.text('DEAD BUTTON'), findsOneWidget);
-    expect(find.text('THE UI IS THE GAME.'), findsOneWidget);
     await tester.ensureVisible(find.text('LEVELS'));
     await tester.tap(find.text('LEVELS'));
     await settleRoute(tester);
-    expect(find.text('Erstkontakt'), findsOneWidget);
-    expect(find.text('Gesperrt · Phase 2'), findsNWidgets(2));
-    final lockedCard = find.ancestor(
-      of: find.text('Zeitversatz'),
-      matching: find.byType(Card),
-    );
-    expect(
-      find.descendant(of: lockedCard, matching: find.byType(InkWell)),
-      findsOneWidget,
-    );
-    await tester.tap(find.text('Zeitversatz'));
+    expect(find.text('Abgeschlossen'), findsOneWidget);
+    expect(find.text('Gesperrt'), findsNWidgets(18));
+    await tester.ensureVisible(find.text(catalog.levels[1].title));
+    await tester.tap(find.text(catalog.levels[1].title));
     await settleRoute(tester);
-    expect(find.text('Dein Timing. Dein Weg.'), findsOneWidget);
-    await tester.tap(find.byType(BackButton));
-    await settleRoute(tester);
-    await tester.ensureVisible(find.text('EINSTELLUNGEN'));
-    await tester.tap(find.text('EINSTELLUNGEN'));
-    await settleRoute(tester);
-    expect(find.text('Musik'), findsOneWidget);
-    await tester.tap(find.byType(BackButton));
-    await settleRoute(tester);
-    await tester.ensureVisible(find.text('SPIELEN'));
-    await tester.tap(find.text('SPIELEN'));
-    await settleRoute(tester);
+    expect(find.textContaining(catalog.levels[1].title), findsOneWidget);
     expect(find.text('STARTEN'), findsOneWidget);
-    expect(find.byTooltip('Neustart'), findsOneWidget);
-    await tester.tap(find.byTooltip('Spielanleitung'));
-    await settleRoute(tester);
-    expect(find.text('Mach Platz für PULSE.'), findsOneWidget);
-    await tester.tap(find.text('VERSTANDEN'));
-    await settleRoute(tester);
-    await tester.tap(find.text('STARTEN'));
-    await tester.pump();
-    expect(find.text('PAUSE'), findsOneWidget);
-    expect(tester.takeException(), isNull);
   });
 
-  testWidgets('settings controls update theme and persist every flag', (
-    tester,
-  ) async {
+  testWidgets('settings persist flags and tap-only controls', (tester) async {
     final store = MemoryStore();
     final controller = fixtureController(store);
     addTearDown(controller.dispose);
@@ -84,6 +110,11 @@ void main() {
       tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode,
       ThemeMode.light,
     );
+    await tester.ensureVisible(find.byType(DropdownButtonFormField<InputMode>));
+    await tester.tap(find.byType(DropdownButtonFormField<InputMode>));
+    await settleRoute(tester);
+    await tester.tap(find.text('Nur Tippen').last);
+    await settleRoute(tester);
     for (final label in [
       'Musik',
       'Soundeffekte',
@@ -100,36 +131,86 @@ void main() {
     expect(settings.soundEffects, isFalse);
     expect(settings.haptics, isFalse);
     expect(settings.reduceMotion, isTrue);
-    final currentRoute = ModalRoute.of(tester.element(find.text('Musik')))!;
-    expect(currentRoute.transitionDuration, Duration.zero);
+    expect(settings.inputMode, InputMode.tapOnly);
+    final route = ModalRoute.of(tester.element(find.text('Musik')))!;
+    expect(route.transitionDuration, Duration.zero);
   });
 
-  testWidgets(
-    'a locally completed level is shown as completed after reloading',
-    (tester) async {
-      final store = MemoryStore();
-      final before = fixtureController(store);
-      await before.completeLevel('first_contact');
-      before.dispose();
-      final reloaded = fixtureController(store);
-      addTearDown(reloaded.dispose);
-      await tester.pumpWidget(
-        DeadButtonApp(controller: reloaded, level: fixtureLevel()),
-      );
-      await tester.ensureVisible(find.text('LEVELS'));
-      await tester.tap(find.text('LEVELS'));
-      await settleRoute(tester);
-      expect(find.text('Abgeschlossen'), findsOneWidget);
-      expect(find.text('Gesperrt · Phase 2'), findsNWidgets(2));
-    },
-  );
+  testWidgets('reset is confirmed and privacy is available offline', (
+    tester,
+  ) async {
+    final catalog = screenCatalog();
+    final controller = screenController(catalog);
+    await controller.completeLevel(catalog.levels.first.id);
+    addTearDown(controller.dispose);
+    await tester.pumpWidget(
+      DeadButtonApp(
+        controller: controller,
+        level: catalog.levels.first,
+        catalog: catalog,
+      ),
+    );
+    await tester.ensureVisible(find.text('EINSTELLUNGEN'));
+    await tester.tap(find.text('EINSTELLUNGEN'));
+    await settleRoute(tester);
+    await tester.ensureVisible(find.text('SPIELSTAND ZURÜCKSETZEN'));
+    await tester.tap(find.text('SPIELSTAND ZURÜCKSETZEN'));
+    await settleRoute(tester);
+    expect(find.byType(AlertDialog), findsOneWidget);
+    await tester.tap(find.text('ABBRECHEN'));
+    await settleRoute(tester);
+    expect(controller.progress.completed, contains(catalog.levels.first.id));
+    await tester.tap(find.text('SPIELSTAND ZURÜCKSETZEN'));
+    await settleRoute(tester);
+    await tester.tap(find.text('ZURÜCKSETZEN'));
+    await settleRoute(tester);
+    expect(controller.progress.completed, isEmpty);
+    expect(controller.unlockedLevelIds, {catalog.levels.first.id});
+    await tester.ensureVisible(find.text('Datenschutz'));
+    await tester.tap(find.text('Datenschutz'));
+    await settleRoute(tester);
+    expect(
+      find.textContaining('Keine Daten werden übertragen'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('App-Daten'), findsOneWidget);
+    expect(find.text('DEAD BUTTON · 1.0.0'), findsOneWidget);
+  });
+
+  testWidgets('home resumes a saved run without advancing hidden time', (
+    tester,
+  ) async {
+    final catalog = screenCatalog();
+    final controller = screenController(catalog);
+    addTearDown(controller.dispose);
+    final simulation = PulseSimulation(catalog.levels.first)..start();
+    for (var i = 0; i < 10; i++) {
+      simulation.step();
+    }
+    await controller.saveRun(simulation.exportSnapshot());
+    await tester.pumpWidget(
+      DeadButtonApp(
+        controller: controller,
+        level: catalog.levels.first,
+        catalog: catalog,
+      ),
+    );
+    expect(find.text('FORTSETZEN'), findsOneWidget);
+    await tester.ensureVisible(find.text('FORTSETZEN'));
+    await tester.tap(find.text('FORTSETZEN'));
+    await settleRoute(tester);
+    expect(find.text('Spiel pausiert'), findsOneWidget);
+    final before = controller.runForLevel(catalog.levels.first.id)!['tick'];
+    await tester.pump(const Duration(seconds: 3));
+    expect(controller.runForLevel(catalog.levels.first.id)!['tick'], before);
+  });
 
   for (final size in [
     const Size(320, 568),
     const Size(568, 320),
     const Size(1200, 800),
   ]) {
-    testWidgets('all screens remain usable at $size with large text', (
+    testWidgets('native screens stay usable at $size with 1.8 text', (
       tester,
     ) async {
       tester.view.physicalSize = size;
@@ -138,18 +219,17 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-      final controller = fixtureController();
+      final catalog = screenCatalog();
+      final controller = screenController(catalog);
       await controller.updateSettings(
         controller.settings.copyWith(reduceMotion: true),
       );
       addTearDown(controller.dispose);
       await tester.pumpWidget(
-        MediaQuery(
-          data: MediaQueryData(
-            size: size,
-            textScaler: const TextScaler.linear(1.8),
-          ),
-          child: DeadButtonApp(controller: controller, level: fixtureLevel()),
+        DeadButtonApp(
+          controller: controller,
+          level: catalog.levels.first,
+          catalog: catalog,
         ),
       );
       for (final route in ['LEVELS', 'EINSTELLUNGEN', 'SPIELEN']) {
@@ -163,15 +243,22 @@ void main() {
           final scene = tester.getRect(
             find.byKey(const ValueKey('game-scene')),
           );
-          final pause = tester.getRect(
-            find.byKey(const ValueKey('primary-game-action')),
-          );
           expect(scene.height, greaterThan(48));
           expect(scene.top, greaterThanOrEqualTo(0));
           expect(scene.bottom, lessThanOrEqualTo(size.height));
-          expect(pause.bottom, lessThanOrEqualTo(size.height));
-          expect(scene.overlaps(pause), isFalse);
-          expect(find.text('PAUSE').hitTestable(), findsOneWidget);
+          for (final key in [
+            'primary-game-action',
+            'tool-pause',
+            'tool-rewind',
+            'tool-reset',
+          ]) {
+            final finder = find.byKey(ValueKey(key));
+            final rect = tester.getRect(finder);
+            expect(rect.bottom, lessThanOrEqualTo(size.height));
+            expect(rect.width, greaterThanOrEqualTo(48));
+            expect(rect.height, greaterThanOrEqualTo(48));
+            expect(scene.overlaps(rect), isFalse);
+          }
         }
         await tester.tap(find.byType(BackButton));
         await settleRoute(tester);

@@ -29,9 +29,21 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
+      - run: dart format --output=none --set-exit-if-changed lib test
       - run: flutter analyze
       - run: flutter test --coverage
+      - run: python3 -m unittest discover -s tool -p 'test_*.py'
+      - run: python3 tool/verify_release.py
       - run: flutter build apk --debug
+      - name: Build unsigned release bundle
+        run: flutter build appbundle --release
+      - name: Verify actual release manifest and unsigned bundle
+        run: >-
+          python3 tool/verify_release.py
+          --merged-manifest build/app/intermediates/merged_manifests/release/processReleaseManifest/AndroidManifest.xml
+          --aab build/app/outputs/bundle/release/app-release.aab
+      - name: Check static 16KB native segment alignment
+        run: python3 tool/check_elf_alignment.py build/app/outputs/bundle/release/app-release.aab
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -41,3 +53,5 @@ jobs:
             coverage/lcov.info
             pubspec.lock
             build/app/outputs/flutter-apk/app-debug.apk
+            build/app/outputs/bundle/release/app-release.aab
+            build/app/intermediates/merged_manifests/release/processReleaseManifest/AndroidManifest.xml

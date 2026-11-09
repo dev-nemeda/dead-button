@@ -1,6 +1,5 @@
-import 'dart:math' as math;
-
 import '../game/objects/geometry.dart';
+import '../game/tools/tool_command.dart';
 
 enum LevelSource { authored, generated }
 
@@ -58,13 +57,23 @@ final class LevelDefinition {
     required this.pulseSpeed,
     required List<WorldPoint> path,
     required this.barrier,
+    required List<ObjectDefinition> objects,
+    required Map<GameTool, int> tools,
+    this.number = 1,
+    this.chapter = 1,
+    this.intro = '',
+    this.challenge = '',
+    this.solution,
     this.seed,
     this.generatorVersion,
-  }) : path = List.unmodifiable(path);
+  }) : path = List.unmodifiable(path),
+       objects = List.unmodifiable(objects),
+       tools = Map.unmodifiable(tools);
 
   factory LevelDefinition.fromJson(Map<String, dynamic> json) {
     try {
-      if (json['schemaVersion'] != 1) {
+      final version = json['schemaVersion'];
+      if (version != 1 && version != 2) {
         throw const FormatException('Unsupported level schema.');
       }
       final rawPath = json['path'] as List<dynamic>;
@@ -73,25 +82,63 @@ final class LevelDefinition {
         if (xy.length != 2) throw const FormatException('Invalid point.');
         return WorldPoint(xy[0] as int, xy[1] as int);
       }).toList();
-      final b = json['barrier'] as Map<String, dynamic>;
+      final List<ObjectDefinition> objects;
+      if (version == 1) {
+        final b = json['barrier'] as Map<String, dynamic>;
+        objects = [
+          ObjectDefinition.fromJson({
+            'id': 'b1',
+            'label': 'A',
+            'axis': 'vertical',
+            'fixed': b['x'],
+            'min': b['minY'],
+            'max': b['maxY'],
+            'width': b['width'],
+            'height': b['height'],
+            'halfPeriodTicks': b['halfPeriodTicks'],
+            'allowedTools': ['pause', 'rewind', 'reset'],
+          }),
+        ];
+      } else {
+        objects = (json['objects'] as List<dynamic>)
+            .map((e) => ObjectDefinition.fromJson(e as Map<String, dynamic>))
+            .toList();
+      }
+      if (objects.isEmpty) throw const FormatException('No objects.');
+      final first = objects.first;
+      final rawTools = version == 1
+          ? <String, dynamic>{'pause': 2}
+          : json['tools'] as Map<String, dynamic>;
       final level = LevelDefinition._(
         id: json['id'] as String,
         title: json['title'] as String,
         source: LevelSource.values.byName(json['source'] as String),
         seed: json['seed'] as int?,
         generatorVersion: json['generatorVersion'] as String?,
+        number: json['number'] as int? ?? 1,
+        chapter: json['chapter'] as int? ?? 1,
+        intro: json['intro'] as String? ?? '',
+        challenge: json['challenge'] as String? ?? '',
         width: json['width'] as int,
         height: json['height'] as int,
         pulseRadius: json['pulseRadius'] as int,
         pulseSpeed: json['pulseSpeed'] as int,
         path: path,
+        objects: objects,
+        tools: {
+          for (final tool in GameTool.values)
+            tool: rawTools[tool.name] as int? ?? 0,
+        },
+        solution: json['solution'] == null
+            ? null
+            : LevelSolution.fromJson(json['solution'] as Map<String, dynamic>),
         barrier: BarrierDefinition(
-          x: b['x'] as int,
-          width: b['width'] as int,
-          height: b['height'] as int,
-          minY: b['minY'] as int,
-          maxY: b['maxY'] as int,
-          halfPeriodTicks: b['halfPeriodTicks'] as int,
+          x: first.fixed,
+          width: first.width,
+          height: first.height,
+          minY: first.min,
+          maxY: first.max,
+          halfPeriodTicks: first.halfPeriodTicks,
         ),
       );
       level._validate();
@@ -114,6 +161,13 @@ final class LevelDefinition {
   final int pulseSpeed;
   final List<WorldPoint> path;
   final BarrierDefinition barrier;
+  final List<ObjectDefinition> objects;
+  final Map<GameTool, int> tools;
+  final int number;
+  final int chapter;
+  final String intro;
+  final String challenge;
+  final LevelSolution? solution;
 
   int get totalDistance {
     var distance = 0;
@@ -192,22 +246,41 @@ final class LevelDefinition {
         }
       }
     }
-    final b = barrier;
-    if (b.width <= 0 ||
-        b.height <= 0 ||
-        b.halfPeriodTicks <= 0 ||
-        b.minY >= b.maxY ||
-        b.x - b.width / 2 < 0 ||
-        b.x + b.width / 2 > width ||
-        b.minY - b.height / 2 < 0 ||
-        b.maxY + b.height / 2 > height ||
-        totalDistance < math.max(1, pulseSpeed)) {
-      throw const FormatException('Invalid moving barrier.');
+    if (objects.map((o) => o.id).toSet().length != objects.length ||
+        tools.values.any((count) => count < 0) ||
+        number < 1 ||
+        chapter < 1) {
+      throw const FormatException('Invalid object identities or budgets.');
+    }
+    for (final o in objects) {
+      if (o.id.isEmpty ||
+          o.label.isEmpty ||
+          o.width <= 0 ||
+          o.height <= 0 ||
+          o.halfPeriodTicks <= 0 ||
+          o.min >= o.max ||
+          o.initialPhase < 0 ||
+          o.initialPhase >= o.halfPeriodTicks * 2 ||
+          o.startAfterDistance < 0 ||
+          o.startAfterDistance > totalDistance ||
+          o.allowedTools.isEmpty) {
+        throw const FormatException('Invalid moving object.');
+      }
+      for (final tick in [
+        0,
+        o.halfPeriodTicks - o.initialPhase,
+        o.halfPeriodTicks * 2 - o.initialPhase,
+      ]) {
+        final r = o.rectAtTick(tick);
+        if (r.left < 0 || r.top < 0 || r.right > width || r.bottom > height) {
+          throw const FormatException('Object leaves the room.');
+        }
+      }
     }
   }
 
   Map<String, Object?> toJson() => {
-    'schemaVersion': 1,
+    'schemaVersion': 2,
     'id': id,
     'title': title,
     'source': source.name,
@@ -218,6 +291,104 @@ final class LevelDefinition {
     'pulseRadius': pulseRadius,
     'pulseSpeed': pulseSpeed,
     'path': path.map((p) => [p.x, p.y]).toList(),
-    'barrier': barrier.toJson(),
+    'number': number,
+    'chapter': chapter,
+    'intro': intro,
+    'challenge': challenge,
+    'objects': objects.map((o) => o.toJson()).toList(),
+    'tools': {for (final e in tools.entries) e.key.name: e.value},
+    if (solution != null) 'solution': solution!.toJson(),
+  };
+}
+
+enum MotionAxis { vertical, horizontal }
+
+final class ObjectDefinition {
+  ObjectDefinition.fromJson(Map<String, dynamic> json)
+    : id = json['id'] as String,
+      label = json['label'] as String,
+      axis = MotionAxis.values.byName(json['axis'] as String),
+      fixed = json['fixed'] as int,
+      min = json['min'] as int,
+      max = json['max'] as int,
+      width = json['width'] as int,
+      height = json['height'] as int,
+      halfPeriodTicks = json['halfPeriodTicks'] as int,
+      initialPhase = json['initialPhase'] as int? ?? 0,
+      startAfterDistance = json['startAfterDistance'] as int? ?? 0,
+      allowedTools = Set.unmodifiable(
+        (json['allowedTools'] as List<dynamic>).map(
+          (e) => GameTool.values.byName(e as String),
+        ),
+      );
+
+  final String id, label;
+  final MotionAxis axis;
+  final int fixed,
+      min,
+      max,
+      width,
+      height,
+      halfPeriodTicks,
+      initialPhase,
+      startAfterDistance;
+  final Set<GameTool> allowedTools;
+
+  int phaseAtTick(int tick) => (initialPhase + tick) % (halfPeriodTicks * 2);
+  int directionAtTick(int tick) => phaseAtTick(tick) < halfPeriodTicks ? 1 : -1;
+  int centerAtTick(int tick) {
+    final p = phaseAtTick(tick);
+    final leg = p <= halfPeriodTicks ? p : halfPeriodTicks * 2 - p;
+    return min + (max - min) * leg ~/ halfPeriodTicks;
+  }
+
+  WorldPoint positionAtTick(int tick) => axis == MotionAxis.vertical
+      ? WorldPoint(fixed, centerAtTick(tick))
+      : WorldPoint(centerAtTick(tick), fixed);
+  WorldRect rectAtTick(int tick) {
+    final p = positionAtTick(tick);
+    return WorldRect(
+      left: p.x - width / 2,
+      top: p.y - height / 2,
+      width: width.toDouble(),
+      height: height.toDouble(),
+    );
+  }
+
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'label': label,
+    'axis': axis.name,
+    'fixed': fixed,
+    'min': min,
+    'max': max,
+    'width': width,
+    'height': height,
+    'halfPeriodTicks': halfPeriodTicks,
+    'initialPhase': initialPhase,
+    'startAfterDistance': startAfterDistance,
+    'allowedTools': allowedTools.map((e) => e.name).toList(),
+  };
+}
+
+final class LevelSolution {
+  LevelSolution.fromJson(Map<String, dynamic> json)
+    : actions = List.unmodifiable(
+        (json['actions'] as List<dynamic>).map(
+          (e) => ToolCommand.fromJson(e as Map<String, dynamic>),
+        ),
+      ),
+      maxTicks = json['maxTicks'] as int,
+      toleranceTicks = json['toleranceTicks'] as int? ?? 12,
+      explanation = json['explanation'] as String? ?? '';
+
+  final List<ToolCommand> actions;
+  final int maxTicks, toleranceTicks;
+  final String explanation;
+  Map<String, Object?> toJson() => {
+    'actions': actions.map((e) => e.toJson()).toList(),
+    'maxTicks': maxTicks,
+    'toleranceTicks': toleranceTicks,
+    'explanation': explanation,
   };
 }

@@ -2,139 +2,159 @@
 
 **THE UI IS THE GAME.**
 
-Ein Android-Puzzle mit Flutter und Flame. PULSE folgt einem festen Weg;
-du hältst eine bewegliche Barriere mit PAUSE an. Alles läuft lokal, ohne
-Konto, Werbung, Tracking oder Backend. Zielversion: **0.1.0+1**, Phase 1 von 3.
+Ein kostenloses, werbefreies Android-Puzzle: PULSE folgt seinem Weg, du veränderst
+bewegliche Objekte mit **PAUSE**, **REWIND** und **RESET**. Die vollständige
+handgestaltete Kampagne enthält **20 Levels in vier Kapiteln**. Kein Konto,
+Backend, Tracking, In-App-Kauf oder Levelgenerator. Alles ist offline spielbar.
 
-**Prüfstatus:** Der Code ist angelegt. Flutter-Analyse, Tests und Android-Build
-sind in der aktuellen Cloud-Umgebung noch nicht ausgeführt: der Dart-SDK-Download
-wird durch die Netzwerkregel blockiert. Keine Geräteabnahme behauptet.
-Die genaue Evidenz steht in [docs/verification.md](docs/verification.md).
+Version **1.0.0+100** · Flutter / Dart / Flame · Material Design 3.
 
-## Voraussetzungen
+Der aktuelle Prüfstand und die offenen Freigaben stehen in
+[docs/verification.md](docs/verification.md). Ein technisch gebautes, unsigniertes
+Bundle ist noch keine Store-Veröffentlichungsfreigabe.
 
-- Flutter **3.47.9** (stabiler Release-Tag, siehe `.flutter-version`), inklusive Dart.
-- Java **21**, Android SDK **36**, Build Tools **36.0.0**, Platform Tools.
-- Flutter verwendet NDK **28.2.13676358**; bei Bedarf über den SDK Manager installieren.
-- Android-Gerät/Emulator ab API **24** (Android 7). Kein Gerät ist für Unit-/Widget-Tests nötig.
-- Für Einrichtung: Zugang zu GitHub, pub.dev, storage.googleapis.com, dl.google.com,
-  Gradle-/Maven-Repositories. Nach Installation benötigt die App keine Verbindung.
+## Entwicklungsumgebung
 
-Flutter beispielsweise von der offiziellen Installationsseite beziehen oder den
-gepinnten Release auschecken:
+- Gepinntes Flutter **3.47.9** mit Dart **3.13.7** (`.flutter-version`).
+- Vollständiges **JDK 21**, einschließlich `javac` (eine reine Java-Runtime reicht nicht).
+- Android SDK / Target / Compile **36**, Min SDK **24**, Build Tools **36.0.0**.
+- NDK **28.2.13676358**, CMake **3.22.1**. Einzelne Plugins verwenden zusätzlich SDK35.
+- Gradle **9.3.1**, AGP **9.1.0**, Kotlin **2.4.0**; die erforderlichen Flutter-/AGP-
+  Kompatibilitätsflags sind in `android/gradle.properties` festgehalten.
+
+Flutter über [die offizielle Anleitung](https://docs.flutter.dev/install) installieren
+oder den gepinnten Release-Tag auschecken. `JAVA_HOME` und `ANDROID_HOME` auf lokale
+Installationen setzen, Flutter in `PATH` aufnehmen und die SDK-Lizenzen prüfen:
 
 ```sh
-git clone --depth 1 --branch 3.47.9 https://github.com/flutter/flutter.git /pfad/zu/flutter
-export PATH="/pfad/zu/flutter/bin:$PATH"
-export ANDROID_HOME="/pfad/zum/android-sdk"
 flutter --version
+java -version
+javac -version
 flutter doctor -v
 flutter doctor --android-licenses
+flutter pub get
 ```
 
-SDK-Pfade sind lokal. `android/local.properties` wird von Flutter erzeugt und
-nicht eingecheckt. Keine Tokens oder Signierschlüssel in Projektdateien ablegen.
+Die direkten Bibliotheken sind unverändert und exakt gepinnt: Flame 1.38.2,
+shared_preferences 2.5.6 und audioplayers 6.8.1. `pubspec.lock` pinnt auch die
+transitiven Abhängigkeiten. Lokale SDK-Pfade und Signierdateien bleiben außerhalb
+von Git. In dieser Cloud aktiviert
+`source /workspace/scratch/dead-button-tools/env.sh` die installierten Werkzeuge
+und Workspace-Caches; das ist eine lokale Hilfe, keine App-Abhängigkeit.
+Java-Downloads hinter einem Proxy benötigen passende JVM-Proxy-Properties und
+weiterhin gültige CA-Verifikation; niemals TLS- oder Prüfsummenchecks deaktivieren.
 
-## Installieren und starten
-
-Im Repository-Root:
+## Starten und spielen
 
 ```sh
-flutter pub get
 flutter devices
 flutter run -d <android-device-id>
 ```
 
-Die direkten Bibliotheksversionen sind exakt gepinnt: Flame 1.38.2,
-shared_preferences 2.5.6, audioplayers 6.8.1. Sie erfüllen laut Paketmetadaten
-die Flutter-/Dart-Anforderungen der gewählten Toolchain. Der Solver muss die
-transitiven Versionen noch auflösen. **`pubspec.lock` fehlt bislang**, weil
-`flutter pub get` ohne Dart nicht ausführbar ist. Nach dem ersten erfolgreichen
-Lauf die erzeugte Lockdatei prüfen und committen; CI stellt sie als Artefakt bereit.
+1. **SPIELEN** öffnet den empfohlenen freigeschalteten Level; ein gespeicherter Lauf
+   bietet **FORTSETZEN**. **LEVELS** zeigt Kapitel, Abschlüsse und nächste Aufgabe.
+2. Den Lauf starten. Ein Werkzeug auf ein hervorgehobenes Objekt ziehen oder erst
+   das Werkzeug, dann das beschriftete Objekt antippen.
+3. **PAUSE** hält genau dieses Objekt 3 Simulationssekunden an. Ein Ring zeigt die Restzeit.
+4. **REWIND** stellt tatsächlich aufgezeichnete Phase/Richtung/Aktivierung von bis
+   zu 2 Sekunden zuvor wieder her. **RESET** stellt dessen anfänglichen Zustand her.
+5. PULSE und andere Objekte laufen weiter. Verbrauchte Werkzeuge sind deaktiviert;
+   ungültige Ziele und widersprüchliche Effekte verbrauchen nichts.
+6. Die allgemeine Lauf-Pause hält die gesamte Simulation an. **NEUSTART** beginnt
+   den Level neu; ein Erfolg schaltet den nächsten Level frei.
 
-## Spielen
-
-1. Auf dem Startbildschirm **SPIELEN** wählen und **STARTEN** drücken.
-2. Beobachten, wie die Barriere unter dem horizontalen Weg verschwindet.
-3. **PAUSE** drücken: Die Barriere bleibt stehen, PULSE läuft weiter zum Ziel.
-4. **FREIGEBEN** setzt die Barriere wieder in Bewegung.
-5. **NEUSTART** setzt den Lauf vollständig zurück; **NOCH EINMAL** startet nach
-   Erfolg oder Kollision direkt neu. Ohne Eingriff kollidiert PULSE.
-
-Ein erfolgreicher Lauf markiert „Erstkontakt“ lokal als abgeschlossen.
-Zwei klar gesperrte Phase-2-Vorschauen sind keine spielbaren Level.
-Systemdesign/Hell/Dunkel, Musik, Effekte, Haptik und reduzierte Animationen werden
-lokal gespeichert. Das Betriebssystem darf Haptik zusätzlich unterdrücken.
-Beim Wechsel in den Hintergrund pausiert ein Lauf; er wartet auf **FORTSETZEN**.
-„Animationen reduzieren“ ändert keine Spielgeschwindigkeit.
+Der Offline-Spielstand enthält Abschlüsse, Freischaltungen, ausgewählten Level,
+Einstellungen und einen aktuellen Lauf einschließlich Objekt-Historie. Hintergrund
+und Navigation pausieren/speichern; nach Wiederaufnahme wird keine versteckte Zeit
+nachgeholt. „Nur Tippen“ deaktiviert das Ziehen. Musik, Effekte und Haptik sind
+unabhängig schaltbar; stummes Spielen ist vollständig möglich. Reduzierte Animationen
+ändern weder Puzzletempo noch funktionale Restzeitanzeige. „Spielstand zurücksetzen“
+benötigt eine Bestätigung und behält Einstellungen bei. Datenschutz ist offline lesbar.
 
 ## Architektur
 
-| Verzeichnis | Verantwortung |
+| Modul | Verantwortung |
 | --- | --- |
-| `lib/app/` | App-Zustand, Material-Navigation, Lifecycle |
-| `lib/design/` | Vollständige M3-Farbschemata, Typografie, Layouttokens |
-| `lib/game/engine/` | Flame, Canvas-Rendering, UI-/Lifecycle-Adapter |
-| `lib/game/simulation/` | Reine Dart-Zustände, deterministische Ticks, Zeitakkumulator |
-| `lib/game/objects/` | Geometrie und Swept-Kollisionen |
-| `lib/game/tools/` | Tickgebundene Werkzeugbefehle |
-| `lib/levels/`, `assets/levels/` | Versionierte Leveldaten und Herkunft |
-| `lib/progress/` | Gesperrt/verfügbar/abgeschlossen |
-| `lib/settings/` | Unveränderliche Einstellungen |
-| `lib/storage/` | Versionierte lokale Snapshots und Preferences-Adapter |
-| `lib/audio/`, `assets/audio/` | Lokale Musik, Effekte und Haptik |
-| `lib/screens/` | Responsive Screens, keine Spielregeln |
+| `lib/app/` | Navigation, App-Zustand, Speichervorgänge, Lifecycle |
+| `lib/design/` | Material-3-Farbschemata, Typografie und responsive Layouttokens |
+| `lib/game/simulation/` | Reiner Dart-Kern,60 Hz-Akkumulator, Historien, deterministische Zustände |
+| `lib/game/objects/` | Ganzzahlige Weltgeometrie und Swept-Kollisionen |
+| `lib/game/tools/` | Tickgebundene, objektbezogene Eingaben |
+| `lib/game/engine/` | Flame-Renderer und Session-/Lifecycle-Adapter |
+| `lib/levels/`, `assets/levels/` | Versionierter Katalog und20 explizite Leveldefinitionen |
+| `lib/progress/` | Freischaltung und Abschlusszustände |
+| `lib/settings/`, `lib/storage/` | Einstellungen und Schema 2-Snapshots mit Schema 1-Migration |
+| `lib/audio/`, `assets/audio/` | Sechs lokal synthetisierte Original-WAVs, kein Download im Spiel |
+| `lib/screens/` | Native Material-Oberflächen, Drag-/Tap-/Semantics-Targets |
 
-Der Kern arbeitet mit **60 Ticks/s** und ganzzahliger Wegstrecke. Befehle gelten
-vor der Bewegung am angegebenen Tick. Gleiche Leveldaten und Befehls-Ticks
-ergeben denselben Zustand; die Framegröße liefert nur Zeit an den Akkumulator.
-Lange Frames werden nicht verworfen. Kollisionen berücksichtigen den Weg zwischen
-Positionen und die relative Barrierenbewegung. Wegknicke werden getrennt geprüft.
-Generierte Level tragen künftig Seed und Generatorversion; ein Generator ist
-ausdrücklich noch nicht implementiert. REWIND ist ebenfalls nicht implementiert.
+Der Domainkern importiert weder Flutter noch Flame. Gleiche Leveldaten und Befehle
+an denselben Ticks ergeben denselben Verlauf. PAUSE gilt 180Ticks; REWIND liest
+höchstens 120Ticks tatsächliche Historie statt die Position rechnerisch zu schätzen.
+RESET/REWIND springen auf den Objektzustand, ohne den Teleport als Kollisionsweg zu
+behandeln. Bewegung setzt im nächsten Tick fort. Kollisionen berücksichtigen die
+relative Bewegung und Wegknicke; lange Frames verlieren keine Simulationsschritte.
 
-## Prüfen
+Die einzelnen Räume, Strategien, genauen Ziele/Zeitpunkte und Timing-Toleranzen
+stehen in [docs/levels.md](docs/levels.md). Lösungstests führen genau diese Daten
+über denselben Kern aus wie die App. Der frühere Phase-1-Level bleibt ausschließlich
+als Regressionstest-Asset erhalten; die App lädt `campaign.json`.
+
+## Automatisierte Prüfung
 
 ```sh
-dart format lib test
+dart format --output=none --set-exit-if-changed lib test
 flutter analyze
 flutter test --coverage
+python3 -m unittest discover -s tool -p 'test_*.py'
+python3 tool/verify_release.py
 flutter build apk --debug
-# Oder gesammelt (Formatierung schreibt Änderungen):
-bash tool/check.sh --android
 ```
 
-Tests prüfen die echten Domainregeln, Frame-Partitionen, Sieg/Kollision,
-Neustart, Lifecycle, Persistenz/Fehlerfälle, Audioflags, Theme-Kontrast und
-Widget-Navigation/Layout bei unterschiedlichen Größen und Textskalierung.
-Die GitHub-Actions-Datei führt Analyze, Tests und Debug-APK-Build aus.
-Ein eingecheckter Workflow ist kein Nachweis eines erfolgreichen CI-Laufs.
+`bash tool/check.sh` bündelt Formatierung, Analyse, Tests und Release-Quellchecks;
+`bash tool/check.sh --android` ergänzt Android-Debug-APK und unsigniertes AAB.
+Das Skript formatiert Dart-Dateien; CI prüft Formatierung ohne Änderungen.
 
-## Android-Build und Veröffentlichung
+Die Tests umfassen alle 20Lösungen, Fehlschläge ohne Eingriff, ausgelassene Aktionen,
+±12 Tick-Toleranzen, kombinierte Zeitfenster, Werkzeugkosten/Konflikte, Swept-
+Kollisionen,30/60/120 Hz-Determinismus, Migration/Fehlerfälle, Wiederaufnahme, Themes,
+Drag/Tippen, überlappende Touch-Ziele, große Schrift und kleine/weite Layouts.
+
+## Release vorbereiten
 
 ```sh
-flutter build apk --debug
-# Erst nach separat eingerichteter Produktionssignierung:
+# Kein Signiermaterial setzen: Standard ist ein unsigniertes Review-Bundle.
 flutter build appbundle --release
+python3 tool/verify_release.py \
+  --merged-manifest build/app/intermediates/merged_manifests/release/processReleaseManifest/AndroidManifest.xml \
+  --aab build/app/outputs/bundle/release/app-release.aab
 ```
 
-App-ID: `dev.nemeda.deadbutton` (Verfügbarkeit im Play Store noch prüfen).
-Release-Builds bleiben ohne Signierkonfiguration unsigniert; ein Debug-Schlüssel
-wird nicht als Produktionsschlüssel verwendet. Keine Store-Veröffentlichung
-ist Bestandteil von Phase 1. Der Main-/Release-Manifest verlangt kein Internet;
-Debug/Profile erlauben es ausschließlich für die Flutter-Entwicklungswerkzeuge.
-Bei künftigen Plugins den **gemergten** Release-Manifest erneut prüfen.
+Der tatsächliche Manifestpfad kann von der Gradle-Version abhängen; ggf. die
+aktuelle `processReleaseMainManifest`-/Merge-Ausgabe verwenden. Der Checker
+verlangt standardmäßig Version 1.0.0, Build 100 und Target mindestens36.
 
-Alle Screens verwenden native Flutter-Material-3-Komponenten, Safe Areas und
-48-dp-Ziele. Im Spiel bleibt die Werkzeugleiste unter einer höhenabhängig
-eingepassten Szene sichtbar. Roboto kommt vom System/Flutter; keine Google-Fonts-Netzabfrage.
-Impeccable ist eine zusätzliche Designrichtlinie, keine Web-Integration.
-Die Audioassets lassen sich mit `python3 tool/generate_audio.py` reproduzieren.
+Die vorläufige App-ID `dev.nemeda.deadbutton` ist öffentlich konfigurierbar über
+`DEAD_BUTTON_APPLICATION_ID` oder Gradle-Property `deadButtonApplicationId`.
+Der Inhaber muss sie **vor dem ersten Play-Upload endgültig festlegen**.
+Release-Signierung ist standardmäßig deaktiviert. Externe Upload-Schlüssel und
+explizite Inhaberautorisierung werden nur für einen separat freigegebenen
+Signiervorgang verwendet; keine Debug-Schlüssel oder Geheimnisse im Repository.
+[Android-Release-Anleitung](docs/release/android-release.md).
 
-## Übergabe
+Der gemergte Release-Manifest wird auf SDK, Version, Komponenten und Berechtigungen
+geprüft. Backup-/Gerätetransfer ist ausgeschlossen. Debug/Profile erlauben Internet
+für Flutter-Entwicklungswerkzeuge; Release hat keine entsprechende App-Anforderung.
 
-- [Projektregeln](AGENTS.md), [Designsystem](DESIGN.md), [Produktumfang](PRODUCT.md)
-- [Entwurf](docs/superpowers/specs/2026-11-09-phase-1-design.md)
-- [Prüfevidenz und offene Gerätetests](docs/verification.md)
-- [Voraussetzungen Phase 2](docs/phase-2.md)
+## Store und Übergabe
+
+- [Verbindliche Regeln](AGENTS.md), [Designsystem und übernommene Prinzipien](DESIGN.md)
+- [Prüfbericht](docs/verification.md), [Review](docs/review.md), [Levellösungen](docs/levels.md)
+- [Release-Checkliste](docs/release/checklist.md), [Play Console](docs/release/play-console.md)
+- [Storetexte DE/EN, Datenschutz und Grafikvorlagen](store/README.md)
 - [PR-Beschreibung](docs/pull-request.md)
+
+Storetexte sind überprüfbare Vorschläge; Grafikdateien sind sichtbar markierte
+Vorlagen, keine erfundenen Spiel-Screenshots. Betreiber-/Kontaktangaben und eine
+öffentliche Datenschutz-URL müssen vor Einreichung ergänzt werden. Echte Geräte-
+und Performanceabnahme, Produktionssignierung und Veröffentlichung sind eigene
+Freigabeschritte. Phase 3/Generator ist für diese 20 Level nicht erforderlich.

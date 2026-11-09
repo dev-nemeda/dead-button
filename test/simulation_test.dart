@@ -34,7 +34,9 @@ void main() {
     expect(simulation.state.status, SimulationStatus.won);
     expect(simulation.state.pulse, const WorldPoint(900, 150));
     expect(simulation.state.tick, 270);
-    expect(simulation.state.barrierTick, 89);
+    // Phase2 PAUSE expires after180ticks; the barrier advances once at tick270.
+    expect(simulation.state.barrierTick, 90);
+    expect(simulation.state.barrierFrozen, isFalse);
   });
 
   test('30, 60, 120 Hz and a stalled frame reproduce the same tick input', () {

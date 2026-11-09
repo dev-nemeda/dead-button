@@ -1,0 +1,22 @@
+A small change in timing can change everything.
+
+In DEAD BUTTON, observe moving objects, choose the right moment and use your tools to clear a path. Every attempt follows the same rules, so you can learn what went wrong and try a different move.
+
+THREE TOOLS
+PAUSE holds a selected object for three seconds.
+REWIND sends an object back through up to two seconds of its recorded movement.
+RESET returns an object to its starting state.
+
+Drag a tool onto an object, or tap a tool and then its target. Choose the approach that suits you.
+
+20 HANDCRAFTED LEVELS
+Work through four chapters: FREEZE, REWIND, RESET and COMBINE. Each chapter introduces new timing challenges; the final chapter brings the tools together. There are no generated levels.
+
+PLAY AT YOUR PACE
+Retry an attempt, return to an unlocked level and continue a saved session. Progress and settings are stored locally on your device. Choose a light or dark theme and adjust music, sound effects and haptics separately.
+
+OFFLINE BY DESIGN
+No account, ads, in-app purchases, analytics or cloud connection. All game content and audio are included. No internet connection is needed to play.
+
+LANGUAGE
+The game interface is in German.

@@ -34,7 +34,12 @@ class HomeScreen extends StatelessWidget {
                         color: theme.colorScheme.primary,
                       ),
                       const SizedBox(height: 32),
-                      Text('DEAD BUTTON', style: theme.textTheme.displayLarge),
+                      Text(
+                        'DEAD BUTTON',
+                        style: constraints.maxWidth < AppSpace.wide
+                            ? theme.textTheme.headlineLarge
+                            : theme.textTheme.displayLarge,
+                      ),
                       const SizedBox(height: 16),
                       Text(
                         'THE UI IS THE GAME.',
@@ -45,14 +50,14 @@ class HomeScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 24),
                       Text(
-                        'PULSE kennt den Weg.\nDu veränderst die Regeln.',
+                        'PULSE kennt den Weg.\nDu machst den Raum frei.',
                         style: theme.textTheme.bodyLarge?.copyWith(
                           color: theme.colorScheme.onSurfaceVariant,
                         ),
                       ),
                     ],
                   );
-                  const actions = _Actions();
+                  final actions = _Actions(controller: controller);
                   if (constraints.maxWidth >= AppSpace.wide) {
                     return Row(
                       crossAxisAlignment: CrossAxisAlignment.center,
@@ -69,7 +74,13 @@ class HomeScreen extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(width: 48),
-                        Expanded(flex: 6, child: PulsePreview(level: level)),
+                        Expanded(
+                          flex: 6,
+                          child: SizedBox(
+                            height: 480,
+                            child: Center(child: PulsePreview(level: level)),
+                          ),
+                        ),
                       ],
                     );
                   }
@@ -78,9 +89,12 @@ class HomeScreen extends StatelessWidget {
                     children: [
                       introduction,
                       const SizedBox(height: 24),
-                      PulsePreview(level: level),
-                      const SizedBox(height: 24),
                       actions,
+                      const SizedBox(height: 32),
+                      SizedBox(
+                        height: 320,
+                        child: Center(child: PulsePreview(level: level)),
+                      ),
                     ],
                   );
                 },
@@ -102,18 +116,35 @@ class HomeScreen extends StatelessWidget {
 }
 
 class _Actions extends StatelessWidget {
-  const _Actions();
+  const _Actions({required this.controller});
+  final AppController controller;
 
   @override
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       FilledButton.icon(
-        onPressed: () => Navigator.pushNamed(context, '/game'),
+        onPressed: () => Navigator.pushNamed(
+          context,
+          '/game',
+          arguments: controller.recommendedLevelId,
+        ),
         icon: const Icon(Icons.play_arrow_rounded),
-        label: const Text('SPIELEN'),
+        label: Text(
+          controller.runForLevel(controller.recommendedLevelId) == null
+              ? 'SPIELEN'
+              : 'FORTSETZEN',
+        ),
       ),
-      const SizedBox(height: 12),
+      const SizedBox(height: 8),
+      Text(
+        'Level ${(controller.levelOrder.indexOf(controller.recommendedLevelId) + 1).toString().padLeft(2, '0')} · ${controller.progress.completed.length} von ${controller.levelOrder.length} geschafft',
+        textAlign: TextAlign.center,
+        style: Theme.of(context).textTheme.labelMedium?.copyWith(
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
+        ),
+      ),
+      const SizedBox(height: 16),
       OutlinedButton.icon(
         onPressed: () => Navigator.pushNamed(context, '/levels'),
         icon: const Icon(Icons.grid_view_rounded),

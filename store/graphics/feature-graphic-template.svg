@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="500" viewBox="0 0 1024 500" role="img" aria-labelledby="title desc">
+  <title id="title">DEAD BUTTON feature graphic TEMPLATE</title>
+  <desc id="desc">Editable brand composition, not a gameplay screenshot. Review the artwork and remove the visible template marking only for the final opaque 1024 by 500 export.</desc>
+  <rect width="1024" height="500" fill="#10131A"/>
+  <path d="M64 306H292V118H420" fill="none" stroke="#33414D" stroke-width="3"/>
+  <circle cx="196" cy="306" r="64" fill="#7EE3D1"/>
+  <path d="M340 210H364V366H340ZM388 210H412V366H388Z" fill="#BAA7F5"/>
+  <text x="490" y="222" fill="#F0F2F8" font-family="sans-serif" font-size="56" font-weight="700">DEAD</text>
+  <text x="490" y="286" fill="#F0F2F8" font-family="sans-serif" font-size="56" font-weight="700">BUTTON</text>
+  <text x="490" y="339" fill="#7EE3D1" font-family="sans-serif" font-size="22">PAUSE · REWIND · RESET</text>
+  <rect y="446" width="1024" height="54" fill="#342B48"/>
+  <text x="512" y="481" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="23" font-weight="700">TEMPLATE · REVIEW ARTWORK BEFORE EXPORT</text>
+</svg>

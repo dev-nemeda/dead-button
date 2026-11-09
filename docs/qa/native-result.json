@@ -1,0 +1,44 @@
+{
+  "status": "blocked_before_app_launch",
+  "attempts": [
+    {
+      "image": "system-images/android-36/default/x86_64",
+      "revision": 2,
+      "api": 36,
+      "extension": 17,
+      "result": "SystemUI startup ANR, then 60s system_server main-thread watchdog kill"
+    },
+    {
+      "image": "system-images/android-36/aosp_atd/x86_64",
+      "revision": 1,
+      "api": 36,
+      "extension": 17,
+      "result": "boot_completed=1 and package service briefly present; 61s system_server watchdog kill, framework restart, package service absent at APK install"
+    }
+  ],
+  "emulator_version": "37.2.13.0 (16740729)",
+  "android_cli_version": "1.1.16717390",
+  "adb_version": "37.0.1-15733141 (1.0.41)",
+  "device_serial_during_attempts": "emulator-5554",
+  "display_px": [
+    720,
+    1560
+  ],
+  "density_dpi": 294,
+  "cpu_acceleration": "off (KVM absent; acceleration check says CPU vmx/svm unavailable)",
+  "graphics": "SwiftShader software",
+  "apk": "/workspace/dead-button/build/app/outputs/flutter-apk/app-debug.apk",
+  "apk_sha256": "c48c75493d758a6cf5c4d8263e24e739afe55c8e2d8f884d37ac080af20ef559",
+  "apk_install_exit_code": 1,
+  "apk_install_error": "cmd: Can't find service: package",
+  "app_launches": 0,
+  "app_screenshots": 0,
+  "lifecycle_passes": 0,
+  "native_ui_acceptance": "unverified",
+  "physical_60_fps": "unverified",
+  "emulator_processes_stopped": [
+    4353,
+    11658
+  ],
+  "repository_files_edited": false
+}

@@ -36,4 +36,8 @@ write("tool.wav", 0.08, lambda t:
 write("success.wav", 0.42, chime)
 write("collision.wav", 0.2, lambda t:
       0.35 * math.sin(math.pi * t / 0.2) ** 2 * math.sin(2 * math.pi * (180 * t - 250 * t * t)))
-print("Generated 4 original, local WAV assets.")
+write("rewind.wav", 0.28, lambda t:
+      0.28 * math.sin(math.pi * t / 0.28) ** 2 * math.sin(2 * math.pi * (880 * t - 900 * t * t)))
+write("reset.wav", 0.18, lambda t:
+      0.25 * math.sin(math.pi * t / 0.18) ** 2 * math.sin(2 * math.pi * (220 * t + 1100 * t * t)))
+print("Generated 6 original, local WAV assets.")

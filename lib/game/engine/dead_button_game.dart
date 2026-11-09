@@ -5,8 +5,23 @@ import 'game_session.dart';
 import 'scene_renderer.dart';
 
 final class DeadButtonGame extends FlameGame {
-  DeadButtonGame({required this.session, required ColorScheme colors})
-    : renderer = SceneRenderer(session.simulation.level, colors);
+  DeadButtonGame({
+    required this.session,
+    required ColorScheme colors,
+    TextScaler textScaler = TextScaler.noScaling,
+    TextStyle? annotationStyle,
+  }) : renderer = SceneRenderer(
+         session.simulation.level,
+         colors,
+         textScaler: textScaler,
+         annotationStyle:
+             annotationStyle ??
+             const TextStyle(
+               fontFamily: 'Roboto',
+               fontSize: 12,
+               fontWeight: FontWeight.w500,
+             ),
+       );
 
   final GameSession session;
   SceneRenderer renderer;
@@ -28,8 +43,9 @@ final class DeadButtonGame extends FlameGame {
       canvas,
       Size(size.x, size.y),
       pulse: state.pulse,
-      barrierTick: state.barrierTick,
-      frozen: state.barrierFrozen,
+      objects: state.objects,
+      tick: state.tick,
+      selectedTool: session.selectedTool,
       status: state.status,
     );
   }

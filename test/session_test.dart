@@ -1,10 +1,30 @@
 import 'package:dead_button/game/engine/game_session.dart';
 import 'package:dead_button/game/simulation/pulse_simulation.dart';
+import 'package:dead_button/game/tools/tool_command.dart';
+import 'package:dead_button/levels/level_definition.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/fixtures.dart';
 
 void main() {
+  test('REWIND and RESET emit their own local feedback events', () {
+    final level = LevelDefinition.fromJson({
+      ...fixtureLevel().toJson(),
+      'tools': {'pause': 1, 'rewind': 1, 'reset': 1},
+    });
+    final events = <String>[];
+    final session = GameSession(
+      level: level,
+      onWon: () {},
+      onFeedback: (event) => events.add(event.name),
+    );
+    session.startOrResume();
+    expect(session.applyTool(GameTool.rewind, 'b1'), isTrue);
+    session.advance(1 / 60);
+    expect(session.applyTool(GameTool.reset, 'b1'), isTrue);
+    expect(events, ['rewind', 'reset']);
+    session.dispose();
+  });
   test('background time is discarded until the player explicitly resumes', () {
     final session = GameSession(
       level: fixtureLevel(),

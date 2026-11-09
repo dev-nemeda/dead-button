@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../app/app_controller.dart';
 import '../design/layout.dart';
+import '../game/tools/tool_command.dart';
+import '../levels/level_catalog.dart';
 import '../levels/level_definition.dart';
 import '../progress/level_progress.dart';
 import 'storage_notice.dart';
@@ -9,148 +11,183 @@ import 'storage_notice.dart';
 class LevelsScreen extends StatelessWidget {
   const LevelsScreen({
     required this.controller,
-    required this.level,
+    this.level,
+    this.catalog,
     super.key,
-  });
+  }) : assert(level != null || catalog != null);
   final AppController controller;
-  final LevelDefinition level;
+  final LevelDefinition? level;
+  final LevelCatalog? catalog;
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: controller,
-    builder: (context, _) => Scaffold(
-      appBar: AppBar(title: const Text('Levels')),
-      body: PageBody(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            StorageNotice(controller: controller),
-            Text(
-              'Dein Timing. Dein Weg.',
-              style: Theme.of(context).textTheme.headlineLarge,
-            ),
-            const SizedBox(height: 12),
-            Text(
-              'Eine Testszene. Eine neue Art zu spielen.',
-              style: Theme.of(context).textTheme.bodyLarge,
-            ),
-            const SizedBox(height: 32),
-            LayoutBuilder(
-              builder: (context, constraints) {
-                final columns = constraints.maxWidth >= 900
-                    ? 3
-                    : constraints.maxWidth >= 580
-                    ? 2
-                    : 1;
-                final width =
-                    (constraints.maxWidth - (columns - 1) * 16) / columns;
-                return Wrap(
-                  spacing: 16,
-                  runSpacing: 16,
-                  children: [
-                    SizedBox(
-                      width: width,
-                      child: _LevelCard(
-                        title: level.title,
-                        description:
-                            'Halte die Barriere. Lass PULSE passieren.',
-                        availability: controller.progress.availability(
-                          level.id,
-                        ),
-                        onTap: () => Navigator.pushNamed(context, '/game'),
-                      ),
-                    ),
-                    for (final title in ['Zeitversatz', 'Rückkopplung'])
-                      SizedBox(
-                        width: width,
-                        child: _LevelCard(
-                          title: title,
-                          description:
-                              'Neue Werkzeuge und Räume folgen in Phase 2.',
-                          availability: controller.progress.availability(
-                            title,
-                            implemented: false,
+    builder: (context, _) {
+      final theme = Theme.of(context);
+      final campaign = catalog ?? LevelCatalog([level!]);
+      final chapterNumbers =
+          campaign.levels.map((l) => l.chapter).toSet().toList()..sort();
+      final complete = campaign.levels
+          .where((l) => controller.progress.completed.contains(l.id))
+          .length;
+      return Scaffold(
+        appBar: AppBar(title: const Text('Levels')),
+        body: PageBody(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              StorageNotice(controller: controller),
+              Text(
+                'Dein Timing. Dein Weg.',
+                style: theme.textTheme.headlineLarge,
+              ),
+              const SizedBox(height: 12),
+              Text(
+                '$complete von ${campaign.levels.length} Räumen geschafft. Jeder gelöste Raum öffnet den nächsten.',
+                style: theme.textTheme.bodyLarge?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+              const SizedBox(height: 32),
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  final twoColumns = constraints.maxWidth >= AppSpace.wide;
+                  final width = twoColumns
+                      ? (constraints.maxWidth - 24) / 2
+                      : constraints.maxWidth;
+                  return Wrap(
+                    spacing: 24,
+                    runSpacing: 32,
+                    children: [
+                      for (final chapter in chapterNumbers)
+                        SizedBox(
+                          width: width,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Text(
+                                '$chapter · ${LevelCatalog.chapters[(chapter - 1).clamp(0, LevelCatalog.chapters.length - 1)]}',
+                                style: theme.textTheme.titleLarge,
+                              ),
+                              const SizedBox(height: 12),
+                              for (final definition in campaign.levels.where(
+                                (l) => l.chapter == chapter,
+                              )) ...[
+                                _LevelRow(
+                                  level: definition,
+                                  availability: controller.progress
+                                      .availability(definition.id),
+                                  recommended:
+                                      controller.recommendedLevelId ==
+                                      definition.id,
+                                ),
+                                const SizedBox(height: 8),
+                              ],
+                            ],
                           ),
                         ),
-                      ),
-                  ],
-                );
-              },
-            ),
-          ],
+                    ],
+                  );
+                },
+              ),
+            ],
+          ),
         ),
-      ),
-    ),
+      );
+    },
   );
 }
 
-class _LevelCard extends StatelessWidget {
-  const _LevelCard({
-    required this.title,
-    required this.description,
+class _LevelRow extends StatelessWidget {
+  const _LevelRow({
+    required this.level,
     required this.availability,
-    this.onTap,
+    required this.recommended,
   });
-  final String title;
-  final String description;
+  final LevelDefinition level;
   final LevelAvailability availability;
-  final VoidCallback? onTap;
+  final bool recommended;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final locked = availability == LevelAvailability.locked;
     final completed = availability == LevelAvailability.completed;
-    final icon = locked
-        ? Icons.lock_outline_rounded
-        : completed
-        ? Icons.check_circle_outline_rounded
-        : Icons.play_circle_outline_rounded;
     final label = locked
-        ? 'Gesperrt · Phase 2'
+        ? 'Gesperrt'
         : completed
         ? 'Abgeschlossen'
-        : 'Verfügbar · Testszene';
-    return Semantics(
-      enabled: !locked,
-      child: Card(
-        child: InkWell(
-          borderRadius: BorderRadius.circular(16),
-          onTap: locked ? null : onTap,
+        : recommended
+        ? 'Als Nächstes'
+        : 'Verfügbar';
+    return Material(
+      color: recommended
+          ? theme.colorScheme.primaryContainer
+          : theme.colorScheme.surfaceContainer,
+      borderRadius: BorderRadius.circular(16),
+      child: ListTile(
+        key: ValueKey('level-${level.id}'),
+        enabled: !locked,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 12,
+        ),
+        titleAlignment: ListTileTitleAlignment.top,
+        leading: SizedBox(
+          width: 32,
           child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(
-                  icon,
-                  size: 32,
-                  color: locked
-                      ? theme.colorScheme.onSurfaceVariant
-                      : theme.colorScheme.primary,
-                ),
-                const SizedBox(height: 24),
-                Text(title, style: theme.textTheme.headlineSmall),
-                const SizedBox(height: 8),
-                Text(
-                  description,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
-                ),
-                const SizedBox(height: 24),
-                Text(
-                  label,
-                  style: theme.textTheme.labelLarge?.copyWith(
-                    color: locked
-                        ? theme.colorScheme.onSurfaceVariant
-                        : theme.colorScheme.primary,
-                  ),
-                ),
-              ],
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(
+              level.number.toString().padLeft(2, '0'),
+              style: theme.textTheme.titleMedium?.copyWith(
+                color: locked
+                    ? theme.colorScheme.onSurfaceVariant
+                    : theme.colorScheme.primary,
+              ),
             ),
           ),
         ),
+        title: Text(level.title, style: theme.textTheme.titleMedium),
+        subtitle: Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(label, style: theme.textTheme.labelLarge),
+              if (level.challenge.isNotEmpty) ...[
+                const SizedBox(height: 4),
+                Text(level.challenge),
+              ],
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 12,
+                runSpacing: 4,
+                children: [
+                  for (final tool in GameTool.values)
+                    if (level.tools[tool]! > 0)
+                      Text(
+                        '${tool.name.toUpperCase()} ×${level.tools[tool]}',
+                        style: theme.textTheme.labelSmall,
+                      ),
+                ],
+              ),
+            ],
+          ),
+        ),
+        trailing: Icon(
+          locked
+              ? Icons.lock_outline_rounded
+              : completed
+              ? Icons.check_circle_outline_rounded
+              : Icons.arrow_forward_rounded,
+          color: locked
+              ? theme.colorScheme.onSurfaceVariant
+              : theme.colorScheme.primary,
+        ),
+        onTap: locked
+            ? null
+            : () => Navigator.pushNamed(context, '/game', arguments: level.id),
       ),
     );
   }

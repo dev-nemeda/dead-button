@@ -15,3 +15,15 @@ Plan: docs/superpowers/plans/2026-11-09-release-1.md
   die erfolgreiche Analyze-Prüfung lief mit genehmigter Sandbox-Eskalation.
 - Schreibbereiche: Parent Kern/Storage/UI; Kampagnen-Agent nur JSON/Lösungsdoku/-tests;
   Release-Agent nur Android/Store/Release-Doku/-Checks. Kein Generator oder Publish.
+
+- Domain erweitert, Werkzeug-/Snapshot-/Migrationsprüfungen erfolgreich.20handgebaute
+  Levels:125Kampagnen-Tests erfolgreich; keine Aktion rein dekorativ.
+- Integrierter Stand nach Annotation-Korrektur:181Flutter-Tests bestanden, Analyze
+  ohne Befunde, Formatierung ohne Änderungen.22Python-Release-/ELF-Tests bestanden.
+- Debug-APK und unsigniertesAAB real gebaut. bundletool validate Exit0; Manifest
+  1.0.0/100/Target36, keine Internetanforderung imRelease.8native64Bit-Libs16KB-ausgerichtet.
+- Native Abnahme extern blockiert:2Softwareimages ohneKVM instabil vor Appstart.
+  NullAppstarts/-screenshots/-Lifecycleprüfungen; Details docs/qa/.
+- UI final eingefroren; optionale headlessWidget-Renderings werden klar als solche
+  erzeugt. Nächste Schritte: unabhängiger Code-/Visual-Review, finale inkrementelle
+  Builds/Prüfungen, Prüfbericht aktualisieren, PR alsDraft pushen/erstellen.

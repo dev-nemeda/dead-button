@@ -6,61 +6,131 @@ import '../simulation/fixed_step_clock.dart';
 import '../simulation/pulse_simulation.dart';
 import '../tools/tool_command.dart';
 
-/// UI/lifecycle adapter. Puzzle rules remain in PulseSimulation.
+/// Presentation/lifecycle adapter; all puzzle rules stay in PulseSimulation.
 final class GameSession extends ChangeNotifier {
   GameSession({
     required LevelDefinition level,
     required this.onWon,
     required this.onFeedback,
-  }) : simulation = PulseSimulation(level);
+    this.onSnapshot,
+    Map<String, dynamic>? snapshot,
+  }) : simulation = PulseSimulation(level) {
+    if (snapshot != null) {
+      try {
+        simulation.restoreSnapshot(snapshot);
+        suspended = state.status == SimulationStatus.running;
+      } on FormatException {
+        restorationNotice =
+            'Der gespeicherte Lauf ist nicht mehr kompatibel. Starte neu.';
+      }
+    }
+  }
 
   final PulseSimulation simulation;
   final void Function() onWon;
   final void Function(FeedbackEvent) onFeedback;
+  final void Function(Map<String, Object?>)? onSnapshot;
   final FixedStepClock _clock = FixedStepClock();
+  final ValueNotifier<int> frame = ValueNotifier(0);
   bool suspended = false;
+  GameTool? selectedTool;
+  String? message, restorationNotice;
   SimulationState get state => simulation.state;
+  bool get isRunning => state.status == SimulationStatus.running && !suspended;
+
+  void checkpoint() => onSnapshot?.call(simulation.exportSnapshot());
 
   void startOrResume() {
-    if (suspended) {
-      suspended = false;
-    } else if (state.status == SimulationStatus.won ||
-        state.status == SimulationStatus.lost) {
+    if (!suspended &&
+        (state.status == SimulationStatus.won ||
+            state.status == SimulationStatus.lost)) {
       simulation.reset();
     }
+    suspended = false;
+    selectedTool = null;
+    message = null;
     _clock.reset();
     simulation.start();
     notifyListeners();
+    checkpoint();
   }
 
   void restart() {
     simulation.reset();
     _clock.reset();
     suspended = false;
+    selectedTool = null;
+    message = null;
+    restorationNotice = null;
+    frame.value = 0;
     notifyListeners();
+    checkpoint();
   }
 
   void suspend() {
-    if (state.status != SimulationStatus.running || suspended) return;
-    suspended = true;
-    _clock.reset();
+    if (state.status == SimulationStatus.running && !suspended) {
+      suspended = true;
+      selectedTool = null;
+      _clock.reset();
+      notifyListeners();
+    }
+    checkpoint();
+  }
+
+  void selectTool(GameTool tool) {
+    if (!isRunning || simulation.availableUses(tool) <= 0) return;
+    selectedTool = selectedTool == tool ? null : tool;
+    message = selectedTool == null ? null : 'Wähle ein hervorgehobenes Objekt.';
     notifyListeners();
   }
 
-  void toggleBarrier() {
-    if (state.status != SimulationStatus.running || suspended) return;
-    simulation.schedule(
-      ToolCommand(tick: state.tick + 1, tool: GameTool.pauseBarrier),
-    );
-    onFeedback(FeedbackEvent.tool);
+  void cancelTool({String? reason}) {
+    selectedTool = null;
+    message = reason;
+    notifyListeners();
   }
 
+  bool canTarget(GameTool tool, String id) =>
+      isRunning && simulation.canApply(tool, id);
+
+  bool applyTool(GameTool tool, String targetId) {
+    final reason = !isRunning
+        ? 'Lauf zuerst starten oder fortsetzen.'
+        : simulation.rejectionFor(tool, targetId);
+    if (reason != null) {
+      message = reason;
+      notifyListeners();
+      return false;
+    }
+    simulation.schedule(
+      ToolCommand(tick: state.tick + 1, tool: tool, targetId: targetId),
+    );
+    selectedTool = null;
+    message = null;
+    onFeedback(switch (tool) {
+      GameTool.pause => FeedbackEvent.tool,
+      GameTool.rewind => FeedbackEvent.rewind,
+      GameTool.reset => FeedbackEvent.reset,
+    });
+    notifyListeners();
+    checkpoint();
+    return true;
+  }
+
+  // Compatibility for the original phase1 test scene.
+  void toggleBarrier() =>
+      applyTool(GameTool.pause, simulation.level.objects.first.id);
+
   void advance(double seconds) {
-    if (suspended || state.status != SimulationStatus.running) return;
+    if (!isRunning) return;
     final before = state;
+    final actionsBefore = simulation.actionLog.length;
     _clock.advance(seconds, simulation.step);
     final after = state;
-    if (before.status != after.status) {
+    frame.value = after.tick;
+    final terminal = before.status != after.status;
+    if (terminal) {
+      selectedTool = null;
       if (after.status == SimulationStatus.won) {
         onWon();
         onFeedback(FeedbackEvent.success);
@@ -68,9 +138,24 @@ final class GameSession extends ChangeNotifier {
         onFeedback(FeedbackEvent.collision);
       }
     }
-    if (before.status != after.status ||
-        before.barrierFrozen != after.barrierFrozen) {
+    final effectChanged = before.objects.entries.any(
+      (e) => (e.value.pauseTicks > 0) != (after.objects[e.key]!.pauseTicks > 0),
+    );
+    if (terminal ||
+        effectChanged ||
+        actionsBefore != simulation.actionLog.length) {
       notifyListeners();
     }
+    if (terminal ||
+        actionsBefore != simulation.actionLog.length ||
+        before.tick ~/ 60 != after.tick ~/ 60) {
+      checkpoint();
+    }
+  }
+
+  @override
+  void dispose() {
+    frame.dispose();
+    super.dispose();
   }
 }

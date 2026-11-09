@@ -1,31 +1,36 @@
-# DEAD BUTTON 0.1.0: Flutter/Flame-Grundlage und erste Puzzle-Szene
+# DEAD BUTTON1.0.0: vollständige Offline-Kampagne und Release-Vorbereitung
 
-## Änderung
+PULSE läuft automatisch; Spieler beeinflussen gezielt einzelne Objekte mit
+PAUSE(3s), REWIND(echte2s-Historie) und RESET(Anfangszustand).20handgestaltete,
+dokumentierte Levels in FREEZE/REWIND/RESET/COMBINE erweitern die bestehende
+Flutter-/Flame-Architektur. Alle Lösungen werden vom tatsächlichen60Hz-Domainkern
+inklusive Kosten und fairer Zeitfenster getestet; kein Generator enthalten.
 
-Initialisiert ein echtes Android-Flutter-Projekt. PULSE folgt einem festen Weg;
-PAUSE hält eine bewegliche Barriere an. Ohne Eingriff endet der Lauf in einer
-Kollision, mit passendem Timing erreicht PULSE das Ziel. Neustart löscht den
-Spielzustand und ausstehende Befehle.
+Material3-Oberflächen mit nativen Drag-/Tap-Zielen,48dp-Treffflächen, Restzeitring,
+Kapitel-Fortschritt, Snapshot-Wiederaufnahme, versionierter Speichermigration,
+Steuerungsoptionen, lokalen Effekten und offline lesbarem Datenschutz.
+Kostenlos, werbefrei, kein Tracking/Konto/Backend/IAP.
 
-Reiner Dart-Simulationskern mit festen 60-Hz-Ticks, Flame-Rendering, Material-3-
-Startbildschirm, Levelauswahl, lokal gespeicherten Einstellungen/Fortschritt,
-lokalen Audioassets und automatisierten Unit-/Widget-Tests. Dark/Light/System-
-Design, Safe Areas, große Touch-Ziele und reduzierte Menüanimationen sind vorgesehen.
-Keine Werbung, Tracking, Backendpflicht, Levelgenerierung oder REWIND.
+## Verifikation
 
-## Prüfung und Einschränkungen
+- Integrierte Flutter-Suite zuletzt181Tests erfolgreich, Analyze sauber; letzte
+  UI-/Review-Regressionsprüfungen im finalen Prüfbericht dokumentiert.
+-125Kampagnen-Tests:20Lösungen, Nichtstun, ausgelassene Aktionen, Zeitfenster und
+  kombinierte Grenzfälle.
+-22Pythonchecks sowie echte Gradle-Konfiguration/Signierungs-Guards erfolgreich.
+- Debug-APK und unsigniertes Release-AAB gebaut; offizielles bundletool validiert.
+- Tatsächliches Release-Manifest, Version1.0.0/100, Target36 und statische16KB-
+  Ausrichtung aller8 ARM64/x64-Bibliotheken geprüft.
 
-- JSON, Android-XML, WAV, Shell-Syntax und Android-Ressourcenkompilierung mit aapt2 geprüft.
-- Android SDK 36/Build Tools 36.0.0 installiert, Gradle-Wrapper mit Prüfsumme verifiziert.
-- **Flutter analyze, Tests und APK-Build nicht ausgeführt:** Dart-SDK-Download
-  wird in der aktuellen Cloud-Umgebung mit Proxy-CONNECT HTTP 403 blockiert.
-- `pubspec.lock` muss nach erstem erfolgreichen `flutter pub get` ergänzt werden.
-- CI ist eingerichtet; ein erfolgreicher Lauf wurde noch nicht beobachtet.
-- **Android-Emulator-/Gerätetests und native visuelle Abnahme ausdrücklich offen.**
-- Unabhängiger Source-Review durchgeführt; Gameplay-Layout und dynamische
-  Reduced-Motion-Übergänge angepasst. Die neuen Regressionstests sind noch nicht ausgeführt.
-- Offenes kleines Review-Thema: Canvas-Labels auf kleinen Szenen skalieren nicht mit der Systemschrift.
+## Veröffentlichung bleibt gesperrt
 
-Dies ist ein **Draft-PR** bis zur erfolgreichen Ausführung dieser Prüfungen.
-Details: `docs/verification.md`. Voraussetzungen für die nächste Phase:
-`docs/phase-2.md`.
+Beide Software-Android-Emulatoren scheiterten vor stabilem App-Start an Framework-
+Watchdogs; **keine nativen App-/Geräte-/60FPS-Tests als bestanden behauptet**.
+Ein beschleunigter Emulator/physisches Gerät ist Voraussetzung für die Abnahme.
+Application-ID, öffentliche Betreiber-/Datenschutzangaben, echte Storebilder,
+Console-/Data-Safety-Freigabe und explizit autorisierte Produktionssignierung sind
+offen. Standard-AAB bleibt unsigniert; keine Debug-Schlüssel für Produktionsrelease.
+
+Details: docs/verification.md, docs/levels.md, docs/release/checklist.md und store/README.md.
+Bis zur nativen/inhaberbezogenen Abnahme als **Draft** behandeln. Kein Merge oder
+Store-/Cloud-Publish Bestandteil dieses PRs.

@@ -1,6 +1,6 @@
 import '../settings/app_settings.dart';
 
-enum FeedbackEvent { tool, success, collision }
+enum FeedbackEvent { tool, rewind, reset, success, collision }
 
 abstract interface class AudioBackend {
   Future<void> setMusicEnabled(bool enabled);
@@ -49,6 +49,8 @@ final class FeedbackService {
       await backend?.playEffect(
         'audio/${switch (event) {
           FeedbackEvent.tool => 'tool',
+          FeedbackEvent.rewind => 'rewind',
+          FeedbackEvent.reset => 'reset',
           FeedbackEvent.success => 'success',
           FeedbackEvent.collision => 'collision',
         }}.wav',

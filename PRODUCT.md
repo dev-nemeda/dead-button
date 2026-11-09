@@ -1,14 +1,18 @@
-# DEAD BUTTON · Phase 1
+# DEAD BUTTON · 1.0.0
 
-Ein minimalistisches Android-Puzzle für kurze, konzentrierte Spielsitzungen.
-PULSE bewegt sich selbst. Der Mensch manipuliert den Raum über UI-Werkzeuge.
-Claim: **THE UI IS THE GAME.** Oberfläche: Deutsch; Produkt- und Werkzeugnamen bleiben Englisch.
+**THE UI IS THE GAME.** Ein minimalistisches Android-Puzzle für konzentrierte,
+kurze Spielsitzungen. PULSE bewegt sich automatisch; Spieler verändern einzelne
+bewegliche Objekte mit PAUSE (3 s), REWIND (aufgezeichnete 2 s) und RESET (Anfangszustand).
+Die Kampagne hat20 handgestaltete Räume: FREEZE, REWIND, RESET und COMBINE,
+jeweils fünf Levels. Deutsche Oberfläche; deutsche und englische Storetexte.
 
-Version 0.1.0 enthält Start, Levelübersicht, Einstellungen und eine spielbare,
-von Hand definierte Testszene „Erstkontakt“. PAUSE friert nur die bewegliche
-Barriere ein; PULSE läuft weiter. Ohne Eingriff kollidiert PULSE. Ein rechtzeitig
-angehaltener, freier Durchgang führt zum Ziel. NEUSTART stellt den Anfang her.
+Ziehen sowie Werkzeug-antippen/Ziel-antippen sind gleichwertige Steuerungen.
+Werkzeugbudgets, faire Timingfenster und mehrere voneinander unabhängige oder
+streckenabhängig gestartete Objekte bilden die Rätsel. Fortschritt, Einstellungen
+und ein unterbrochener Lauf bleiben lokal erhalten. Das Spiel funktioniert stumm
+und offline; kein Konto, Tracking, Werbung, Abo oder In-App-Kauf.
 
-Offline, lokal gespeichert, ohne Konto, Werbung, Monetarisierung oder Tracking.
-Keine 20 Levels, kein Generator, kein REWIND in dieser Phase. Gesperrte Einträge
-in der Levelauswahl sind ausdrücklich als Ausblick auf Phase 2 gekennzeichnet.
+Material 3, vorhandene Markenpalette, Roboto/Systemschrift und native Android-
+Bedienkonventionen bleiben die visuelle Basis. Reduzierte Menü-/Effektanimationen
+ändern keine Spielregeln. Kein Generator in Phase 2, keine Phase 3-Abhängigkeit.
+Produktive Signierung und Store-Veröffentlichung verlangen ausdrückliche Freigabe.

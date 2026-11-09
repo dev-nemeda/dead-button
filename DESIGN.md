@@ -34,3 +34,31 @@ unabhängig. App-Hintergrund pausiert einen Lauf bis zur expliziten Fortsetzung.
 Level: gesperrt, verfügbar, abgeschlossen (nicht nur über Farbe unterscheidbar).
 Spiel: bereit, läuft, pausiert, Erfolg, Kollision. Speicherfehler bleiben sichtbar
 und bieten Wiederholen an. Keine gesperrte Vorschau öffnet eine leere Spielseite.
+
+## Phase 2 · tatsächlich übernommene Impeccable-Prinzipien
+
+Die visuelle Welt aus Phase 1 bleibt erhalten; keine Web-Bibliothek wurde integriert.
+Der nicht installierte Launcher wurde nicht als ausgeführt dargestellt. Übernommen
+und im nativen Flutter-Code umgesetzt wurden:
+
+- Material 3 als Android-Regelwerk: native AppBars, Buttons, Karten, Dropdowns,
+  Switches, Dialoge und System-Back statt nachgebauter Web-/iOS-Controls.
+- Farben über vollständige M3-Rollen, kontrastreiche On-Farben und bereits getestete
+  Light-/Dark-Paare. Keine Verläufe, Glaseffekte oder dekorativen Schatten.
+- Typografierollen und Systemschrift; Start-/Zielbeschriftungen werden im Renderer
+  in Bildschirmkoordinaten lesbar gehalten, statt immer mit der Welt zu schrumpfen.
+- Safe Areas, begrenzte Inhaltsbreite, kompakte Kopfzeile und feste Werkzeugleiste.
+  Kleine Höhe erhält eine eigene Anordnung; auch Erfolg/Fehlschlag bleibt bedienbar.
+- Mindestens48 dp große native Ziele; bei überlappenden erweiterten Treffflächen
+  entscheidet die Entfernung zum sichtbaren Objekt, nicht die Stack-Reihenfolge.
+- Redundantes Feedback: Beschriftung, Symbol, Zustandsform und Farbe. PAUSE hat
+  einen funktionalen Restzeitring; invalides Targeting erklärt die Ablehnung.
+- Wenige zweckgebundene Bewegungen: Aufnahme/Ablage, Objektwirkungen, Ziel/Kollision
+  und Material-Routen. App-/System-Reduce-Motion deaktiviert Dekoration; der
+  notwendige Countdown und die deterministische Spielbewegung bleiben erhalten.
+- Ehrliche Daten/Assets:20reale Leveldefinitionen, dokumentierte getestete Lösungen,
+  selbst synthetisierte lokale Effekte, keine fiktiven Screenshots oder Prüfergebnisse.
+
+Automatische Widget-Prüfungen decken 320×568,568×320 und 1200×800 mit Schriftfaktor 1.8,
+Drag/Tap und Abschlusszustände ab. Das ist kein Ersatz für Android-Screenshots oder
+physische Geräteabnahme; der tatsächliche native Prüfstand steht im Prüfbericht.

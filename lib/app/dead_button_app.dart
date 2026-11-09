@@ -6,6 +6,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 
 import '../design/app_theme.dart';
 import '../levels/level_definition.dart';
+import '../levels/level_catalog.dart';
 import '../screens/game_screen.dart';
 import '../screens/home_screen.dart';
 import '../screens/levels_screen.dart';
@@ -17,10 +18,12 @@ class DeadButtonApp extends StatefulWidget {
   const DeadButtonApp({
     required this.controller,
     required this.level,
+    this.catalog,
     super.key,
   });
   final AppController controller;
   final LevelDefinition level;
+  final LevelCatalog? catalog;
 
   @override
   State<DeadButtonApp> createState() => _DeadButtonAppState();
@@ -101,18 +104,43 @@ class _DeadButtonAppState extends State<DeadButtonApp>
         );
       },
       onGenerateRoute: (settings) {
-        final screen = switch (settings.name) {
-          '/levels' => LevelsScreen(
-            controller: widget.controller,
-            level: widget.level,
-          ),
-          '/settings' => SettingsScreen(controller: widget.controller),
-          '/game' => GameScreen(
-            controller: widget.controller,
-            level: widget.level,
-          ),
-          _ => HomeScreen(controller: widget.controller, level: widget.level),
-        };
+        final catalog = widget.catalog ?? LevelCatalog([widget.level]);
+        Widget screen;
+        switch (settings.name) {
+          case '/levels':
+            screen = LevelsScreen(
+              controller: widget.controller,
+              level: widget.level,
+              catalog: catalog,
+            );
+          case '/settings':
+            screen = SettingsScreen(controller: widget.controller);
+          case '/game':
+            final id = settings.arguments is String
+                ? settings.arguments! as String
+                : widget.controller.recommendedLevelId;
+            final level = catalog.findById(id);
+            if (level == null ||
+                !widget.controller.unlockedLevelIds.contains(id)) {
+              screen = LevelsScreen(
+                controller: widget.controller,
+                level: widget.level,
+                catalog: catalog,
+              );
+            } else {
+              unawaited(widget.controller.beginLevel(id));
+              screen = GameScreen(
+                controller: widget.controller,
+                level: level,
+                catalog: catalog,
+              );
+            }
+          default:
+            screen = HomeScreen(
+              controller: widget.controller,
+              level: widget.level,
+            );
+        }
         return _AppPageRoute(
           settings: settings,
           builder: (_) => screen,

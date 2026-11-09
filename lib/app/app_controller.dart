@@ -8,25 +8,70 @@ import '../settings/app_settings.dart';
 import '../storage/app_repository.dart';
 
 final class AppController extends ChangeNotifier {
-  AppController(this.repository, this.feedback) {
+  AppController(
+    this.repository,
+    this.feedback, {
+    List<String> levelOrder = const ['first_contact'],
+  }) : levelOrder = List.unmodifiable(levelOrder) {
+    if (levelOrder.isEmpty || levelOrder.toSet().length != levelOrder.length) {
+      throw ArgumentError('A nonempty, unique level order is required.');
+    }
     final loaded = repository.load();
     _settings = loaded.settings;
-    _completed = {...loaded.completed};
+    _completed = loaded.completed.where(levelOrder.contains).toSet();
+    _unlocked = {
+      levelOrder.first,
+      ...loaded.unlocked.where(levelOrder.contains),
+    };
+    for (final id in _completed) {
+      _unlocked.add(id);
+      final next = levelOrder.indexOf(id) + 1;
+      if (next < levelOrder.length) _unlocked.add(levelOrder[next]);
+    }
+    _currentLevelId = _unlocked.contains(loaded.currentLevelId)
+        ? loaded.currentLevelId
+        : levelOrder.first;
+    _activeRun = loaded.activeRun;
+    if (_activeRun != null &&
+        (!_unlocked.contains(_activeRun!['levelId']) ||
+            _completed.contains(_activeRun!['levelId']))) {
+      _activeRun = null;
+    }
     loadNotice = loaded.notice;
     unawaited(feedback.configure(_settings));
   }
 
   final AppRepository repository;
   final FeedbackService feedback;
+  final List<String> levelOrder;
   late AppSettings _settings;
-  late Set<String> _completed;
-  String? loadNotice;
-  String? saveError;
+  late Set<String> _completed, _unlocked;
+  late String _currentLevelId;
+  Map<String, dynamic>? _activeRun;
+  String? loadNotice, saveError;
   Future<void> _writes = Future.value();
   bool _disposed = false;
 
   AppSettings get settings => _settings;
-  LevelProgress get progress => LevelProgress(Set.unmodifiable(_completed));
+  String get currentLevelId => _currentLevelId;
+  Set<String> get unlockedLevelIds => Set.unmodifiable(_unlocked);
+  LevelProgress get progress =>
+      LevelProgress(Set.unmodifiable(_completed), unlocked: unlockedLevelIds);
+  String get recommendedLevelId {
+    final resumeId = _activeRun?['levelId'];
+    if (resumeId is String && _unlocked.contains(resumeId)) return resumeId;
+    if (!_completed.contains(_currentLevelId) &&
+        _unlocked.contains(_currentLevelId)) {
+      return _currentLevelId;
+    }
+    return levelOrder.firstWhere(
+      (id) => !_completed.contains(id) && _unlocked.contains(id),
+      orElse: () => levelOrder.last,
+    );
+  }
+
+  Map<String, dynamic>? runForLevel(String id) =>
+      _activeRun?['levelId'] == id ? _activeRun : null;
 
   void _notify() {
     if (!_disposed) notifyListeners();
@@ -39,36 +84,93 @@ final class AppController extends ChangeNotifier {
     return _save();
   }
 
+  Future<bool> beginLevel(String id) {
+    if (!_unlocked.contains(id) || !levelOrder.contains(id)) {
+      throw ArgumentError('Level is locked.');
+    }
+    _currentLevelId = id;
+    if (_activeRun?['levelId'] != id) {
+      _activeRun = null;
+    }
+    return _save(forceNotify: true);
+  }
+
+  Future<bool> saveRun(Map<String, Object?> snapshot) {
+    final id = snapshot['levelId'];
+    if (id is! String || !_unlocked.contains(id)) return Future.value(false);
+    final previousRunId = _activeRun?['levelId'];
+    final previousLevelId = _currentLevelId;
+    _currentLevelId = id;
+    _activeRun =
+        !_completed.contains(id) &&
+            ['ready', 'running'].contains(snapshot['status'])
+        ? Map<String, dynamic>.from(snapshot)
+        : null;
+    // No synchronous notify here: this callback also runs during route disposal.
+    return _save(
+      forceNotify:
+          previousRunId != _activeRun?['levelId'] || previousLevelId != id,
+    );
+  }
+
   Future<bool> completeLevel(String id) {
+    if (!_unlocked.contains(id)) {
+      throw ArgumentError('Cannot complete a locked level.');
+    }
     if (!_completed.add(id)) return _writes.then((_) => saveError == null);
+    final next = levelOrder.indexOf(id) + 1;
+    if (next < levelOrder.length) _unlocked.add(levelOrder[next]);
+    if (_activeRun?['levelId'] == id) _activeRun = null;
+    _notify();
+    return _save();
+  }
+
+  Future<bool> resetProgress() {
+    _completed.clear();
+    _unlocked = {levelOrder.first};
+    _currentLevelId = levelOrder.first;
+    _activeRun = null;
     _notify();
     return _save();
   }
 
   Future<bool> retrySave() => _save();
 
-  Future<bool> _save() {
+  Future<bool> _save({bool forceNotify = false}) {
     final settings = _settings;
     final completed = {..._completed};
+    final unlocked = {..._unlocked};
+    final current = _currentLevelId;
+    final run = _activeRun;
     final result = Completer<bool>();
     _writes = _writes.then((_) async {
+      final previousError = saveError;
+      final previousNotice = loadNotice;
       try {
-        await repository.save(settings, completed);
+        await repository.save(
+          settings,
+          completed,
+          unlocked: unlocked,
+          currentLevelId: current,
+          activeRun: run,
+        );
         saveError = null;
         loadNotice = null;
         result.complete(true);
       } on FutureStorageVersion {
         saveError =
-            'Diese Daten gehören zu einer neueren App-Version. '
-            'Bitte aktualisiere die App.';
+            'Diese Daten gehören zu einer neueren App-Version. Bitte aktualisiere die App.';
         result.complete(false);
       } on Object {
         saveError =
-            'Änderungen sind nur für diese Sitzung gespeichert. '
-            'Bitte versuche es erneut.';
+            'Änderungen sind nur für diese Sitzung gespeichert. Bitte versuche es erneut.';
         result.complete(false);
       }
-      _notify();
+      if (forceNotify ||
+          previousError != saveError ||
+          previousNotice != loadNotice) {
+        _notify();
+      }
     });
     return result.future;
   }

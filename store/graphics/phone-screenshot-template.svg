@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920" role="img" aria-labelledby="title desc">
+  <title id="title">Phone screenshot TEMPLATE — no gameplay captured</title>
+  <desc id="desc">A visibly labeled empty planning surface for a real native Android 1080 by 1920 capture. Do not upload this placeholder.</desc>
+  <rect width="1080" height="1920" fill="#10131A"/>
+  <rect x="64" y="190" width="952" height="1456" fill="#171D29" stroke="#7EE3D1" stroke-width="4" stroke-dasharray="20 18"/>
+  <path d="M120 250L960 1586M960 250L120 1586" fill="none" stroke="#33414D" stroke-width="4"/>
+  <rect x="120" y="748" width="840" height="360" fill="#10131A"/>
+  <text x="540" y="842" text-anchor="middle" fill="#F0F2F8" font-family="sans-serif" font-size="46" font-weight="700">REAL ANDROID CAPTURE</text>
+  <text x="540" y="928" text-anchor="middle" fill="#7EE3D1" font-family="sans-serif" font-size="36">REPLACE THIS ENTIRE IMAGE</text>
+  <text x="540" y="1002" text-anchor="middle" fill="#F0F2F8" font-family="sans-serif" font-size="30">1080 × 1920 · 9:16</text>
+  <text x="540" y="1062" text-anchor="middle" fill="#F0F2F8" font-family="sans-serif" font-size="30">No native screenshot exists in this file.</text>
+  <rect y="1740" width="1080" height="180" fill="#342B48"/>
+  <text x="540" y="1852" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="44" font-weight="700">TEMPLATE · DO NOT UPLOAD</text>
+</svg>
