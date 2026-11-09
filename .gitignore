@@ -1,0 +1,19 @@
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+build/
+coverage/
+android/.gradle/
+android/local.properties
+android/key.properties
+*.jks
+*.keystore
+# Local tools, IDEs, and review artifacts
+.idea/
+*.iml
+.DS_Store
+.superpowers/
+.impeccable/review/
+*.log
