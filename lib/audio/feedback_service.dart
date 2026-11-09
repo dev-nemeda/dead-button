@@ -46,11 +46,13 @@ final class FeedbackService {
   Future<void> emit(FeedbackEvent event) => _run(() async {
     if (!_foreground) return;
     if (_settings.soundEffects) {
-      await backend?.playEffect('audio/${switch (event) {
-        FeedbackEvent.tool => 'tool',
-        FeedbackEvent.success => 'success',
-        FeedbackEvent.collision => 'collision',
-      }}.wav');
+      await backend?.playEffect(
+        'audio/${switch (event) {
+          FeedbackEvent.tool => 'tool',
+          FeedbackEvent.success => 'success',
+          FeedbackEvent.collision => 'collision',
+        }}.wav',
+      );
     }
     if (_settings.haptics) await backend?.haptic();
   });

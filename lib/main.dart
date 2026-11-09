@@ -15,9 +15,10 @@ import 'storage/preferences_store.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-  final level = LevelDefinition.fromJson(jsonDecode(
-    await rootBundle.loadString('assets/levels/first_contact.json'),
-  ) as Map<String, dynamic>);
+  final level = LevelDefinition.fromJson(
+    jsonDecode(await rootBundle.loadString('assets/levels/first_contact.json'))
+        as Map<String, dynamic>,
+  );
   KeyValueStore store;
   try {
     store = PreferencesStore(await SharedPreferences.getInstance());

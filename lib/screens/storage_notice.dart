@@ -20,15 +20,23 @@ class StorageNotice extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         child: Padding(
           padding: const EdgeInsets.all(16),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Semantics(liveRegion: true, child: Text(message,
-              style: TextStyle(color: colors.onErrorContainer))),
-            if (controller.saveError != null)
-              TextButton(
-                onPressed: () => unawaited(controller.retrySave()),
-                child: const Text('ERNEUT SPEICHERN'),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Semantics(
+                liveRegion: true,
+                child: Text(
+                  message,
+                  style: TextStyle(color: colors.onErrorContainer),
+                ),
               ),
-          ]),
+              if (controller.saveError != null)
+                TextButton(
+                  onPressed: () => unawaited(controller.retrySave()),
+                  child: const Text('ERNEUT SPEICHERN'),
+                ),
+            ],
+          ),
         ),
       ),
     );

@@ -160,32 +160,48 @@ final class LevelDefinition {
   }
 
   void _validate() {
-    if (id.isEmpty || title.isEmpty || width <= 0 || height <= 0 ||
-        pulseSpeed <= 0 || pulseRadius <= 0 || path.length < 2) {
+    if (id.isEmpty ||
+        title.isEmpty ||
+        width <= 0 ||
+        height <= 0 ||
+        pulseSpeed <= 0 ||
+        pulseRadius <= 0 ||
+        path.length < 2) {
       throw const FormatException('Invalid level dimensions or identity.');
     }
     if (source == LevelSource.generated &&
-        (seed == null || generatorVersion == null || generatorVersion!.isEmpty)) {
+        (seed == null ||
+            generatorVersion == null ||
+            generatorVersion!.isEmpty)) {
       throw const FormatException('Generated levels require provenance.');
     }
     for (var i = 0; i < path.length; i++) {
       final p = path[i];
-      if (p.x < pulseRadius || p.x > width - pulseRadius ||
-          p.y < pulseRadius || p.y > height - pulseRadius) {
+      if (p.x < pulseRadius ||
+          p.x > width - pulseRadius ||
+          p.y < pulseRadius ||
+          p.y > height - pulseRadius) {
         throw const FormatException('PULSE path leaves the room.');
       }
       if (i > 0) {
         final previous = path[i - 1];
         if ((previous.x != p.x && previous.y != p.y) || previous == p) {
-          throw const FormatException('Path must have nonzero orthogonal legs.');
+          throw const FormatException(
+            'Path must have nonzero orthogonal legs.',
+          );
         }
       }
     }
     final b = barrier;
-    if (b.width <= 0 || b.height <= 0 || b.halfPeriodTicks <= 0 ||
-        b.minY >= b.maxY || b.x - b.width / 2 < 0 ||
-        b.x + b.width / 2 > width || b.minY - b.height / 2 < 0 ||
-        b.maxY + b.height / 2 > height || totalDistance < math.max(1, pulseSpeed)) {
+    if (b.width <= 0 ||
+        b.height <= 0 ||
+        b.halfPeriodTicks <= 0 ||
+        b.minY >= b.maxY ||
+        b.x - b.width / 2 < 0 ||
+        b.x + b.width / 2 > width ||
+        b.minY - b.height / 2 < 0 ||
+        b.maxY + b.height / 2 > height ||
+        totalDistance < math.max(1, pulseSpeed)) {
       throw const FormatException('Invalid moving barrier.');
     }
   }

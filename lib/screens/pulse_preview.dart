@@ -11,9 +11,11 @@ class PulsePreview extends StatefulWidget {
   State<PulsePreview> createState() => _PulsePreviewState();
 }
 
-class _PulsePreviewState extends State<PulsePreview> with SingleTickerProviderStateMixin {
+class _PulsePreviewState extends State<PulsePreview>
+    with SingleTickerProviderStateMixin {
   late final AnimationController _animation = AnimationController(
-    vsync: this, duration: const Duration(seconds: 8),
+    vsync: this,
+    duration: const Duration(seconds: 8),
   );
 
   @override
@@ -28,32 +30,45 @@ class _PulsePreviewState extends State<PulsePreview> with SingleTickerProviderSt
   }
 
   @override
-  void dispose() { _animation.dispose(); super.dispose(); }
+  void dispose() {
+    _animation.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
     child: AspectRatio(
       aspectRatio: widget.level.width / widget.level.height,
-      child: CustomPaint(painter: _PreviewPainter(
-        widget.level, Theme.of(context).colorScheme, _animation,
-      )),
+      child: CustomPaint(
+        painter: _PreviewPainter(
+          widget.level,
+          Theme.of(context).colorScheme,
+          _animation,
+        ),
+      ),
     ),
   );
 }
 
 class _PreviewPainter extends CustomPainter {
-  _PreviewPainter(this.level, this.colors, this.animation) : super(repaint: animation);
+  _PreviewPainter(this.level, this.colors, this.animation)
+    : super(repaint: animation);
   final LevelDefinition level;
   final ColorScheme colors;
   final Animation<double> animation;
 
   @override
-  void paint(Canvas canvas, Size size) => SceneRenderer(level, colors).paint(canvas, size,
-    pulse: level.pointAtDistance((level.totalDistance * animation.value).floor()),
+  void paint(Canvas canvas, Size size) => SceneRenderer(level, colors).paint(
+    canvas,
+    size,
+    pulse: level.pointAtDistance(
+      (level.totalDistance * animation.value).floor(),
+    ),
     barrierTick: 89,
     frozen: true,
   );
 
   @override
-  bool shouldRepaint(_PreviewPainter oldDelegate) => oldDelegate.colors != colors || oldDelegate.level != level;
+  bool shouldRepaint(_PreviewPainter oldDelegate) =>
+      oldDelegate.colors != colors || oldDelegate.level != level;
 }

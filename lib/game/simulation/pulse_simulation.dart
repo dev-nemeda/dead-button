@@ -35,7 +35,9 @@ final class SimulationState {
 
 /// No Flutter, Flame, IO, wall clock, or random state may enter this class.
 final class PulseSimulation {
-  PulseSimulation(this.level) { reset(); }
+  PulseSimulation(this.level) {
+    reset();
+  }
 
   final LevelDefinition level;
   late SimulationState _state;
@@ -85,7 +87,10 @@ final class PulseSimulation {
       }
     }
     final barrierTick = before.barrierTick + (frozen ? 0 : 1);
-    final distance = math.min(before.distance + level.pulseSpeed, level.totalDistance);
+    final distance = math.min(
+      before.distance + level.pulseSpeed,
+      level.totalDistance,
+    );
     final travel = level.travel(before.distance, distance);
     final oldY = level.barrier.centerAtTick(before.barrierTick);
     final newY = level.barrier.centerAtTick(barrierTick);
@@ -115,8 +120,8 @@ final class PulseSimulation {
       status: hit
           ? SimulationStatus.lost
           : distance == level.totalDistance
-              ? SimulationStatus.won
-              : SimulationStatus.running,
+          ? SimulationStatus.won
+          : SimulationStatus.running,
       tick: tick,
       distance: distance,
       pulse: level.pointAtDistance(distance),

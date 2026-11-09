@@ -77,7 +77,9 @@ void main() {
   });
 
   test('commands cannot be silently injected into the past', () {
-    final simulation = PulseSimulation(testLevel())..start()..step();
+    final simulation = PulseSimulation(testLevel())
+      ..start()
+      ..step();
     expect(
       () => simulation.schedule(
         const ToolCommand(tick: 1, tool: GameTool.pauseBarrier),
@@ -103,10 +105,7 @@ void main() {
 
   test('swept collision catches tunneling and respects rounded corners', () {
     const rect = WorldRect(left: 100, top: 100, width: 20, height: 100);
-    expect(
-      sweptCircleHitsRect(0, 150, 300, 150, 10, rect),
-      isTrue,
-    );
+    expect(sweptCircleHitsRect(0, 150, 300, 150, 10, rect), isTrue);
     expect(sweptCircleHitsRect(0, 80, 300, 80, 10, rect), isFalse);
     expect(sweptCircleHitsRect(92, 92, 92, 92, 10, rect), isFalse);
     expect(sweptCircleHitsRect(100, 90, 100, 90, 10, rect), isTrue);
@@ -124,7 +123,13 @@ void main() {
   test('invalid routes, geometry and generated provenance are rejected', () {
     final data = testLevel().toJson();
     expect(
-      () => LevelDefinition.fromJson({...data, 'path': [[0, 0], [10, 10]]}),
+      () => LevelDefinition.fromJson({
+        ...data,
+        'path': [
+          [0, 0],
+          [10, 10],
+        ],
+      }),
       throwsFormatException,
     );
     expect(

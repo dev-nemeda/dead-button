@@ -14,7 +14,11 @@ import '../settings/app_settings.dart';
 import 'app_controller.dart';
 
 class DeadButtonApp extends StatefulWidget {
-  const DeadButtonApp({required this.controller, required this.level, super.key});
+  const DeadButtonApp({
+    required this.controller,
+    required this.level,
+    super.key,
+  });
   final AppController controller;
   final LevelDefinition level;
 
@@ -22,7 +26,8 @@ class DeadButtonApp extends StatefulWidget {
   State<DeadButtonApp> createState() => _DeadButtonAppState();
 }
 
-class _DeadButtonAppState extends State<DeadButtonApp> with WidgetsBindingObserver {
+class _DeadButtonAppState extends State<DeadButtonApp>
+    with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
@@ -37,7 +42,11 @@ class _DeadButtonAppState extends State<DeadButtonApp> with WidgetsBindingObserv
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    unawaited(widget.controller.feedback.setForeground(state == AppLifecycleState.resumed));
+    unawaited(
+      widget.controller.feedback.setForeground(
+        state == AppLifecycleState.resumed,
+      ),
+    );
   }
 
   @override
@@ -59,9 +68,15 @@ class _DeadButtonAppState extends State<DeadButtonApp> with WidgetsBindingObserv
         AppThemeMode.light => ThemeMode.light,
         AppThemeMode.dark => ThemeMode.dark,
       },
-      themeAnimationDuration: widget.controller.settings.reduceMotion ||
-          WidgetsBinding.instance.platformDispatcher.accessibilityFeatures.disableAnimations
-          ? Duration.zero : const Duration(milliseconds: 200),
+      themeAnimationDuration:
+          widget.controller.settings.reduceMotion ||
+              WidgetsBinding
+                  .instance
+                  .platformDispatcher
+                  .accessibilityFeatures
+                  .disableAnimations
+          ? Duration.zero
+          : const Duration(milliseconds: 200),
       builder: (context, child) {
         final media = MediaQuery.of(context);
         final dark = Theme.of(context).brightness == Brightness.dark;
@@ -71,27 +86,43 @@ class _DeadButtonAppState extends State<DeadButtonApp> with WidgetsBindingObserv
             systemNavigationBarColor: Colors.transparent,
             statusBarIconBrightness: dark ? Brightness.light : Brightness.dark,
             statusBarBrightness: dark ? Brightness.dark : Brightness.light,
-            systemNavigationBarIconBrightness: dark ? Brightness.light : Brightness.dark,
+            systemNavigationBarIconBrightness: dark
+                ? Brightness.light
+                : Brightness.dark,
           ),
           child: MediaQuery(
-            data: media.copyWith(disableAnimations:
-                media.disableAnimations || widget.controller.settings.reduceMotion),
+            data: media.copyWith(
+              disableAnimations:
+                  media.disableAnimations ||
+                  widget.controller.settings.reduceMotion,
+            ),
             child: child!,
           ),
         );
       },
       onGenerateRoute: (settings) {
         final screen = switch (settings.name) {
-          '/levels' => LevelsScreen(controller: widget.controller, level: widget.level),
+          '/levels' => LevelsScreen(
+            controller: widget.controller,
+            level: widget.level,
+          ),
           '/settings' => SettingsScreen(controller: widget.controller),
-          '/game' => GameScreen(controller: widget.controller, level: widget.level),
+          '/game' => GameScreen(
+            controller: widget.controller,
+            level: widget.level,
+          ),
           _ => HomeScreen(controller: widget.controller, level: widget.level),
         };
         return _AppPageRoute(
           settings: settings,
           builder: (_) => screen,
-          reduceMotion: () => widget.controller.settings.reduceMotion ||
-              WidgetsBinding.instance.platformDispatcher.accessibilityFeatures.disableAnimations,
+          reduceMotion: () =>
+              widget.controller.settings.reduceMotion ||
+              WidgetsBinding
+                  .instance
+                  .platformDispatcher
+                  .accessibilityFeatures
+                  .disableAnimations,
         );
       },
     ),
@@ -99,17 +130,28 @@ class _DeadButtonAppState extends State<DeadButtonApp> with WidgetsBindingObserv
 }
 
 class _AppPageRoute extends MaterialPageRoute<void> {
-  _AppPageRoute({required super.settings, required super.builder, required this.reduceMotion});
+  _AppPageRoute({
+    required super.settings,
+    required super.builder,
+    required this.reduceMotion,
+  });
   final bool Function() reduceMotion;
 
   @override
-  Duration get transitionDuration => reduceMotion() ? Duration.zero : super.transitionDuration;
+  Duration get transitionDuration =>
+      reduceMotion() ? Duration.zero : super.transitionDuration;
 
   @override
-  Duration get reverseTransitionDuration => reduceMotion() ? Duration.zero : super.reverseTransitionDuration;
+  Duration get reverseTransitionDuration =>
+      reduceMotion() ? Duration.zero : super.reverseTransitionDuration;
 
   @override
-  Widget buildTransitions(BuildContext context, Animation<double> animation,
-      Animation<double> secondaryAnimation, Widget child) => reduceMotion()
-          ? child : super.buildTransitions(context, animation, secondaryAnimation, child);
+  Widget buildTransitions(
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) => reduceMotion()
+      ? child
+      : super.buildTransitions(context, animation, secondaryAnimation, child);
 }

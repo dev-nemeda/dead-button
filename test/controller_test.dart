@@ -24,12 +24,18 @@ final class RecordingAudio implements AudioBackend {
 void main() {
   test('rapid updates persist in order and completion is idempotent', () async {
     final store = MemoryStore();
-    final controller = AppController(AppRepository(store), FeedbackService(null));
+    final controller = AppController(
+      AppRepository(store),
+      FeedbackService(null),
+    );
     final first = controller.updateSettings(
       controller.settings.copyWith(theme: AppThemeMode.dark),
     );
     final second = controller.updateSettings(
-      controller.settings.copyWith(theme: AppThemeMode.light, reduceMotion: true),
+      controller.settings.copyWith(
+        theme: AppThemeMode.light,
+        reduceMotion: true,
+      ),
     );
     await Future.wait([first, second]);
     await controller.completeLevel('first_contact');
@@ -43,10 +49,16 @@ void main() {
 
   test('failed writes remain visible and can actually be retried', () async {
     final store = MemoryStore()..failWrites = true;
-    final controller = AppController(AppRepository(store), FeedbackService(null));
-    expect(await controller.updateSettings(
-      controller.settings.copyWith(music: false),
-    ), isFalse);
+    final controller = AppController(
+      AppRepository(store),
+      FeedbackService(null),
+    );
+    expect(
+      await controller.updateSettings(
+        controller.settings.copyWith(music: false),
+      ),
+      isFalse,
+    );
     expect(controller.saveError, isNotNull);
     store.failWrites = false;
     expect(await controller.retrySave(), isTrue);
@@ -55,26 +67,29 @@ void main() {
     controller.dispose();
   });
 
-  test('music, effects and haptics respect separate toggles and lifecycle', () async {
-    final backend = RecordingAudio();
-    final feedback = FeedbackService(backend);
-    await feedback.configure(const AppSettings(soundEffects: false));
-    await feedback.emit(FeedbackEvent.success);
-    expect(backend.music, isTrue);
-    expect(backend.effects, isEmpty);
-    expect(backend.haptics, 1);
-    await feedback.configure(const AppSettings(music: false, haptics: false));
-    await feedback.emit(FeedbackEvent.collision);
-    expect(backend.music, isFalse);
-    expect(backend.effects, ['audio/collision.wav']);
-    expect(backend.haptics, 1);
-    await feedback.configure(const AppSettings());
-    await feedback.setForeground(false);
-    await feedback.emit(FeedbackEvent.success);
-    expect(backend.music, isFalse);
-    expect(backend.effects, hasLength(1));
-    await feedback.setForeground(true);
-    expect(backend.music, isTrue);
-    await feedback.dispose();
-  });
+  test(
+    'music, effects and haptics respect separate toggles and lifecycle',
+    () async {
+      final backend = RecordingAudio();
+      final feedback = FeedbackService(backend);
+      await feedback.configure(const AppSettings(soundEffects: false));
+      await feedback.emit(FeedbackEvent.success);
+      expect(backend.music, isTrue);
+      expect(backend.effects, isEmpty);
+      expect(backend.haptics, 1);
+      await feedback.configure(const AppSettings(music: false, haptics: false));
+      await feedback.emit(FeedbackEvent.collision);
+      expect(backend.music, isFalse);
+      expect(backend.effects, ['audio/collision.wav']);
+      expect(backend.haptics, 1);
+      await feedback.configure(const AppSettings());
+      await feedback.setForeground(false);
+      await feedback.emit(FeedbackEvent.success);
+      expect(backend.music, isFalse);
+      expect(backend.effects, hasLength(1));
+      await feedback.setForeground(true);
+      expect(backend.music, isTrue);
+      await feedback.dispose();
+    },
+  );
 }

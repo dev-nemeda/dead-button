@@ -6,7 +6,7 @@ import 'scene_renderer.dart';
 
 final class DeadButtonGame extends FlameGame {
   DeadButtonGame({required this.session, required ColorScheme colors})
-      : renderer = SceneRenderer(session.simulation.level, colors);
+    : renderer = SceneRenderer(session.simulation.level, colors);
 
   final GameSession session;
   SceneRenderer renderer;
@@ -24,7 +24,9 @@ final class DeadButtonGame extends FlameGame {
   void render(Canvas canvas) {
     super.render(canvas);
     final state = session.state;
-    renderer.paint(canvas, Size(size.x, size.y),
+    renderer.paint(
+      canvas,
+      Size(size.x, size.y),
       pulse: state.pulse,
       barrierTick: state.barrierTick,
       frozen: state.barrierFrozen,

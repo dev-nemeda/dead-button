@@ -24,7 +24,8 @@ final class GameSession extends ChangeNotifier {
   void startOrResume() {
     if (suspended) {
       suspended = false;
-    } else if (state.status == SimulationStatus.won || state.status == SimulationStatus.lost) {
+    } else if (state.status == SimulationStatus.won ||
+        state.status == SimulationStatus.lost) {
       simulation.reset();
     }
     _clock.reset();
@@ -48,7 +49,9 @@ final class GameSession extends ChangeNotifier {
 
   void toggleBarrier() {
     if (state.status != SimulationStatus.running || suspended) return;
-    simulation.schedule(ToolCommand(tick: state.tick + 1, tool: GameTool.pauseBarrier));
+    simulation.schedule(
+      ToolCommand(tick: state.tick + 1, tool: GameTool.pauseBarrier),
+    );
     onFeedback(FeedbackEvent.tool);
   }
 
@@ -65,7 +68,8 @@ final class GameSession extends ChangeNotifier {
         onFeedback(FeedbackEvent.collision);
       }
     }
-    if (before.status != after.status || before.barrierFrozen != after.barrierFrozen) {
+    if (before.status != after.status ||
+        before.barrierFrozen != after.barrierFrozen) {
       notifyListeners();
     }
   }

@@ -58,11 +58,13 @@ final class AppController extends ChangeNotifier {
         loadNotice = null;
         result.complete(true);
       } on FutureStorageVersion {
-        saveError = 'Diese Daten gehören zu einer neueren App-Version. '
+        saveError =
+            'Diese Daten gehören zu einer neueren App-Version. '
             'Bitte aktualisiere die App.';
         result.complete(false);
       } on Object {
-        saveError = 'Änderungen sind nur für diese Sitzung gespeichert. '
+        saveError =
+            'Änderungen sind nur für diese Sitzung gespeichert. '
             'Bitte versuche es erneut.';
         result.complete(false);
       }

@@ -36,18 +36,22 @@ final class AppRepository {
       if (version is int && version > 1) {
         _readOnly = true;
         return AppSnapshot(
-          notice: 'Speicherdaten einer neueren Version erkannt. '
+          notice:
+              'Speicherdaten einer neueren Version erkannt. '
               'Bitte aktualisiere die App; diese Daten bleiben unverändert.',
         );
       }
       if (version != 1) throw const FormatException('Unknown schema');
       return AppSnapshot(
-        settings: AppSettings.fromJson(json['settings'] as Map<String, dynamic>),
+        settings: AppSettings.fromJson(
+          json['settings'] as Map<String, dynamic>,
+        ),
         completed: (json['completed'] as List<dynamic>).cast<String>().toSet(),
       );
     } on Object {
       return AppSnapshot(
-        notice: 'Lokale Daten konnten nicht gelesen werden. '
+        notice:
+            'Lokale Daten konnten nicht gelesen werden. '
             'Die App nutzt vorerst die Standardeinstellungen.',
       );
     }
@@ -55,10 +59,13 @@ final class AppRepository {
 
   Future<void> save(AppSettings settings, Set<String> completed) async {
     if (_readOnly) throw FutureStorageVersion();
-    await store.write('snapshot', jsonEncode({
-      'schemaVersion': 1,
-      'settings': settings.toJson(),
-      'completed': completed.toList()..sort(),
-    }));
+    await store.write(
+      'snapshot',
+      jsonEncode({
+        'schemaVersion': 1,
+        'settings': settings.toJson(),
+        'completed': completed.toList()..sort(),
+      }),
+    );
   }
 }

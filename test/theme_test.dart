@@ -11,6 +11,7 @@ void main() {
         final y = b.computeLuminance();
         return x > y ? (x + 0.05) / (y + 0.05) : (y + 0.05) / (x + 0.05);
       }
+
       for (final pair in [
         (scheme.onSurface, scheme.surface),
         (scheme.onSurfaceVariant, scheme.surfaceContainer),
