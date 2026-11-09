@@ -47,7 +47,25 @@ Diese Struktur-/Assetprüfungen ersetzen weder Dart-Analyse noch Spieltests.
 | Android-Emulator / physisches Gerät | Nicht gestartet/getestet |
 | Native Screenshots / visuelle Android-Abnahme | Nicht erstellt; kein Browser-Screenshot als Android-Nachweis verwendet |
 | GitHub-Actions-Lauf | Workflow angelegt, Ergebnis nicht beobachtet |
-| GitHub-PR-API | `gh api repos/dev-nemeda/dead-button` durch Netzwerkregel blockiert (Forbidden) |
+| GitHub-PR-API | `gh pr create --draft --base main --head feat/phase-1-foundation` scheitert vor Erstellung: POST `https://api.github.com/graphql` Forbidden, Exitstatus 1 |
+
+## GitHub-Übergabe
+
+`git push --atomic -u origin main feat/phase-1-foundation` war erfolgreich (Exit 0).
+Der `main`-Basiscommit ist `0538ca3423dee71ac78c0b628caa293b6699c117`;
+der erste Implementierungscommit ist `ed2b8c8`. Der Feature-Branch enthält auch
+die nachfolgenden Übergabe-Korrekturen. **Es wurde kein PR angelegt.**
+Die fertige Beschreibung steht in `docs/pull-request.md`.
+
+Vergleich/PR-Erstellung nach Freigabe:
+https://github.com/dev-nemeda/dead-button/compare/main...feat/phase-1-foundation
+
+```sh
+gh pr create --repo dev-nemeda/dead-button --base main \
+  --head feat/phase-1-foundation --draft \
+  --title 'DEAD BUTTON 0.1.0: Flutter/Flame-Grundlage und Testszene' \
+  --body-file docs/pull-request.md
+```
 
 Für Flutter sind `storage.googleapis.com`, für die PR-API `api.github.com`
 zusätzlich zum vorhandenen Package-Manager-Preset erforderlich. Beide wurden
