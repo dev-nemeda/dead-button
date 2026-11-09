@@ -17,3 +17,6 @@ android/key.properties
 .superpowers/
 .impeccable/review/
 *.log
+__pycache__/
+*.pyc
+android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java

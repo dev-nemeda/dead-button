@@ -1,0 +1,15 @@
+{
+  "platform": "flutter-android",
+  "system": "Material Design 3",
+  "direction": "quiet geometric puzzle chamber",
+  "typeface": "Roboto (system/offline)",
+  "spacing": [8, 12, 16, 24, 32, 48],
+  "cardRadius": 16,
+  "minimumTouchTarget": 48,
+  "wideBreakpoint": 840,
+  "maximumContentWidth": 1120,
+  "dark": {"surface": "#10131A", "surfaceContainer": "#191E28", "surfaceContainerHigh": "#242B38", "primary": "#7EE3D1", "secondary": "#BAA7F5", "tertiary": "#F29B8E", "onSurface": "#F0F3F6"},
+  "light": {"surface": "#F7F9FC", "surfaceContainer": "#EAEFF5", "primary": "#006B5D", "secondary": "#65518F", "tertiary": "#904839", "onSurface": "#171D28"},
+  "source": "lib/design/app_theme.dart",
+  "nativeReview": "Android screenshots require an emulator or device; browser captures are not Android evidence."
+}
