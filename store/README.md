@@ -51,7 +51,7 @@ Hash, API, Gerät/Emulator, Displaygröße, Locale, Theme und Datum protokollier
 Aufgeräumtes Testgerät ohne private Benachrichtigungen nutzen. Je Locale planen:
 
 1. Telefon: FREEZE-Szene, echter PAUSE-Einsatz.
-2. Telefon: REWIND-Szene mit tatsächlicher History-Anzeige.
+2. Telefon: REWIND-Szene während eines tatsächlichen Rückspuleffekts.
 3. Telefon: COMBINE-Szene mit PAUSE, REWIND und RESET.
 4. Tablet: echte Landscape-Ansicht, Levelauswahl und unterschiedliche Kapitel;
    mindestens vier geeignete Tablet-Aufnahmen für die gewählte Verteilung planen.

@@ -98,3 +98,12 @@ native Store-Aufnahme erstellt und keine Vorlagen als Screenshots ausgegeben.
 Die Signierungszweige und finale Store-Tauglichkeit müssen anhand der
 [Checkliste](checklist.md) weiter geprüft werden. Ein positiver Quellcheck ist
 ausdrücklich keine Veröffentlichungsfreigabe.
+
+## Nachtrag: integrierter Abschlussstand
+
+Nach diesem abgegrenzten Teilreview baute und prüfte die Integration die echte
+Debug-APK und das unsignierte Release-AAB. Die finale Suite enthält 188 Flutter-
+und 24 Python-Tests; beide Manifestdarstellungen, bundletool und statische
+PT_LOAD-Ausrichtung wurden geprüft. Aktuelle Artefakt-Hashes und alle weiterhin
+offenen Geräte-/Inhaberfreigaben stehen im maßgeblichen
+[Projektprüfbericht](../verification.md).

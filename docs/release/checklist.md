@@ -1,15 +1,17 @@
 # Release-Checkliste · 1.0.0
 
-Die Kästchen sind bewusst offen. Nur mit konkretem Nachweis, Datum und
-verantwortlicher Person schließen; ein vorbereiteter Text ist kein Testergebnis.
+Stand: 2026-11-09. Erledigte lokale Prüfungen verweisen auf den
+[Prüfbericht](../verification.md); die übrigen Kästchen bleiben offen.
+Nach Änderungen an Code, Identität, Version oder Signierung erneut prüfen.
+Ein vorbereiteter Text ist kein Testergebnis.
 
 ## Build und Identität
 
 - [ ] Eigentümer bestätigt finalen applicationId und Play-Console-Verfügbarkeit.
 - [ ] `pubspec.yaml`, gebauter VersionName `1.0.0` und höherer unbenutzter VersionCode stimmen überein.
 - [ ] Gepinnte Toolchain, Lockfile und Asset-Lizenzen geprüft; keine Secrets/Keystores/lokalen SDK-Pfade im Git-Inhalt.
-- [ ] Formatierung, `flutter analyze`, vollständige Tests und Debug-APK-Build bestanden; reale Ausgaben dokumentiert.
-- [ ] Unsigniertes Release-AAB gebaut, Hash protokolliert, `bundletool validate` bestanden.
+- [x] Formatierung, `flutter analyze`, 188 Flutter-/24 Python-Tests und x86_64-Debug-APK-Build bestanden; reale Ausgaben dokumentiert.
+- [x] Unsigniertes Release-AAB gebaut, Hash protokolliert, `bundletool validate` bestanden.
 - [ ] Aktuelles Release-Merge-Manifest aus genau diesem Build geprüft: Target ≥36, finale ID/Version, kein INTERNET/Tracking/Ads, nur nötige Permissions/Komponenten, Backup-/Transfer-Ausschlüsse.
 - [ ] 16-KB-AAB-/APK-Verpackung, native ELF-/RELRO-Ausrichtung und 16-KB-Gerätetest nachgewiesen.
 

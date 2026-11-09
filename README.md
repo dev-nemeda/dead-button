@@ -114,7 +114,7 @@ flutter build apk --debug
 `bash tool/check.sh --android` ergänzt Android-Debug-APK und unsigniertes AAB.
 Das Skript formatiert Dart-Dateien; CI prüft Formatierung ohne Änderungen.
 
-Die Tests umfassen alle 20Lösungen, Fehlschläge ohne Eingriff, ausgelassene Aktionen,
+Die Tests umfassen alle 20 Lösungen, Fehlschläge ohne Eingriff, ausgelassene Aktionen,
 ±12 Tick-Toleranzen, kombinierte Zeitfenster, Werkzeugkosten/Konflikte, Swept-
 Kollisionen,30/60/120 Hz-Determinismus, Migration/Fehlerfälle, Wiederaufnahme, Themes,
 Drag/Tippen, überlappende Touch-Ziele, große Schrift und kleine/weite Layouts.

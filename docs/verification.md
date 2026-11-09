@@ -1,26 +1,27 @@
-# Prüfbericht · DEAD BUTTON1.0.0 / Phase2
+# Prüfbericht · DEAD BUTTON 1.0.0 / Phase 2
 
-Stand:2026-11-09. Dieser Bericht trennt ausgeführte Prüfungen von offenen
+Stand: 2026-11-09. Dieser Bericht trennt ausgeführte Prüfungen von offenen
 Abnahmekriterien. Der Phase-1-Bericht liegt unverändert im Archiv.
 
 ## Tatsächlich ausgeführt
 
 | Bereich | Beobachtetes Ergebnis |
 | --- | --- |
-| Phase-1-Basis | Flutter3.47.9 / Dart3.13.7 aktiviert, Abhängigkeiten aufgelöst, Lockdatei erzeugt. Analyze ohne Befunde; nach Korrektur lokalisierter Back-/Material-Übergangs-Testannahmen25/25Tests bestanden. |
-| Integrierte Flutter-Suite | Zuletzt181Tests bestanden, Exit0. Enthält125Kampagnen-Prüfungen und Unit-/Widget-Tests. Ein späterer gezielter Resume-Notify-Regressionslauf bestand6/6; die finale Suite inklusive Textskalierungsprüfung bestand181Tests. |
-| Kampagne | Alle20dokumentierten Lösungen erreichen das echte Ziel über PulseSimulation. Ohne Eingriff oder beim Weglassen jeder dokumentierten Aktion scheitern sie. Einzelne/gemeinsame ±12Tick-Verschiebungen und sämtliche Mischungen früher/später Grenzzeitpunkte bestanden. Finale:5Objekte,8erforderliche Aktionen,940Ticks. |
-| Domain | PAUSE exakt180Ticks, tatsächliche REWIND-Historie bis120Ticks auch über RESET/PAUSE, Objekt-RESET, Kosten/Konflikte/ungültige Ziele,30/60/120Hz und lange Frames, Swept-Kollisionen, Snapshot-Historie und Befehle geprüft. |
-| Speichern | Schema1→2, Einstellungen, Freischaltung, aktueller Level, Session-Wiederherstellung ohne Nachholzeit, Schreibfehler/Wiederholen, unbekannte IDs und Schutz zukünftiger Schemata geprüft. |
-| Widgets | Native Drag-/Tap-Ziele, nur Tippen,48dp-Treffflächen, überlappende Ziele, fortgesetzter Lauf, Erfolg/Fehlschlag, Themes und320×568/568×320/1200×800 mit Schriftfaktor1.8 geprüft. |
-| Analyze | Integrierter Lauf: keine Probleme. Formatter ausgeführt; letzte Annotation-Prüfung: Analyze ohne Befunde und Formatierung ohne Änderungen. |
-| Release-Pythonchecks |22Tests bestanden, Exit0:19Manifest-/Bundle-/Store-Gate-Tests plus3ELF-Prüfungen mit echten kontrollierten XML-/ZIP-/ELF-Eingaben. |
-| Gradle-Konfiguration | Echtes :app:help Exit0. Target/Compile36, Min24, Application-ID dev.nemeda.deadbutton, signingConfig=null.7No-Key-Guard-Fälle geprüft; beabsichtigte Ablehnungen mit Exit1, alternative ID unsigniert erfolgreich. |
-| Debug-APK | Echter x86_64-Debug-Build erfolgreich; erster Build282,7s, erneuter integrierter Build11,7s. aapt2 bestätigt Name DEAD BUTTON, Version1.0.0, Code100, Min24, Target36. Debug hat INTERNET für Flutter-Entwicklung. |
-| Release-AAB | Echter unsignierter Release-Build erfolgreich,120,0s,50,4MB. Datei build/app/outputs/bundle/release/app-release.aab. Erstbuild vor der Annotation-Korrektur; finaler inkrementeller Build wird erneut geprüft. |
-| Release-Manifest | Aktuelle Merge-Ausgabe geprüft: Version1.0.0, Code100, Target36, kein INTERNET, kein debug/testOnly, Backup/Transfer ausgeschlossen, korrekte Launcher-ID und Komponenten. |
-| bundletool | Offizielles bundletool1.18.3 geladen, SHA256 gegen GitHub-Release-Digest geprüft: a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29. validate des echten AAB: Exit0. |
-| 16KB statisch | Alle8ARM64-/x86_64-Bibliotheken geprüft. libapp/libflutter PT_LOAD65536, libdartjni/libdatastore_shared_counter16384; kongruente Offsets. Exit0. Kein16KB-Laufzeitnachweis. |
+| Phase-1-Basis | Flutter 3.47.9 / Dart 3.13.7 aktiviert, Abhängigkeiten aufgelöst, Lockdatei erzeugt. Analyze ohne Befunde; nach Korrektur lokalisierter Back-/Material-Übergangs-Testannahmen 25/25 Tests bestanden. |
+| Integrierte Flutter-Suite | Final 188 Tests bestanden, Exit 0, mit Coverage. Enthält 125 Kampagnen-Prüfungen sowie Unit-/Widget-Tests einschließlich der abschließenden Persistenzregressionen. |
+| Kampagne | Alle 20 dokumentierten Lösungen erreichen das echte Ziel über PulseSimulation. Ohne Eingriff oder beim Weglassen jeder dokumentierten Aktion scheitern sie. Einzelne/gemeinsame ±12-Tick-Verschiebungen und sämtliche Mischungen früher/später Grenzzeitpunkte bestanden. Finale: 5 Objekte, 8 erforderliche Aktionen, 940 Ticks. |
+| Domain | PAUSE exakt 180 Ticks, tatsächliche REWIND-Historie bis 120 Ticks auch über RESET/PAUSE, Objekt-RESET, Kosten/Konflikte/ungültige Ziele, 30/60/120 Hz und lange Frames, Swept-Kollisionen, Snapshot-Historie und Befehle geprüft. |
+| Speichern | Schema 1→2, Einstellungen, Freischaltung, aktueller Level, Session-Wiederherstellung ohne Nachholzeit, Schreibfehler/Wiederholen, unbekannte IDs und Schutz zukünftiger Schemata geprüft. Zusätzlich: verspätete Routen-Callbacks, gleiche Level mit neuem Sitzungstoken, Fortschrittsreset, Wiederholungen abgeschlossener Levels und terminale Snapshots. |
+| Widgets | Native Drag-/Tap-Ziele, nur Tippen, 48-dp-Treffflächen, überlappende Ziele, fortgesetzter Lauf, tatsächliche WEITER-Navigation, Erfolg/Fehlschlag, Themes und 320×568/568×320/1200×800 mit Schriftfaktor 1.8 geprüft. Kleine Spielansichten zusätzlich mit 24 dp Systemleisten oben und unten. |
+| Analyze / Format | Finaler Lauf: keine Probleme, Exit 0. Formatprüfung von lib, test und optionalem Renderhelper: 39 Dateien, keine Änderungen. |
+| Release-Pythonchecks | 24 Tests bestanden, Exit 0: 21 Manifest-/Bundle-/Store-Gate-Tests plus 3 ELF-Prüfungen mit kontrollierten XML-/ZIP-/ELF-Eingaben. |
+| Gradle-Konfiguration | Echtes :app:help Exit 0. Target/Compile 36, Min 24, Application-ID dev.nemeda.deadbutton, signingConfig=null. 7 Fälle ohne Schlüssel geprüft; beabsichtigte Ablehnungen mit Exit 1, alternative ID unsigniert erfolgreich. |
+| Debug-APK | Finaler echter x86_64-Debug-Build erfolgreich, 12,1 s. aapt2 bestätigt DEAD BUTTON, Version 1.0.0, Code 100, Min 24, Target 36. Debug hat INTERNET für Flutter-Entwicklung. |
+| Release-AAB | Finaler echter unsignierter Release-Build erfolgreich, 45,8 s, 50,4 MB. Datei build/app/outputs/bundle/release/app-release.aab; nach allen Dart-/UI-/Reviewkorrekturen neu gebaut. |
+| Release-Manifest | Sowohl aktuelle Merge-Ausgabe als auch direkt per bundletool aus diesem AAB gelesene XML geprüft: Version 1.0.0, Code 100, Target 36, kein INTERNET, kein debug/testOnly, Backup/Transfer ausgeschlossen, korrekte Launcher-ID und Komponenten. |
+| bundletool | Offizielles bundletool 1.18.3 geladen, SHA256 gegen GitHub-Release-Digest geprüft: a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29. validate des echten AAB: Exit 0. |
+| 16 KB statisch | Alle 8 ARM64-/x86_64-Bibliotheken geprüft. libapp/libflutter PT_LOAD 65536, libdartjni/libdatastore_shared_counter 16384; kongruente Offsets. Exit 0. Bundle-Konfiguration bestätigt enabled=true und PAGE_ALIGNMENT_16K. Kein Nachweis für Laufzeit, ausgelieferte APK-ZIP-Ausrichtung oder GNU_RELRO. |
+| Headless Gestaltungsprüfung | Optionaler Renderhelper: 7/7 Fälle erfolgreich, Ausgaben betrachtet. Start Hell/Dunkel, Spiel, große Schrift, Levels, Einstellungen, Tablet. Keine Android-/Store-Aufnahmen und kein Gerätenachweis. |
 | Assets/Store | Originale lokale WAVs, Android-XML/Ressourcen, JSON, DE/EN-Textgrenzen und sichtbar markierte SVG-Vorlagen geprüft. Keine Bilder als echte Spiel-Screenshots ausgegeben. |
 
 Die tatsächliche Release-Merge-Ausgabe enthält die AndroidX-eigene, nur per
@@ -30,6 +31,40 @@ android.permission.DUMP geschützt ist. Der Checker lehnte diese zunächst zu br
 ab; zwei gezielte rote/grüne Regressionstests erlauben ausschließlich diese eng
 abgegrenzten Schutzfälle. Ungeschützte Receiver, normale/fremde Permissions und
 INTERNET bleiben abgewiesen. DUMP wird nicht von der App angefordert.
+
+Beim direkten Auslesen des AAB stellte bundletool die Signatur-Schutzstufe als
+`0x00000002` statt `signature` dar. Dieser zusätzliche Gate-Lauf scheiterte zuerst
+korrekt an der unbekannten Darstellung. Ein roter/grüner Regressionstest erlaubt
+nun exakt dieselbe Schutzstufe in beiden beobachteten Darstellungen. Weitere
+Tests weisen numerisch schwächere oder anders kombinierte Stufen weiterhin ab.
+Danach bestanden sowohl Merge-XML- als auch AAB-Manifest-Gate.
+
+## Reproduzierbare finale Prüfungen
+
+```sh
+dart format --output=none --set-exit-if-changed lib test tool/render_review.dart
+flutter analyze --no-pub
+flutter test --no-pub --coverage
+python3 -m unittest discover -s tool -p 'test_*.py'
+flutter build apk --debug --target-platform android-x64 --no-pub
+flutter build appbundle --release --no-pub
+```
+
+Alle oben genannten finalen Befehle endeten mit Exit 0. Zusätzlich ausgeführt:
+`verify_release.py` mit aktuellem Merge-Manifest und AAB; mit `bundletool dump
+manifest` aus genau diesem AAB erneut geprüft; `bundletool validate`, `dump config`
+und `check_elf_alignment.py` erfolgreich. Bundletool 1.18.3 stammt aus dem oben
+genannten geprüften offiziellen Release. `flutter test tool/render_review.dart`
+bestand separat und zählt nicht zu den 188 regulären Tests.
+
+| Artefakt | Bytes | SHA-256 |
+| --- | ---: | --- |
+| app-debug.apk, x86_64, Debug | 93918519 | `70bb1cb128e2ce29e8c1ae3bbbcc4a8c716948e62983cfc467cc2288874594a4` |
+| app-release.aab, unsigniert | 50447237 | `c3a9da00555081e4837db63d05c9e3768ba3f84dc324e71635f124cea1ebe6d9` |
+
+Die Artefakte liegen unter `build/app/outputs/` und sind keine Git-Quelldateien.
+Die CI-Konfiguration erzeugt eigene Artefakte; ein späterer CI-Build kann andere
+Hashes haben und muss anhand seiner eigenen Ausgaben beurteilt werden.
 
 ## Diagnostizierte Build-Voraussetzungen
 
@@ -57,8 +92,8 @@ App-Starts, null native App-Screenshots und keine bestandene Android-Lifecycle- 
 Performanceabnahme.** SDK/AVDs/Startskripte und Fehlernachweise wurden unter
 /workspace/scratch/dead-button-tools erhalten; nur eigene Emulatorprozesse gestoppt.
 Ein beschleunigter Emulator oder physisches Android-Gerät wird benötigt.
-Geplante headless Flutter-Widget-Renderings dienen nur der Designprüfung und sind
-keine Android-Gerätebilder, keine Store-Screenshots und kein60FPS-Nachweis.
+Erzeugte headless Flutter-Widget-Renderings dienen nur der Designprüfung und sind
+keine Android-Gerätebilder, keine Store-Screenshots und kein 60-FPS-Nachweis.
 
 ## Noch offene Release-Abnahme
 
@@ -68,7 +103,7 @@ keine Android-Gerätebilder, keine Store-Screenshots und kein60FPS-Nachweis.
   Play App Signing einrichten und Zertifikats-/Console-Prüfung durchführen.
 - Signierten Release auf realen/beschleunigten Geräten prüfen: Stumm/Offline,
   Audio/Haptik, Unterbrechung/Prozesstod, Systemleisten/Cutouts, Back, große Schrift,
- 20Levels,16KB-Laufzeit und60FPS auf geeigneter Hardware.
+  20 Levels, 16-KB-Laufzeit und 60 FPS auf geeigneter Hardware.
 - Echte Store-Screenshots/Grafiken, Data-Safety-/Altersfreigabe-/Zielgruppen-Angaben,
   interne Tests und Play-Console-Voraussetzungen abschließen.
 
@@ -78,12 +113,19 @@ verwendet, kein Store-Upload, kein Merge und keine Cloud-Veröffentlichung ausge
 ## Letzte UI-Regressionsprüfung
 
 Die ursprüngliche Weltbeschriftung schrumpfte auf schmalen Szenen. Ein Rastertest
-schlug mit8statt erwarteten mindestens12Schriftpixel-Zeilen fehl. START/ZIEL und
+schlug mit 8 statt erwarteten mindestens 12 Schriftpixel-Zeilen fehl. START/ZIEL und
 Objektbezeichnungen werden jetzt nach Wiederherstellung der Canvas-Transformation
-in Bildschirmkoordinaten mit Material-labelMedium (mindestens12sp), System-
+in Bildschirmkoordinaten mit Material-labelMedium (mindestens 12 sp), System-
 TextScaler und gemessenen, innerhalb der Szene gehaltenen Textboxen gezeichnet.
-Die Szene-/Kollisions-/Touch-Geometrie bleibt unverändert.181Flutter-Tests,
-Analyze und Formatprüfung nach dieser Änderung erfolgreich.
+Die Szene-/Kollisions-/Touch-Geometrie bleibt unverändert. Die abschließende
+Suite nach allen Korrekturen bestand 188 Tests; Analyze und Formatprüfung bestanden.
+
+Der unabhängige Abschlussreview fand zwei Persistenzfehler. Regressionen
+reproduzierten verspätetes Überschreiben beim Levelübergang und verlorene
+Wiederholungen abgeschlossener Räume. Sitzungstokens und statusbasierte Speicherung
+beheben beide Fälle. Die ergänzende Systemleistenprüfung reproduzierte einen
+43-Pixel-Überlauf im kleinen Querformat; scrollbar angeordnete seitliche Controls
+beheben ihn. Details: [Review und Korrekturen](review.md).
 
 Native Einzelnachweise: [Bericht](qa/native-report.md),
 [maschinelle Fakten](qa/native-result.json). Der darin genannte APK-Hash bezieht

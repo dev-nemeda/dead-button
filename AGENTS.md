@@ -11,5 +11,5 @@
 - Keine fiktiven Testergebnisse oder unvollständigen Implementierungen als fertig ausgeben. Nicht ausgeführte Prüfungen und fehlende Geräte-/SDK-Voraussetzungen ausdrücklich dokumentieren.
 - Lokale Änderungen erhalten. Im vorhandenen isolierten Checkout arbeiten; keinen zusätzlichen Git-Worktree anlegen, sofern nicht ausdrücklich verlangt.
 - Kein Merge, Store-Release oder Veröffentlichen der Cloud-Umgebung ohne ausdrücklichen Auftrag. Änderungen als nachvollziehbaren PR vorbereiten.
-- Zielversion1.0.0. PAUSE 180Ticks, REWIND tatsächliche Objekthistorie bis 120 Ticks, RESET nur den initialen Objektzustand. Ungültige/widersprüchliche Aktionen dürfen kein Budget verbrauchen.
+- Zielversion 1.0.0. PAUSE 180 Ticks, REWIND tatsächliche Objekthistorie bis 120 Ticks, RESET nur den initialen Objektzustand. Ungültige/widersprüchliche Aktionen dürfen kein Budget verbrauchen.
 - Produktionssignierung nur nach ausdrücklicher Inhaberfreigabe mit externen Schlüsseln. Keine Debug-/Testschlüssel für produktive Bundles verwenden.

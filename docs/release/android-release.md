@@ -55,8 +55,11 @@ Quellen, abgerufen 2026-11-09:
 Das Hauptmanifest fordert kein INTERNET an. Nur Debug-/Profile-Overlays erlauben
 Flutters Entwicklungsverbindung; sie sind kein Release-Nachweis. Plugins können
 eigene Manifest-Einträge beitragen, deshalb muss das **zusammengeführte Release-
-Manifest** geprüft werden. Der Release-Check erlaubt höchstens VIBRATE und lehnt
-zusätzliche Permissions, fremde exportierte Komponenten und Debug-/Testflags ab.
+Manifest** geprüft werden. Der Release-Check erlaubt VIBRATE sowie ausschließlich
+die deklarierte eigene AndroidX-Receiver-Berechtigung mit Signatur-Schutzstufe.
+Nur der konkrete ProfileInstallReceiver darf zusätzlich exportiert sein, wenn
+er durch die Plattformberechtigung DUMP geschützt ist. DUMP wird nicht angefordert.
+Andere Permissions, exportierte Komponenten und Debug-/Testflags werden abgewiesen.
 Neue legitime Anforderungen zunächst fachlich prüfen, statt sie pauschal freizugeben.
 
 `allowBackup=false`, `fullBackupContent=false` und explizite Android-12+-Ausschlüsse

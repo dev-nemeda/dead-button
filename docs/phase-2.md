@@ -1,20 +1,16 @@
-# Voraussetzungen für Phase 2
+# Phase 2 und spätere Erweiterungen
 
-1. Zuerst die offenen Prüfungen in `verification.md` ausführen: Flutter installieren,
-   `flutter pub get`, Lockdatei prüfen/committen, formatieren, Analyze, vollständige
-   Tests und Debug-APK-Build. Kompilierungs- oder Testfehler vor neuen Mechaniken beheben.
-2. Native Abnahme auf Telefon und Tablet/Emulator, inklusive Offline-Modus,
-   Systemleisten, Textskalierung, Audio, Haptik und Lifecycle. Gerätetests sind offen.
-3. Aktuellen PR nach bestandenen Checks prüfen und mergen; keine Branch-/Umgebungs-
-   oder Store-Veröffentlichung stillschweigend voraussetzen.
-4. REWIND-Spezifikation festlegen: Historienlänge, tickgebundene Eingaben,
-   Snapshot-/Replay-Format, Werkzeug-Limits und Verhalten nach Erfolg/Kollision.
-   Die unabhängige Simulation ist vorbereitet, REWIND noch nicht implementiert.
-5. Fortschritts- und Freischaltregeln, Levelschwierigkeit und zusätzliche Objekttypen
-   definieren. Die zwei gesperrten Vorschaukarten sind keine fertigen Levels.
-6. Vor einem Generator: Daten-Schema und Kollisionsregeln erweitern, versionierte
-   Generator-Metadaten nutzen, Seed-Reproduzierbarkeit und Lösbarkeit testen.
-   Noch kein Generator und keine 20 Level in Phase 1.
-7. Für spätere kommerzielle Veröffentlichung App-ID-Verfügbarkeit, Produktions-
-   signierung, Play-Store-Anforderungen, Rechte an Assets und Gerätequalität klären.
-   Keine Monetarisierung, Werbung, Tracking- oder Backendpflicht ergänzen.
+Die ursprünglichen Phase-1-Voraussetzungen sind durch die Implementierung dieser
+Phase überholt. Den tatsächlichen Stand beschreiben [Prüfbericht](verification.md),
+[Review](review.md), [Levellösungen](levels.md) und
+[Release-Checkliste](release/checklist.md).
+
+Die 20 handgestalteten Levels funktionieren ohne Phase 3. Vor einer Veröffentlichung
+müssen die dort dokumentierten Geräte-, Store- und Inhaberfreigaben abgeschlossen
+werden. Ein Generator ist keine Release-Voraussetzung für diese Kampagne.
+
+Für einen späteren Generator sind Level-Schema, Seed-/Generatorversion-Metadaten,
+deterministische Simulation und ausführbare Lösungsstrategien vorbereitet.
+Phase 3 sollte darauf aufbauen und reproduzierbare Erzeugung, Lösbarkeit,
+Schwierigkeitsbewertung und Speichermigration separat spezifizieren und testen.
+In Phase 2 wurde kein Generator implementiert.
