@@ -65,6 +65,10 @@ bestand separat und zählt nicht zu den 188 regulären Tests.
 Die Artefakte liegen unter `build/app/outputs/` und sind keine Git-Quelldateien.
 Die CI-Konfiguration erzeugt eigene Artefakte; ein späterer CI-Build kann andere
 Hashes haben und muss anhand seiner eigenen Ausgaben beurteilt werden.
+Der [Draft-PR #1](https://github.com/dev-nemeda/dead-button/pull/1) enthält die
+gesamte Änderung. Remote-Läufe und deren eigene Ergebnisse sind unter
+[GitHub Actions](https://github.com/dev-nemeda/dead-button/actions?query=branch%3Afeat%2Frelease-1.0)
+einsehbar; die obigen lokalen Ergebnisse werden daraus nicht abgeleitet.
 
 ## Diagnostizierte Build-Voraussetzungen
 

@@ -23,5 +23,5 @@ Basis: vorhandene Phase-1-Architektur auf `a9c5a6c`; Arbeit auf
 
 Nachweise und offene Freigaben: [verification.md](verification.md),
 [review.md](review.md), [Release-Checkliste](release/checklist.md).
-Die Codeänderungen werden als Draft-PR zur Prüfung übergeben; Phase 3 wird
-für die vorhandene Kampagne nicht benötigt.
+Die Codeänderungen sind als [Draft-PR #1](https://github.com/dev-nemeda/dead-button/pull/1)
+zur Prüfung übergeben. Phase 3 wird für die vorhandene Kampagne nicht benötigt.
