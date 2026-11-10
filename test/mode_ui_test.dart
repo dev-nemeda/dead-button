@@ -433,6 +433,135 @@ void main() {
     expect(modes.infiniteHistory.length, 1);
   });
 
+  testWidgets(
+    'late generation does not cover a subsequently opened Story room',
+    (tester) async {
+      final story = fixtureController();
+      final worker = _DelayedWorker();
+      final modes = _modeController(worker: worker);
+      addTearDown(story.dispose);
+      addTearDown(modes.dispose);
+      await tester.pumpWidget(
+        DeadButtonApp(
+          controller: story,
+          level: fixtureLevel(),
+          modeController: modes,
+        ),
+      );
+      await _openLevels(tester);
+      await tester.tap(find.text('INFINITE'));
+      await tester.pump();
+      await tester.ensureVisible(find.byKey(const ValueKey('open-infinite')));
+      await tester.tap(find.byKey(const ValueKey('open-infinite')));
+      await tester.pump();
+      await tester.ensureVisible(find.text('STORY'));
+      await tester.tap(find.text('STORY'));
+      await tester.pump();
+      await tester.ensureVisible(find.text(fixtureLevel().title));
+      await tester.tap(find.text(fixtureLevel().title));
+      await _settle(tester);
+      _game(tester).pauseEngine();
+      worker.complete();
+      await _settle(tester);
+      expect(find.textContaining('INFINITE 1'), findsNothing);
+      expect(_game(tester).session.simulation.level.id, fixtureLevel().id);
+    },
+  );
+
+  testWidgets('leaving during Next generation keeps Levels in front', (
+    tester,
+  ) async {
+    final story = fixtureController();
+    final worker = _DelayedWorker()..hold = false;
+    final modes = _modeController(worker: worker);
+    addTearDown(story.dispose);
+    addTearDown(modes.dispose);
+    await tester.pumpWidget(
+      DeadButtonApp(
+        controller: story,
+        level: fixtureLevel(),
+        modeController: modes,
+      ),
+    );
+    await _openLevels(tester);
+    await tester.tap(find.text('INFINITE'));
+    await tester.pump();
+    await tester.ensureVisible(find.byKey(const ValueKey('open-infinite')));
+    await tester.tap(find.byKey(const ValueKey('open-infinite')));
+    await _settle(tester);
+    final game = _game(tester)..pauseEngine();
+    await _win(tester, game.session);
+    await tester.pump();
+    worker.hold = true;
+    await tester.ensureVisible(find.text('WEITER'));
+    await tester.tap(find.text('WEITER'));
+    await tester.pump();
+    await tester.ensureVisible(find.text('LEVELS'));
+    await tester.tap(find.text('LEVELS'));
+    await tester.pump();
+    worker.complete();
+    await _settle(tester);
+    expect(find.textContaining('INFINITE 2'), findsNothing);
+    expect(find.text('STORY'), findsOneWidget);
+    expect(find.text('DAILY'), findsOneWidget);
+  });
+
+  for (final viaLevels in [true, false]) {
+    testWidgets(
+      'returning to Levels has one Back to Home (via Levels: $viaLevels)',
+      (tester) async {
+        final story = fixtureController();
+        addTearDown(story.dispose);
+        await tester.pumpWidget(
+          DeadButtonApp(controller: story, level: fixtureLevel()),
+        );
+        if (viaLevels) {
+          await _openLevels(tester);
+          await tester.ensureVisible(find.text(fixtureLevel().title));
+          await tester.tap(find.text(fixtureLevel().title));
+        } else {
+          await _settle(tester);
+          await tester.tap(find.text('SPIELEN'));
+        }
+        await _settle(tester);
+        final game = _game(tester)..pauseEngine();
+        await _win(tester, game.session);
+        await tester.pump();
+        await tester.ensureVisible(find.text('LEVELS'));
+        await tester.tap(find.text('LEVELS'));
+        await _settle(tester);
+        await tester.tap(find.byType(BackButton));
+        await _settle(tester);
+        expect(find.text('THE UI IS THE GAME.'), findsOneWidget);
+        expect(find.text('Dein Timing. Dein Weg.'), findsNothing);
+      },
+    );
+  }
+
+  testWidgets(
+    'foreground Daily card changes at UTC midnight without resuming',
+    (tester) async {
+      var now = DateTime.utc(2026, 11, 10, 23, 59, 50);
+      final story = fixtureController();
+      final modes = _modeController(now: () => now);
+      addTearDown(story.dispose);
+      addTearDown(modes.dispose);
+      await tester.pumpWidget(
+        DeadButtonApp(
+          controller: story,
+          level: fixtureLevel(),
+          modeController: modes,
+        ),
+      );
+      await _openLevels(tester);
+      expect(find.text('2026-11-10 · UTC'), findsOneWidget);
+      now = DateTime.utc(2026, 11, 11);
+      await tester.pump(const Duration(seconds: 10));
+      expect(find.text('2026-11-11 · UTC'), findsOneWidget);
+      expect(find.text('2026-11-10 · UTC'), findsNothing);
+    },
+  );
+
   for (final size in [const Size(320, 568), const Size(568, 320)]) {
     testWidgets('mode screens fit $size at 1.8 text and system insets', (
       tester,
@@ -598,13 +727,14 @@ ModeController _modeController({
   ModeStore? store,
   GenerationWorker? worker,
   Future<String> Function(String)? assetLoader,
+  DateTime Function()? now,
 }) => ModeController(
   repository: ModeRepository(store ?? _MemoryModeStore()),
   service: GenerationService(
     worker: worker ?? _FixtureWorker(),
     assetLoader: assetLoader ?? (path) async => _asset(path),
   ),
-  now: () => DateTime.utc(2026, 11, 10),
+  now: now ?? () => DateTime.utc(2026, 11, 10),
 );
 
 String _asset(String path) => path.endsWith('index.json')
@@ -646,11 +776,13 @@ final class _MemoryModeStore implements ModeStore {
 }
 
 final class _DelayedWorker implements GenerationWorker {
+  bool hold = true;
   final _result = Completer<GenerationResult>();
   GenerationRequest? _request;
 
   @override
   Future<GenerationResult> generate(GenerationRequest request) {
+    if (!hold) return _FixtureWorker().generate(request);
     _request = request;
     return _result.future;
   }

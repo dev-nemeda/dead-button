@@ -70,6 +70,11 @@ final class ModeController extends ChangeNotifier {
     );
   }
 
+  Duration get untilNextDaily {
+    final now = _now().toUtc();
+    return DateTime.utc(now.year, now.month, now.day + 1).difference(now);
+  }
+
   Future<void> initialize() async {
     if (_initialized || _disposed) return;
     if (_initializing != null) return _initializing;

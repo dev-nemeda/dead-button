@@ -15,6 +15,7 @@ import '../screens/levels_screen.dart';
 import '../screens/settings_screen.dart';
 import '../settings/app_settings.dart';
 import 'app_controller.dart';
+import 'app_navigation.dart';
 
 class DeadButtonApp extends StatefulWidget {
   const DeadButtonApp({
@@ -35,6 +36,7 @@ class DeadButtonApp extends StatefulWidget {
 
 class _DeadButtonAppState extends State<DeadButtonApp>
     with WidgetsBindingObserver {
+  final _navigation = AppNavigation();
   @override
   void initState() {
     super.initState();
@@ -72,6 +74,7 @@ class _DeadButtonAppState extends State<DeadButtonApp>
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: widget.controller,
     builder: (context, _) => MaterialApp(
+      navigatorObservers: [_navigation],
       title: 'DEAD BUTTON',
       debugShowCheckedModeBanner: false,
       locale: const Locale('de'),
@@ -122,6 +125,7 @@ class _DeadButtonAppState extends State<DeadButtonApp>
         switch (settings.name) {
           case '/levels':
             screen = LevelsScreen(
+              navigation: _navigation,
               controller: widget.controller,
               level: widget.level,
               catalog: catalog,
@@ -143,6 +147,7 @@ class _DeadButtonAppState extends State<DeadButtonApp>
             final run = settings.arguments;
             screen = modes != null && run is GeneratedRun
                 ? GameScreen(
+                    navigation: _navigation,
                     controller: widget.controller,
                     level: run.challenge.level,
                     modeController: modes,
@@ -169,6 +174,7 @@ class _DeadButtonAppState extends State<DeadButtonApp>
             } else {
               unawaited(widget.controller.beginLevel(id));
               screen = GameScreen(
+                navigation: _navigation,
                 controller: widget.controller,
                 level: level,
                 catalog: catalog,

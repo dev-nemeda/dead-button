@@ -5,6 +5,7 @@ import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
 
 import '../app/app_controller.dart';
+import '../app/app_navigation.dart';
 import '../game/engine/dead_button_game.dart';
 import '../game/engine/game_session.dart';
 import '../game/engine/scene_renderer.dart';
@@ -38,6 +39,7 @@ class GameScreen extends StatefulWidget {
     this.catalog,
     this.modeController,
     this.generatedRun,
+    this.navigation,
     super.key,
   }) : assert(generatedRun == null || modeController != null);
   final AppController controller;
@@ -45,12 +47,14 @@ class GameScreen extends StatefulWidget {
   final LevelCatalog? catalog;
   final ModeController? modeController;
   final GeneratedRun? generatedRun;
+  final AppNavigation? navigation;
 
   @override
   State<GameScreen> createState() => _GameScreenState();
 }
 
-class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
+class _GameScreenState extends State<GameScreen>
+    with WidgetsBindingObserver, RouteAware {
   late final GameSession _session;
   late final Listenable _changes;
   DeadButtonGame? _game;
@@ -61,6 +65,8 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
   bool _openingNext = false;
   bool _nextRequested = false;
   String? _nextError;
+  int _navigationEpoch = 0;
+  ModalRoute<void>? _route;
 
   @override
   void initState() {
@@ -107,6 +113,12 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    final route = ModalRoute.of<void>(context);
+    if (route != _route) {
+      widget.navigation?.unsubscribe(this);
+      _route = route;
+      if (route != null) widget.navigation?.subscribe(this, route);
+    }
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final textScaler = MediaQuery.textScalerOf(context);
@@ -128,6 +140,18 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
   }
 
   @override
+  void didPushNext() {
+    _navigationEpoch++;
+    _session.suspend();
+  }
+
+  @override
+  void didPop() {
+    _navigationEpoch++;
+    _session.suspend();
+  }
+
+  @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state != AppLifecycleState.resumed) _session.suspend();
   }
@@ -135,6 +159,8 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    widget.navigation?.unsubscribe(this);
+    _navigationEpoch++;
     _session.suspend();
     _game?.pauseEngine();
     _session.dispose();
@@ -253,6 +279,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
     final run = widget.generatedRun;
     final modes = widget.modeController;
     if (run == null || modes == null || _openingNext || modes.busy) return;
+    final epoch = ++_navigationEpoch;
     final retry = _nextRequested;
     setState(() {
       _openingNext = true;
@@ -264,7 +291,9 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
       final next = retry
           ? await modes.openInfinite(run.index! + 1)
           : await modes.next(run);
-      if (!mounted) return;
+      if (!mounted || epoch != _navigationEpoch || _route?.isCurrent != true) {
+        return;
+      }
       if (next != null) {
         unawaited(
           Navigator.popAndPushNamed(
@@ -292,8 +321,16 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
     }
   }
 
-  void _showLevels() =>
+  void _showLevels() {
+    _navigationEpoch++;
+    _session.suspend();
+    final navigation = widget.navigation;
+    if (navigation != null) {
+      navigation.showLevels(context);
+    } else {
       unawaited(Navigator.popAndPushNamed(context, '/levels'));
+    }
+  }
 
   void _continueAfterWin() {
     if (widget.generatedRun?.mode == GeneratedMode.infinite) {

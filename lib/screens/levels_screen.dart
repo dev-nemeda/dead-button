@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../app/app_controller.dart';
+import '../app/app_navigation.dart';
 import '../design/layout.dart';
 import '../game/tools/tool_command.dart';
 import '../levels/level_catalog.dart';
@@ -20,6 +21,7 @@ class LevelsScreen extends StatefulWidget {
     this.catalog,
     this.modeController,
     this.initialInfinite = false,
+    this.navigation,
     super.key,
   }) : assert(level != null || catalog != null);
   final AppController controller;
@@ -27,17 +29,21 @@ class LevelsScreen extends StatefulWidget {
   final LevelCatalog? catalog;
   final ModeController? modeController;
   final bool initialInfinite;
+  final AppNavigation? navigation;
 
   @override
   State<LevelsScreen> createState() => _LevelsScreenState();
 }
 
 class _LevelsScreenState extends State<LevelsScreen>
-    with WidgetsBindingObserver {
+    with WidgetsBindingObserver, RouteAware {
   late bool _infiniteSelected = widget.initialInfinite;
   bool _opening = false;
   String? _launchError;
   bool _retryDaily = false;
+  int _launchEpoch = 0;
+  ModalRoute<void>? _route;
+  Timer? _dayRefresh;
 
   AppController get controller => widget.controller;
 
@@ -45,22 +51,60 @@ class _LevelsScreenState extends State<LevelsScreen>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _scheduleDayRefresh();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final route = ModalRoute.of<void>(context);
+    if (route != _route) {
+      widget.navigation?.unsubscribe(this);
+      _route = route;
+      if (route != null) widget.navigation?.subscribe(this, route);
+    }
+  }
+
+  @override
+  void didPushNext() => _launchEpoch++;
+
+  @override
+  void didPop() => _launchEpoch++;
+
+  void _scheduleDayRefresh() {
+    _dayRefresh?.cancel();
+    final delay = widget.modeController?.untilNextDaily;
+    if (delay == null) return;
+    _dayRefresh = Timer(delay, () {
+      if (!mounted) return;
+      setState(() {});
+      _scheduleDayRefresh();
+    });
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    widget.navigation?.unsubscribe(this);
+    _dayRefresh?.cancel();
+    _launchEpoch++;
     super.dispose();
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) setState(() {});
+    if (state == AppLifecycleState.resumed) {
+      setState(() {});
+      _scheduleDayRefresh();
+    } else {
+      _dayRefresh?.cancel();
+    }
   }
 
   Future<void> _open({bool daily = false}) async {
     final modes = widget.modeController;
     if (modes == null || _opening || modes.busy) return;
+    final epoch = ++_launchEpoch;
     setState(() {
       _opening = true;
       _launchError = null;
@@ -69,7 +113,9 @@ class _LevelsScreenState extends State<LevelsScreen>
     try {
       if (!modes.initialized) await modes.initialize();
       final run = daily ? await modes.openDaily() : await modes.openInfinite();
-      if (!mounted) return;
+      if (!mounted || epoch != _launchEpoch || _route?.isCurrent != true) {
+        return;
+      }
       if (run != null) {
         unawaited(
           Navigator.pushNamed(context, '/generated-game', arguments: run),

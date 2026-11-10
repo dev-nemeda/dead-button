@@ -250,7 +250,7 @@ class SettingsScreen extends StatelessWidget {
                   subtitle: const Text('Offline auf deinem Gerät'),
                   children: const [
                     Text(
-                      'DEAD BUTTON speichert Einstellungen, Fortschritt und den unterbrochenen Lauf ausschließlich auf deinem Gerät. Keine Daten werden übertragen. Es gibt keine Analyse, Werbung, Konten oder Cloud-Speicherung.',
+                      'DEAD BUTTON speichert Einstellungen, Fortschritt, erzeugte Level und unterbrochene Läufe ausschließlich auf deinem Gerät. Für DAILY bleiben Datum, Abschluss und Versuche lokal gespeichert. Keine Daten werden übertragen. Es gibt keine Analyse, Werbung, Konten oder Cloud-Speicherung.',
                     ),
                     SizedBox(height: 12),
                     Text(
