@@ -14,7 +14,7 @@ except ModuleNotFoundError:
 
 
 MANIFEST = """<manifest xmlns:android="http://schemas.android.com/apk/res/android"
- package="ch.nemeda.deadbutton" android:versionName="1.0.0" android:versionCode="100">
+ package="ch.nemeda.deadbutton" android:versionName="1.1.0" android:versionCode="110">
  <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="36" />
  <application android:allowBackup="false" android:fullBackupContent="false"
   android:dataExtractionRules="@xml/data_extraction_rules" android:usesCleartextTraffic="false">
@@ -58,6 +58,30 @@ class ReleaseGateTest(unittest.TestCase):
             result = verify_release.main(["--merged-manifest", str(path)])
         self.assertEqual(result, 1)
 
+    def test_cli_rejects_the_previous_local_release_by_default(self):
+        path = self.root / "AndroidManifest.xml"
+        path.write_text(
+            MANIFEST.replace('versionName="1.1.0"', 'versionName="1.0.0"')
+            .replace('versionCode="110"', 'versionCode="100"'),
+            encoding="utf-8",
+        )
+        with redirect_stdout(StringIO()), redirect_stderr(StringIO()):
+            result = verify_release.main(["--merged-manifest", str(path)])
+        self.assertEqual(result, 1)
+
+    def test_explicit_version_options_allow_historical_artifact_checks(self):
+        path = self.root / "AndroidManifest.xml"
+        path.write_text(
+            MANIFEST.replace('versionName="1.1.0"', 'versionName="1.0.0"')
+            .replace('versionCode="110"', 'versionCode="100"'),
+            encoding="utf-8",
+        )
+        with redirect_stdout(StringIO()), redirect_stderr(StringIO()):
+            result = verify_release.main([
+                "--merged-manifest", str(path), "--version", "1.0.0", "--version-code", "100",
+            ])
+        self.assertEqual(result, 0)
+
     def test_androidx_internal_signature_permission_is_not_a_public_capability(self):
         name = 'ch.nemeda.deadbutton.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
         extra = f'<permission android:name="{name}" android:protectionLevel="signature"/><uses-permission android:name="{name}"/>'
@@ -71,6 +95,15 @@ class ReleaseGateTest(unittest.TestCase):
         extra = f'<permission android:name="{name}" android:protectionLevel="0x00000002"/><uses-permission android:name="{name}"/>'
         self.assertEqual(self.inspect(MANIFEST.replace('<application', extra + '<application')), [])
 
+    def test_androidx_signature_permission_allowance_is_package_scoped(self):
+        for name in [
+            'dev.nemeda.deadbutton.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION',
+            'ch.nemeda.deadbutton.OTHER_PERMISSION',
+        ]:
+            with self.subTest(name=name):
+                extra = f'<permission android:name="{name}" android:protectionLevel="signature"/><uses-permission android:name="{name}"/>'
+                self.assertTrue(any('permission' in issue for issue in self.inspect(MANIFEST.replace('<application', extra + '<application'))))
+
     def test_numeric_non_signature_levels_do_not_bypass_permission_gate(self):
         name = 'ch.nemeda.deadbutton.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
         for level in ['0x00000000', '0x00000001', '0x00000003', '0x00000012']:
@@ -83,6 +116,16 @@ class ReleaseGateTest(unittest.TestCase):
         self.assertEqual(self.inspect(MANIFEST.replace('</application>', receiver + '</application>')), [])
         unguarded = receiver.replace(' android:permission="android.permission.DUMP"', '')
         self.assertTrue(any('exported' in issue for issue in self.inspect(MANIFEST.replace('</application>', unguarded + '</application>'))))
+
+    def test_dump_guard_does_not_allow_other_exported_components(self):
+        receiver = '<receiver android:name="androidx.profileinstaller.ProfileInstallReceiver" android:exported="true" android:permission="android.permission.DUMP"/>'
+        for changed in [
+            receiver.replace('android.permission.DUMP', 'android.permission.VIBRATE'),
+            receiver.replace('ProfileInstallReceiver', 'OtherReceiver'),
+            receiver.replace('<receiver', '<service'),
+        ]:
+            with self.subTest(component=changed):
+                self.assertTrue(any('exported' in issue for issue in self.inspect(MANIFEST.replace('</application>', changed + '</application>'))))
 
     def test_internet_permission_from_a_dependency_is_rejected(self):
         xml = MANIFEST.replace("<application", '<uses-permission android:name="android.permission.INTERNET"/><application')
@@ -108,11 +151,11 @@ class ReleaseGateTest(unittest.TestCase):
         self.assertTrue(any("applicationId" in issue for issue in self.inspect(application_id="org.example.finalid")))
 
     def test_version_name_must_match_the_release(self):
-        xml = MANIFEST.replace('versionName="1.0.0"', 'versionName="0.1.0"')
+        xml = MANIFEST.replace('versionName="1.1.0"', 'versionName="1.0.0"')
         self.assertTrue(any("versionName" in issue for issue in self.inspect(xml)))
 
     def test_positive_but_wrong_version_code_is_rejected(self):
-        xml = MANIFEST.replace('versionCode="100"', 'versionCode="99"')
+        xml = MANIFEST.replace('versionCode="110"', 'versionCode="100"')
         self.assertTrue(any("versionCode" in issue for issue in self.inspect(xml)))
 
     def test_configured_application_id_keeps_resolvable_launcher(self):

@@ -1,0 +1,1 @@
+Neu: INFINITE mit generierten Rätseln und lokalem Fortschritt. DAILY funktioniert offline mit 366 zyklisch wiederkehrenden Aufgaben; Tagesaufgaben und Generatorversion bleiben archiviert. Keine globale Rangliste. Die 20 Story-Level und bestehende Spielstände bleiben erhalten. Keine zusätzliche Datenerhebung, Werbung oder Konten.

@@ -1,0 +1,1 @@
+New: INFINITE adds generated puzzles and local progress. DAILY works offline with 366 tasks that repeat in a cycle; daily tasks and their generator version stay archived. No global leaderboard. The 20 story levels and existing saves are preserved. No additional data collection, ads or accounts.
