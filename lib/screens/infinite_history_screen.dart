@@ -23,6 +23,7 @@ class _InfiniteHistoryScreenState extends State<InfiniteHistoryScreen> {
 
   Future<void> _open(int index) async {
     if (_openingIndex != null || widget.controller.busy) return;
+    final route = ModalRoute.of<void>(context);
     setState(() {
       _openingIndex = index;
       _retryIndex = index;
@@ -30,7 +31,7 @@ class _InfiniteHistoryScreenState extends State<InfiniteHistoryScreen> {
     });
     try {
       final run = await widget.controller.openInfinite(index);
-      if (mounted && run != null) {
+      if (mounted && run != null && route?.isCurrent == true) {
         unawaited(
           Navigator.pushNamed(context, '/generated-game', arguments: run),
         );

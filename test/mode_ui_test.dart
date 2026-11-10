@@ -562,6 +562,46 @@ void main() {
     },
   );
 
+  testWidgets('late history replay cannot reopen a room after Back', (
+    tester,
+  ) async {
+    final store = _MemoryModeStore();
+    final original = _modeController(store: store);
+    await original.initialize();
+    final run = (await original.openInfinite())!;
+    await original.complete(run);
+    original.dispose();
+    final story = fixtureController();
+    final modes = _modeController(store: store);
+    addTearDown(story.dispose);
+    addTearDown(modes.dispose);
+    await tester.pumpWidget(
+      DeadButtonApp(
+        controller: story,
+        level: fixtureLevel(),
+        modeController: modes,
+      ),
+    );
+    await _openLevels(tester);
+    await tester.tap(find.text('INFINITE'));
+    await tester.pump();
+    await tester.ensureVisible(
+      find.byKey(const ValueKey('open-infinite-history')),
+    );
+    await tester.tap(find.byKey(const ValueKey('open-infinite-history')));
+    await _settle(tester);
+    final gate = Completer<void>();
+    store.readGate = gate.future;
+    await tester.tap(find.byKey(const ValueKey('history-1')));
+    await tester.pump();
+    await tester.tap(find.byType(BackButton));
+    await tester.pump();
+    gate.complete();
+    await _settle(tester);
+    expect(find.byType(GameWidget<DeadButtonGame>), findsNothing);
+    expect(find.byKey(const ValueKey('open-infinite-history')), findsOneWidget);
+  });
+
   for (final size in [const Size(320, 568), const Size(568, 320)]) {
     testWidgets('mode screens fit $size at 1.8 text and system insets', (
       tester,
@@ -761,10 +801,12 @@ final class _FixtureWorker implements GenerationWorker {
 final class _MemoryModeStore implements ModeStore {
   final values = <String, String>{};
   final reads = <String>[];
+  Future<void>? readGate;
 
   @override
   Future<String?> read(String key) async {
     reads.add(key);
+    await readGate;
     return values[key];
   }
 
