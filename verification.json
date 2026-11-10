@@ -1,6 +1,6 @@
 {
   "dateUtc": "2026-11-10",
-  "sourceCommit": "05c9206e95a9cec93a5ce2b36d0f014baf51b2e6",
+  "sourceCommit": "45ff0604a698f588b078fb9976f92b56cbc77bec",
   "applicationId": "ch.nemeda.deadbutton",
   "versionName": "1.1.0",
   "versionCode": 110,
@@ -16,7 +16,7 @@
   "profileApk": {
     "name": "DEAD-BUTTON-1.1.0-phone-test.apk",
     "bytes": 72381151,
-    "sha256": "9c28f0f30bdbbe251b97a7e94e88c254cb019907ea2fea6f64aff3852c8d3967",
+    "sha256": "5030d01d190e21e17ddfb4178a86b85db2389ebb4039e637bd78256e5dff3b60",
     "testOnlyDistribution": true,
     "debuggable": true,
     "signatureSchemeV2Verified": true,
@@ -27,8 +27,8 @@
   },
   "releaseAab": {
     "name": "app-release.aab",
-    "bytes": 51736426,
-    "sha256": "91332f848de4d223eca1852e4b3a9cb67d58f42772ebca6d3a6c49f24a7c3275",
+    "bytes": 51737202,
+    "sha256": "e454f8748cf8dcccdc75e1b4a264c4fd1708f80ae3360e35bb9f39428af54fd8",
     "unsigned": true,
     "bundletoolValidateExitCode": 0,
     "mergeAndBundleManifestsVerified": true,
