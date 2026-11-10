@@ -102,8 +102,10 @@ ausdrücklich keine Veröffentlichungsfreigabe.
 ## Nachtrag: integrierter Abschlussstand
 
 Nach diesem abgegrenzten Teilreview baute und prüfte die Integration die echte
-Debug-APK und das unsignierte Release-AAB. Die finale Suite enthält 188 Flutter-
-und 24 Python-Tests; beide Manifestdarstellungen, bundletool und statische
+Debug-APK und das unsignierte Release-AAB. Vor der finalen ID-Festlegung bestand
+die Suite aus 188 Flutter- und 24 Python-Tests; beide Manifestdarstellungen, bundletool und statische
 PT_LOAD-Ausrichtung wurden geprüft. Aktuelle Artefakt-Hashes und alle weiterhin
 offenen Geräte-/Inhaberfreigaben stehen im maßgeblichen
 [Projektprüfbericht](../verification.md).
+Der spätere ID-Nachtrag zu `ch.nemeda.deadbutton` dokumentiert dort die erneuten
+Prüfungen und die auf 26 erweiterten Python-Tests.

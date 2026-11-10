@@ -6,11 +6,11 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-// Identity is public configuration. The owner must finalize it before the first
-// Play upload; namespace/MainActivity remain stable if applicationId changes.
+// Owner-finalized Play identity. Explicit build overrides remain available;
+// namespace/MainActivity are independent of the installed applicationId.
 val deadButtonApplicationId = providers.gradleProperty("deadButtonApplicationId")
     .orElse(providers.environmentVariable("DEAD_BUTTON_APPLICATION_ID"))
-    .orElse("dev.nemeda.deadbutton")
+    .orElse("ch.nemeda.deadbutton")
     .get()
 require(deadButtonApplicationId.matches(Regex("[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)+"))) {
     "Invalid applicationId; use at least two Java-style package segments."

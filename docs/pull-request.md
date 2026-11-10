@@ -18,11 +18,12 @@ Kostenlos, werbefrei, kein Tracking/Konto/Backend/IAP.
   Regressionen einschließlich WEITER-Navigation und realistischer Safe Area bestanden.
 - 125 Kampagnen-Tests: 20 Lösungen, Nichtstun, ausgelassene Aktionen, Zeitfenster und
   kombinierte Grenzfälle.
-- 24 Pythonchecks sowie echte Gradle-Konfiguration/Signierungs-Guards erfolgreich.
+- 26 Pythonchecks sowie echte Gradle-Konfiguration/Signierungs-Guards erfolgreich.
 - Debug-APK und unsigniertes Release-AAB nach allen Codekorrekturen gebaut;
   offizielles bundletool validiert. Hashes im Prüfbericht dokumentiert.
 - Merge-Manifest und aus dem AAB ausgelesenes Manifest geprüft: Version 1.0.0/100,
-  Target 36, kein INTERNET. PAGE_ALIGNMENT_16K und statische PT_LOAD-Ausrichtung
+  finale ID `ch.nemeda.deadbutton`, Target 36, kein INTERNET.
+  PAGE_ALIGNMENT_16K und statische PT_LOAD-Ausrichtung
   aller 8 ARM64/x64-Bibliotheken geprüft; kein 16-KB-Laufzeitnachweis.
 - Sieben klar bezeichnete headless Widget-Renderings geprüft; keine nativen Screenshots.
 
@@ -31,7 +32,8 @@ Kostenlos, werbefrei, kein Tracking/Konto/Backend/IAP.
 Beide Software-Android-Emulatoren scheiterten vor stabilem App-Start an Framework-
 Watchdogs; **keine nativen App-/Geräte-/60FPS-Tests als bestanden behauptet**.
 Ein beschleunigter Emulator/physisches Gerät ist Voraussetzung für die Abnahme.
-Application-ID, öffentliche Betreiber-/Datenschutzangaben, echte Storebilder,
+Play-Console-Verfügbarkeit der finalen ID `ch.nemeda.deadbutton`,
+öffentliche Betreiber-/Datenschutzangaben, echte Storebilder,
 Console-/Data-Safety-Freigabe und explizit autorisierte Produktionssignierung sind
 offen. Standard-AAB bleibt unsigniert; keine Debug-Schlüssel für Produktionsrelease.
 

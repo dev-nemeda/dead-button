@@ -14,7 +14,8 @@ Basis: vorhandene Phase-1-Architektur auf `a9c5a6c`; Arbeit auf
   Fortschritt, Einstellungen, lokale Klänge und Effekte integriert.
 - Unabhängiger Review abgeschlossen. Zwei bestätigte Persistenzprobleme und ein
   bei realistischer Safe Area reproduzierter Layoutüberlauf behoben.
-- Abschließend 188 Flutter- und 24 Python-Tests erfolgreich; Analyze sauber.
+- Nach Festlegung von `ch.nemeda.deadbutton`: 188 Flutter- und 26 Python-Tests
+  erfolgreich; Analyze sauber. Finale ID im gebauten unsignierten AAB geprüft.
   Debug-APK und unsigniertes Release-AAB real gebaut und geprüft.
 - Native Abnahme blockiert: Zwei Software-Emulatorimages ohne KVM scheiterten
   vor einem bestätigten App-Start. Kein Gerätetest als bestanden ausgegeben.

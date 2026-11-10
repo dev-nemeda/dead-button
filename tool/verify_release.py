@@ -174,7 +174,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--merged-manifest", type=Path, help="Text XML from processReleaseMainManifest or bundletool dump manifest")
-    parser.add_argument("--application-id", default="dev.nemeda.deadbutton", help="Owner-finalized identity expected in the built manifest")
+    parser.add_argument("--application-id", default="ch.nemeda.deadbutton", help="Owner-finalized identity expected in the built manifest")
     parser.add_argument("--version", default="1.0.0")
     parser.add_argument("--version-code", type=int, default=100, help="Expected release build number; separately check Play Console uniqueness")
     parser.add_argument("--aab", type=Path, help="Unsigned review AAB; signed upload artifacts are intentionally rejected")

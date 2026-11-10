@@ -1,5 +1,7 @@
 """Behavior checks for the offline release-artifact gate; no Android SDK needed."""
 
+from contextlib import redirect_stderr, redirect_stdout
+from io import StringIO
 from pathlib import Path
 import tempfile
 import unittest
@@ -12,7 +14,7 @@ except ModuleNotFoundError:
 
 
 MANIFEST = """<manifest xmlns:android="http://schemas.android.com/apk/res/android"
- package="dev.nemeda.deadbutton" android:versionName="1.0.0" android:versionCode="100">
+ package="ch.nemeda.deadbutton" android:versionName="1.0.0" android:versionCode="100">
  <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="36" />
  <application android:allowBackup="false" android:fullBackupContent="false"
   android:dataExtractionRules="@xml/data_extraction_rules" android:usesCleartextTraffic="false">
@@ -31,7 +33,7 @@ class ReleaseGateTest(unittest.TestCase):
         self.addCleanup(self.directory.cleanup)
         self.root = Path(self.directory.name)
 
-    def inspect(self, xml=MANIFEST, application_id="dev.nemeda.deadbutton"):
+    def inspect(self, xml=MANIFEST, application_id="ch.nemeda.deadbutton"):
         path = self.root / "AndroidManifest.xml"
         path.write_text(xml, encoding="utf-8")
         return verify_release.inspect_manifest(path, application_id)
@@ -39,8 +41,25 @@ class ReleaseGateTest(unittest.TestCase):
     def test_offline_release_manifest_passes(self):
         self.assertEqual(self.inspect(), [])
 
+    def test_cli_accepts_final_owner_identity_without_an_override(self):
+        path = self.root / "AndroidManifest.xml"
+        path.write_text(MANIFEST, encoding="utf-8")
+        with redirect_stdout(StringIO()), redirect_stderr(StringIO()):
+            result = verify_release.main(["--merged-manifest", str(path)])
+        self.assertEqual(result, 0)
+
+    def test_cli_rejects_the_previous_identity_without_an_override(self):
+        path = self.root / "AndroidManifest.xml"
+        path.write_text(
+            MANIFEST.replace('package="ch.nemeda.deadbutton"', 'package="dev.nemeda.deadbutton"'),
+            encoding="utf-8",
+        )
+        with redirect_stdout(StringIO()), redirect_stderr(StringIO()):
+            result = verify_release.main(["--merged-manifest", str(path)])
+        self.assertEqual(result, 1)
+
     def test_androidx_internal_signature_permission_is_not_a_public_capability(self):
-        name = 'dev.nemeda.deadbutton.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+        name = 'ch.nemeda.deadbutton.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
         extra = f'<permission android:name="{name}" android:protectionLevel="signature"/><uses-permission android:name="{name}"/>'
         self.assertEqual(self.inspect(MANIFEST.replace('<application', extra + '<application')), [])
         weakened = extra.replace('protectionLevel="signature"', 'protectionLevel="normal"')
@@ -48,12 +67,12 @@ class ReleaseGateTest(unittest.TestCase):
 
     def test_bundletool_numeric_signature_level_is_accepted(self):
         # bundletool 1.18.3 dumps this compiled value from the real release AAB.
-        name = 'dev.nemeda.deadbutton.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+        name = 'ch.nemeda.deadbutton.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
         extra = f'<permission android:name="{name}" android:protectionLevel="0x00000002"/><uses-permission android:name="{name}"/>'
         self.assertEqual(self.inspect(MANIFEST.replace('<application', extra + '<application')), [])
 
     def test_numeric_non_signature_levels_do_not_bypass_permission_gate(self):
-        name = 'dev.nemeda.deadbutton.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+        name = 'ch.nemeda.deadbutton.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
         for level in ['0x00000000', '0x00000001', '0x00000003', '0x00000012']:
             with self.subTest(level=level):
                 extra = f'<permission android:name="{name}" android:protectionLevel="{level}"/><uses-permission android:name="{name}"/>'
@@ -97,7 +116,7 @@ class ReleaseGateTest(unittest.TestCase):
         self.assertTrue(any("versionCode" in issue for issue in self.inspect(xml)))
 
     def test_configured_application_id_keeps_resolvable_launcher(self):
-        xml = MANIFEST.replace('package="dev.nemeda.deadbutton"', 'package="org.example.finalid"')
+        xml = MANIFEST.replace('package="ch.nemeda.deadbutton"', 'package="org.example.finalid"')
         self.assertEqual(self.inspect(xml, "org.example.finalid"), [])
 
     def test_relative_launcher_is_rejected_when_id_can_change(self):

@@ -2,6 +2,10 @@
 
 Stand: 2026-11-09. Dieser Bericht trennt ausgeführte Prüfungen von offenen
 Abnahmekriterien. Der Phase-1-Bericht liegt unverändert im Archiv.
+Die folgenden Phase-2-Buildnachweise entstanden mit der damaligen vorläufigen
+ID `dev.nemeda.deadbutton`. Der Inhaber hat anschließend `ch.nemeda.deadbutton`
+als finale ID festgelegt. Neue Prüfungen dazu stehen im [Nachtrag](#nachtrag-finale-application-id);
+historische Artefakt-Hashes werden nicht nachträglich umgedeutet.
 
 ## Tatsächlich ausgeführt
 
@@ -65,8 +69,9 @@ bestand separat und zählt nicht zu den 188 regulären Tests.
 Die Artefakte liegen unter `build/app/outputs/` und sind keine Git-Quelldateien.
 Die CI-Konfiguration erzeugt eigene Artefakte; ein späterer CI-Build kann andere
 Hashes haben und muss anhand seiner eigenen Ausgaben beurteilt werden.
-Der [Draft-PR #1](https://github.com/dev-nemeda/dead-button/pull/1) enthält die
-gesamte Änderung. Remote-Läufe und deren eigene Ergebnisse sind unter
+Der [Draft-PR #1](https://github.com/dev-nemeda/dead-button/pull/1) enthält den
+Phase-2-Stand vor dem nachfolgenden App-ID-Nachtrag. Der ID-Nachtrag ist bislang
+im lokalen Entwurf gespeichert. Remote-Läufe und deren eigene Ergebnisse sind unter
 [GitHub Actions](https://github.com/dev-nemeda/dead-button/actions?query=branch%3Afeat%2Frelease-1.0)
 einsehbar; die obigen lokalen Ergebnisse werden daraus nicht abgeleitet.
 
@@ -101,7 +106,8 @@ keine Android-Gerätebilder, keine Store-Screenshots und kein 60-FPS-Nachweis.
 
 ## Noch offene Release-Abnahme
 
-- Endgültige Application-ID und neuer, unbenutzter Play-versionCode vom Inhaber bestätigen.
+- Verfügbarkeit der finalen Application-ID `ch.nemeda.deadbutton` und einen
+  unbenutzten Play-versionCode vor Upload bestätigen.
 - Betreiber-/Kontaktangaben und öffentliche Datenschutz-URL vervollständigen.
 - Produktive Upload-Signierung ausdrücklich autorisieren; externe Schlüssel nutzen,
   Play App Signing einrichten und Zertifikats-/Console-Prüfung durchführen.
@@ -135,3 +141,33 @@ Native Einzelnachweise: [Bericht](qa/native-report.md),
 [maschinelle Fakten](qa/native-result.json). Der darin genannte APK-Hash bezieht
 sich auf den tatsächlich versuchten Installationsstand vor der reinen
 Beschriftungskorrektur, nicht auf spätere Buildartefakte.
+
+## Nachtrag: finale Application-ID
+
+Der Inhaber hat `ch.nemeda.deadbutton` als finale Application-ID festgelegt.
+Android-Konfiguration und Release-CLI verwenden diese ID nun standardmäßig.
+Der vollständig qualifizierte Launcher bleibt `dev.nemeda.deadbutton.MainActivity`;
+die Installationsidentität ist unabhängig vom Kotlin-Namespace. Historische
+Build-/Gerätenachweise oben behalten ihre ursprüngliche Identität und Hashes.
+
+Erneut ausgeführte Prüfungen nach der Änderung:
+
+| Prüfung | Tatsächliches Ergebnis |
+| --- | --- |
+| Release-Regressionen | Zwei neue CLI-Tests zunächst rot: finale ID abgelehnt, alte ID akzeptiert. Nach Änderung des Standards bestehen alle 26 Python-Tests; die alte ID wird ohne explizite Abweichung zurückgewiesen. |
+| Flutter | `flutter analyze --no-pub`: keine Befunde, Exit 0. `flutter test --no-pub`: 188 Tests erfolgreich, Exit 0. Formatprüfung von lib/test: 38 Dateien, keine Änderungen. |
+| Release-AAB | Neu gebaut, unsigniert, Version 1.0.0/100. Erster Aufruf meldete „Built“, das Ausführungswerkzeug jedoch Exit 1; deshalb nicht als bestandener Prozess gewertet. Ein unveränderter Kontrolllauf mit ausdrücklich erfasstem Prozesscode bestand mit Exit 0 (1,789 s). |
+| Tatsächliche Identität | Merge-Manifest und per bundletool aus dem AAB ausgelesenes Manifest bestätigen `ch.nemeda.deadbutton`, Target 36 und Min 24. Beide Manifest-/Bundle-Gates bestanden, kein INTERNET im Release. |
+| Bundletool / ELF | SHA256 des vorhandenen offiziellen bundletool 1.18.3 erneut geprüft; `validate` Exit 0. Unsignierte ZIP-Struktur und alle 8 nativen 64-Bit-PT_LOAD-Ausrichtungen bestanden. Kein neuer Laufzeitnachweis. |
+| Debug-APK | `flutter build apk --debug --target-platform android-x64 --no-pub`: Exit 0, 3,3 s. aapt2 bestätigt `ch.nemeda.deadbutton`, DEAD BUTTON, Version 1.0.0/100, Min 24 und Target 36. Für x86_64-Tests gebaut; kein Gerätetest ausgeführt. |
+
+Aktuelle, lokal erzeugte Artefakte nach der ID-Festlegung:
+
+| Artefakt | Bytes | SHA-256 |
+| --- | ---: | --- |
+| build/app/outputs/flutter-apk/app-debug.apk | 72615756 | `633317eeb4a4f09adc578a465f35bf9c861c8d7c2e4d944b4d70d32864a6673e` |
+| build/app/outputs/bundle/release/app-release.aab, unsigniert | 50447237 | `c1a40aa96250d962f8ce4f2fdab6143c3c2aaa4eeae191d481a38d6c82e51d3b` |
+
+Play-Console-Verfügbarkeit, öffentliche Betreiberangaben, native Abnahme und
+Produktionssignierung bleiben offen. Keine Veröffentlichung, Signierung eines
+Produktivartefakts oder Aktualisierung des GitHub-PRs für diesen Nachtrag ausgeführt.

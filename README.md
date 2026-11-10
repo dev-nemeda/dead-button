@@ -133,9 +133,11 @@ Der tatsächliche Manifestpfad kann von der Gradle-Version abhängen; ggf. die
 aktuelle `processReleaseMainManifest`-/Merge-Ausgabe verwenden. Der Checker
 verlangt standardmäßig Version 1.0.0, Build 100 und Target mindestens36.
 
-Die vorläufige App-ID `dev.nemeda.deadbutton` ist öffentlich konfigurierbar über
-`DEAD_BUTTON_APPLICATION_ID` oder Gradle-Property `deadButtonApplicationId`.
-Der Inhaber muss sie **vor dem ersten Play-Upload endgültig festlegen**.
+Die vom Inhaber festgelegte finale App-ID lautet **`ch.nemeda.deadbutton`**.
+Sie ist der Standard für Android-Builds und Release-Prüfungen. Explizite
+Buildabweichungen sind über `DEAD_BUTTON_APPLICATION_ID` oder die Gradle-Property
+`deadButtonApplicationId` möglich; die Release-Identität bleibt verbindlich.
+Die Verfügbarkeit in der Play Console muss vor dem ersten Upload geprüft werden.
 Release-Signierung ist standardmäßig deaktiviert. Externe Upload-Schlüssel und
 explizite Inhaberautorisierung werden nur für einen separat freigegebenen
 Signiervorgang verwendet; keine Debug-Schlüssel oder Geheimnisse im Repository.

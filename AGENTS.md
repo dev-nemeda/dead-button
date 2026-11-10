@@ -12,4 +12,5 @@
 - Lokale Änderungen erhalten. Im vorhandenen isolierten Checkout arbeiten; keinen zusätzlichen Git-Worktree anlegen, sofern nicht ausdrücklich verlangt.
 - Kein Merge, Store-Release oder Veröffentlichen der Cloud-Umgebung ohne ausdrücklichen Auftrag. Änderungen als nachvollziehbaren PR vorbereiten.
 - Zielversion 1.0.0. PAUSE 180 Ticks, REWIND tatsächliche Objekthistorie bis 120 Ticks, RESET nur den initialen Objektzustand. Ungültige/widersprüchliche Aktionen dürfen kein Budget verbrauchen.
+- Finale, vom Inhaber bestätigte Android-Application-ID: `ch.nemeda.deadbutton`. Kotlin-Namespace und vollständig qualifizierte Launcher-Klasse sind davon unabhängig.
 - Produktionssignierung nur nach ausdrücklicher Inhaberfreigabe mit externen Schlüsseln. Keine Debug-/Testschlüssel für produktive Bundles verwenden.
