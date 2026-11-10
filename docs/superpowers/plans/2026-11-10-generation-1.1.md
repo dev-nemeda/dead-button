@@ -80,4 +80,4 @@ Keine Produktionssignierung, Store-/Cloud-Veröffentlichung oder Merge.
 - [x] Alle Tests, Analyze, Formatierung, 1000er-Korpus und Android-APK/AAB prüfen.
 - [x] Story-Bytehash und Legacy-Snapshot erneut prüfen; unabhängigen Review durchführen, wesentliche Befunde beheben.
 - [x] README/AGENTS/Prüfbericht aktualisieren, tatsächliche Limitationen festhalten.
-- [ ] Änderungen committen und als nachvollziehbaren GitHub-Draft-PR übergeben.
+- [x] Änderungen committen und als nachvollziehbaren GitHub-Draft-PR übergeben: [PR #2](https://github.com/dev-nemeda/dead-button/pull/2), Basis feat/release-1.0.
