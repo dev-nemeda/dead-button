@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
 import '../../audio/feedback_service.dart';
@@ -12,9 +14,17 @@ final class GameSession extends ChangeNotifier {
     required LevelDefinition level,
     required this.onWon,
     required this.onFeedback,
+    this.onAttempt,
     this.onSnapshot,
+    this.startCountdown = Duration.zero,
+    this.playbackRate = 1.0,
     Map<String, dynamic>? snapshot,
   }) : simulation = PulseSimulation(level) {
+    if (startCountdown.isNegative ||
+        !playbackRate.isFinite ||
+        playbackRate <= 0) {
+      throw ArgumentError('Countdown and playback rate must be valid.');
+    }
     if (snapshot != null) {
       try {
         simulation.restoreSnapshot(snapshot);
@@ -29,18 +39,28 @@ final class GameSession extends ChangeNotifier {
   final PulseSimulation simulation;
   final void Function() onWon;
   final void Function(FeedbackEvent) onFeedback;
+  final void Function()? onAttempt;
   final void Function(Map<String, Object?>)? onSnapshot;
+  final Duration startCountdown;
+  final double playbackRate;
   final FixedStepClock _clock = FixedStepClock();
+  Timer? _countdownEnd, _countdownTicker;
+  int _countdownSeconds = 0;
+  bool _discardNextFrame = false;
   final ValueNotifier<int> frame = ValueNotifier(0);
   bool suspended = false;
   GameTool? selectedTool;
   String? message, restorationNotice;
   SimulationState get state => simulation.state;
   bool get isRunning => state.status == SimulationStatus.running && !suspended;
+  bool get isCountingDown => _countdownEnd != null;
+  int get countdownSeconds => _countdownSeconds;
 
   void checkpoint() => onSnapshot?.call(simulation.exportSnapshot());
 
   void startOrResume() {
+    if (isCountingDown) return;
+    final newAttempt = state.status != SimulationStatus.running;
     if (!suspended &&
         (state.status == SimulationStatus.won ||
             state.status == SimulationStatus.lost)) {
@@ -50,12 +70,38 @@ final class GameSession extends ChangeNotifier {
     selectedTool = null;
     message = null;
     _clock.reset();
+    if (newAttempt && startCountdown > Duration.zero) {
+      _countdownSeconds =
+          (startCountdown.inMicroseconds / Duration.microsecondsPerSecond)
+              .ceil();
+      _countdownTicker = Timer.periodic(const Duration(seconds: 1), (_) {
+        if (_countdownSeconds > 1) {
+          _countdownSeconds--;
+          notifyListeners();
+        }
+      });
+      _countdownEnd = Timer(startCountdown, () {
+        _cancelCountdown();
+        _discardNextFrame = true;
+        _begin(newAttempt: true);
+      });
+      notifyListeners();
+      checkpoint();
+      return;
+    }
+    _begin(newAttempt: newAttempt);
+  }
+
+  void _begin({required bool newAttempt}) {
     simulation.start();
+    if (newAttempt) onAttempt?.call();
     notifyListeners();
     checkpoint();
   }
 
   void restart() {
+    _cancelCountdown();
+    _discardNextFrame = false;
     simulation.reset();
     _clock.reset();
     suspended = false;
@@ -68,6 +114,12 @@ final class GameSession extends ChangeNotifier {
   }
 
   void suspend() {
+    if (isCountingDown) {
+      _cancelCountdown();
+      selectedTool = null;
+      _clock.reset();
+      notifyListeners();
+    }
     if (state.status == SimulationStatus.running && !suspended) {
       suspended = true;
       selectedTool = null;
@@ -122,10 +174,15 @@ final class GameSession extends ChangeNotifier {
       applyTool(GameTool.pause, simulation.level.objects.first.id);
 
   void advance(double seconds) {
-    if (!isRunning) return;
+    if (!isRunning || selectedTool != null) return;
+    if (_discardNextFrame) {
+      _discardNextFrame = false;
+      _clock.reset();
+      return;
+    }
     final before = state;
     final actionsBefore = simulation.actionLog.length;
-    _clock.advance(seconds, simulation.step);
+    _clock.advance(seconds * playbackRate, simulation.step);
     final after = state;
     frame.value = after.tick;
     final terminal = before.status != after.status;
@@ -155,7 +212,16 @@ final class GameSession extends ChangeNotifier {
 
   @override
   void dispose() {
+    _cancelCountdown();
     frame.dispose();
     super.dispose();
+  }
+
+  void _cancelCountdown() {
+    _countdownEnd?.cancel();
+    _countdownTicker?.cancel();
+    _countdownEnd = null;
+    _countdownTicker = null;
+    _countdownSeconds = 0;
   }
 }

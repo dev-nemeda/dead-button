@@ -58,10 +58,14 @@ void main() {
         .game!;
     firstGame.pauseEngine();
     final firstSession = firstGame.session..startOrResume();
+    await tester.pump(const Duration(seconds: 3));
+    firstSession.advance(0);
     for (final action in catalog.levels.first.solution!.actions) {
       firstSession.simulation.schedule(action);
     }
-    firstSession.advance(catalog.levels.first.solution!.maxTicks / 60);
+    firstSession.advance(
+      catalog.levels.first.solution!.maxTicks / 60 / firstSession.playbackRate,
+    );
     await tester.pump();
     expect(firstSession.state.status, SimulationStatus.won);
     await tester.tap(find.text('WEITER'));
@@ -79,6 +83,8 @@ void main() {
         .game!;
     nextGame.pauseEngine();
     final nextSession = nextGame.session..startOrResume();
+    await tester.pump(const Duration(seconds: 3));
+    nextSession.advance(0);
     nextSession.advance(0.1);
     nextSession.checkpoint();
     final nextTick = nextSession.state.tick;
@@ -170,6 +176,11 @@ void main() {
       tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode,
       ThemeMode.light,
     );
+    await tester.ensureVisible(find.byType(DropdownButtonFormField<GameTempo>));
+    await tester.tap(find.byType(DropdownButtonFormField<GameTempo>));
+    await settleRoute(tester);
+    await tester.tap(find.text('Original').last);
+    await settleRoute(tester);
     await tester.ensureVisible(find.byType(DropdownButtonFormField<InputMode>));
     await tester.tap(find.byType(DropdownButtonFormField<InputMode>));
     await settleRoute(tester);
@@ -192,6 +203,7 @@ void main() {
     expect(settings.haptics, isFalse);
     expect(settings.reduceMotion, isTrue);
     expect(settings.inputMode, InputMode.tapOnly);
+    expect(settings.tempo, GameTempo.original);
     final route = ModalRoute.of(tester.element(find.text('Musik')))!;
     expect(route.transitionDuration, Duration.zero);
   });
@@ -234,7 +246,7 @@ void main() {
       findsOneWidget,
     );
     expect(find.textContaining('App-Daten'), findsOneWidget);
-    expect(find.text('DEAD BUTTON · 1.0.0'), findsOneWidget);
+    expect(find.text('DEAD BUTTON · 1.1.0'), findsOneWidget);
   });
 
   testWidgets('home resumes a saved run without advancing hidden time', (
