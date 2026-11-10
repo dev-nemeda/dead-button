@@ -183,7 +183,7 @@ für Flutter-Entwicklungswerkzeuge; Release hat keine entsprechende App-Anforder
 - [Aktueller Prüfbericht](docs/verification-1.1.md), [Review 1.1](docs/review-1.1.md), [Storylösungen](docs/levels.md)
 - [Release 1.1 / Checkliste](docs/release/1.1/README.md), [Play Console](docs/release/play-console.md)
 - [Storetexte DE/EN, Datenschutz und Grafikvorlagen](store/README.md)
-- [PR-Beschreibung 1.1](docs/pull-request-1.1.md)
+- [Draft-PR #2](https://github.com/dev-nemeda/dead-button/pull/2), [PR-Beschreibung 1.1](docs/pull-request-1.1.md)
 
 Storetexte sind überprüfbare Vorschläge; Grafikdateien sind sichtbar markierte
 Vorlagen, keine erfundenen Spiel-Screenshots. Betreiber-/Kontaktangaben und eine
