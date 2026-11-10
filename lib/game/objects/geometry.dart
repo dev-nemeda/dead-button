@@ -88,3 +88,132 @@ bool sweptCircleHitsRect(
   }
   return distance2 <= radius * radius;
 }
+
+/// Conservative capsule sweep between adjacent fixed rotor directions.
+///
+/// The convex hull covers both rods and their interpolation. An extra 1/128 of
+/// the centerline half-length bounds the circular arc's sagitta and the rounded
+/// integer directions for each <= 11.25-degree sector. The caller splits larger
+/// turns into those sectors. An unchanged pose gets the exact static capsule.
+bool sweptCircleHitsRotatingCapsule(
+  double ax,
+  double ay,
+  double bx,
+  double by,
+  double radius, {
+  required WorldPoint center,
+  required WorldPoint fromDirection,
+  required WorldPoint toDirection,
+  required int length,
+  required int thickness,
+}) {
+  final halfLine = (length - thickness) / 2;
+  final points = <({double x, double y})>[];
+  for (final direction in [fromDirection, toDirection]) {
+    final dx = direction.x * halfLine / 1024;
+    final dy = direction.y * halfLine / 1024;
+    points.add((x: center.x - dx, y: center.y - dy));
+    points.add((x: center.x + dx, y: center.y + dy));
+  }
+  points.sort((a, b) {
+    final x = a.x.compareTo(b.x);
+    return x == 0 ? a.y.compareTo(b.y) : x;
+  });
+  double cross(
+    ({double x, double y}) a,
+    ({double x, double y}) b,
+    ({double x, double y}) c,
+  ) => (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+
+  final lower = <({double x, double y})>[];
+  final upper = <({double x, double y})>[];
+  for (final p in points) {
+    while (lower.length >= 2 &&
+        cross(lower[lower.length - 2], lower.last, p) <= 0) {
+      lower.removeLast();
+    }
+    lower.add(p);
+  }
+  for (final p in points.reversed) {
+    while (upper.length >= 2 &&
+        cross(upper[upper.length - 2], upper.last, p) <= 0) {
+      upper.removeLast();
+    }
+    upper.add(p);
+  }
+  final hull = [
+    ...lower.take(lower.length - 1),
+    ...upper.take(upper.length - 1),
+  ];
+  bool inside(double x, double y) =>
+      hull.length >= 3 &&
+      List.generate(hull.length, (i) => i).every(
+        (i) => cross(hull[i], hull[(i + 1) % hull.length], (x: x, y: y)) >= 0,
+      );
+  if (inside(ax, ay) || inside(bx, by)) return true;
+
+  final padding = fromDirection == toDirection ? 0.0 : halfLine / 128;
+  final reach = radius + thickness / 2 + padding;
+  for (var i = 0; i < hull.length; i++) {
+    final a = hull[i];
+    final b = hull[(i + 1) % hull.length];
+    if (_segmentDistanceSquared(ax, ay, bx, by, a.x, a.y, b.x, b.y) <=
+        reach * reach) {
+      return true;
+    }
+  }
+  return false;
+}
+
+double _segmentDistanceSquared(
+  double ax,
+  double ay,
+  double bx,
+  double by,
+  double cx,
+  double cy,
+  double dx,
+  double dy,
+) {
+  final abx = bx - ax;
+  final aby = by - ay;
+  final cdx = dx - cx;
+  final cdy = dy - cy;
+  final denominator = abx * cdy - aby * cdx;
+  if (denominator != 0) {
+    final acx = cx - ax;
+    final acy = cy - ay;
+    final t = (acx * cdy - acy * cdx) / denominator;
+    final u = (acx * aby - acy * abx) / denominator;
+    if (t >= 0 && t <= 1 && u >= 0 && u <= 1) return 0;
+  }
+  double pointDistance(
+    double px,
+    double py,
+    double qx,
+    double qy,
+    double rx,
+    double ry,
+  ) {
+    final vx = rx - qx;
+    final vy = ry - qy;
+    final length2 = vx * vx + vy * vy;
+    final t = length2 == 0
+        ? 0.0
+        : (((px - qx) * vx + (py - qy) * vy) / length2).clamp(0.0, 1.0);
+    final x = px - qx - t * vx;
+    final y = py - qy - t * vy;
+    return x * x + y * y;
+  }
+
+  return math.min(
+    math.min(
+      pointDistance(ax, ay, cx, cy, dx, dy),
+      pointDistance(bx, by, cx, cy, dx, dy),
+    ),
+    math.min(
+      pointDistance(cx, cy, ax, ay, bx, by),
+      pointDistance(dx, dy, ax, ay, bx, by),
+    ),
+  );
+}

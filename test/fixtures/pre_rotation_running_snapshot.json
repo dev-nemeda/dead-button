@@ -1,0 +1,5039 @@
+{
+  "snapshot": {
+    "schemaVersion": 1,
+    "levelId": "level_18",
+    "signature": 277345213,
+    "status": "running",
+    "tick": 249,
+    "distance": 996,
+    "pulse": [
+      524,
+      500
+    ],
+    "objects": {
+      "b1": {
+        "motionTick": 69,
+        "pauseTicks": 0,
+        "activated": true,
+        "lastTool": "pause",
+        "lastToolTick": 30
+      },
+      "b2": {
+        "motionTick": 99,
+        "pauseTicks": 0,
+        "activated": true,
+        "lastTool": "reset",
+        "lastToolTick": 150
+      },
+      "b3": {
+        "motionTick": 34,
+        "pauseTicks": 0,
+        "activated": true,
+        "lastTool": "reset",
+        "lastToolTick": 215
+      },
+      "b4": {
+        "motionTick": 0,
+        "pauseTicks": 0,
+        "activated": false,
+        "lastTool": null,
+        "lastToolTick": -1
+      }
+    },
+    "remainingUses": {
+      "pause": 1,
+      "rewind": 1,
+      "reset": 0
+    },
+    "history": {
+      "b1": [
+        {
+          "tick": 129,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 130,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 131,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 132,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 133,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 134,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 135,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 136,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 137,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 138,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 139,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 140,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 141,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 142,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 143,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 144,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 145,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 146,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 147,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 148,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 149,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 150,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 151,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 152,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 153,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 154,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 155,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 156,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 157,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 158,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 159,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 160,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 161,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 162,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 163,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 164,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 165,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 166,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 167,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 168,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 169,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 170,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 171,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 172,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 173,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 174,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 175,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 176,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 177,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 178,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 179,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 180,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 181,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 182,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 183,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 184,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 185,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 186,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 187,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 188,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 189,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 190,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 191,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 192,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 193,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 194,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 195,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 196,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 197,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 198,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 199,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 200,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 201,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 202,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 203,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 204,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 205,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 206,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 207,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 208,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 209,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 210,
+          "motionTick": 30,
+          "activated": true
+        },
+        {
+          "tick": 211,
+          "motionTick": 31,
+          "activated": true
+        },
+        {
+          "tick": 212,
+          "motionTick": 32,
+          "activated": true
+        },
+        {
+          "tick": 213,
+          "motionTick": 33,
+          "activated": true
+        },
+        {
+          "tick": 214,
+          "motionTick": 34,
+          "activated": true
+        },
+        {
+          "tick": 215,
+          "motionTick": 35,
+          "activated": true
+        },
+        {
+          "tick": 216,
+          "motionTick": 36,
+          "activated": true
+        },
+        {
+          "tick": 217,
+          "motionTick": 37,
+          "activated": true
+        },
+        {
+          "tick": 218,
+          "motionTick": 38,
+          "activated": true
+        },
+        {
+          "tick": 219,
+          "motionTick": 39,
+          "activated": true
+        },
+        {
+          "tick": 220,
+          "motionTick": 40,
+          "activated": true
+        },
+        {
+          "tick": 221,
+          "motionTick": 41,
+          "activated": true
+        },
+        {
+          "tick": 222,
+          "motionTick": 42,
+          "activated": true
+        },
+        {
+          "tick": 223,
+          "motionTick": 43,
+          "activated": true
+        },
+        {
+          "tick": 224,
+          "motionTick": 44,
+          "activated": true
+        },
+        {
+          "tick": 225,
+          "motionTick": 45,
+          "activated": true
+        },
+        {
+          "tick": 226,
+          "motionTick": 46,
+          "activated": true
+        },
+        {
+          "tick": 227,
+          "motionTick": 47,
+          "activated": true
+        },
+        {
+          "tick": 228,
+          "motionTick": 48,
+          "activated": true
+        },
+        {
+          "tick": 229,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 230,
+          "motionTick": 50,
+          "activated": true
+        },
+        {
+          "tick": 231,
+          "motionTick": 51,
+          "activated": true
+        },
+        {
+          "tick": 232,
+          "motionTick": 52,
+          "activated": true
+        },
+        {
+          "tick": 233,
+          "motionTick": 53,
+          "activated": true
+        },
+        {
+          "tick": 234,
+          "motionTick": 54,
+          "activated": true
+        },
+        {
+          "tick": 235,
+          "motionTick": 55,
+          "activated": true
+        },
+        {
+          "tick": 236,
+          "motionTick": 56,
+          "activated": true
+        },
+        {
+          "tick": 237,
+          "motionTick": 57,
+          "activated": true
+        },
+        {
+          "tick": 238,
+          "motionTick": 58,
+          "activated": true
+        },
+        {
+          "tick": 239,
+          "motionTick": 59,
+          "activated": true
+        },
+        {
+          "tick": 240,
+          "motionTick": 60,
+          "activated": true
+        },
+        {
+          "tick": 241,
+          "motionTick": 61,
+          "activated": true
+        },
+        {
+          "tick": 242,
+          "motionTick": 62,
+          "activated": true
+        },
+        {
+          "tick": 243,
+          "motionTick": 63,
+          "activated": true
+        },
+        {
+          "tick": 244,
+          "motionTick": 64,
+          "activated": true
+        },
+        {
+          "tick": 245,
+          "motionTick": 65,
+          "activated": true
+        },
+        {
+          "tick": 246,
+          "motionTick": 66,
+          "activated": true
+        },
+        {
+          "tick": 247,
+          "motionTick": 67,
+          "activated": true
+        },
+        {
+          "tick": 248,
+          "motionTick": 68,
+          "activated": true
+        },
+        {
+          "tick": 249,
+          "motionTick": 69,
+          "activated": true
+        }
+      ],
+      "b2": [
+        {
+          "tick": 129,
+          "motionTick": 39,
+          "activated": true
+        },
+        {
+          "tick": 130,
+          "motionTick": 40,
+          "activated": true
+        },
+        {
+          "tick": 131,
+          "motionTick": 41,
+          "activated": true
+        },
+        {
+          "tick": 132,
+          "motionTick": 42,
+          "activated": true
+        },
+        {
+          "tick": 133,
+          "motionTick": 43,
+          "activated": true
+        },
+        {
+          "tick": 134,
+          "motionTick": 44,
+          "activated": true
+        },
+        {
+          "tick": 135,
+          "motionTick": 45,
+          "activated": true
+        },
+        {
+          "tick": 136,
+          "motionTick": 46,
+          "activated": true
+        },
+        {
+          "tick": 137,
+          "motionTick": 47,
+          "activated": true
+        },
+        {
+          "tick": 138,
+          "motionTick": 48,
+          "activated": true
+        },
+        {
+          "tick": 139,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 140,
+          "motionTick": 50,
+          "activated": true
+        },
+        {
+          "tick": 141,
+          "motionTick": 51,
+          "activated": true
+        },
+        {
+          "tick": 142,
+          "motionTick": 52,
+          "activated": true
+        },
+        {
+          "tick": 143,
+          "motionTick": 53,
+          "activated": true
+        },
+        {
+          "tick": 144,
+          "motionTick": 54,
+          "activated": true
+        },
+        {
+          "tick": 145,
+          "motionTick": 55,
+          "activated": true
+        },
+        {
+          "tick": 146,
+          "motionTick": 56,
+          "activated": true
+        },
+        {
+          "tick": 147,
+          "motionTick": 57,
+          "activated": true
+        },
+        {
+          "tick": 148,
+          "motionTick": 58,
+          "activated": true
+        },
+        {
+          "tick": 149,
+          "motionTick": 59,
+          "activated": true
+        },
+        {
+          "tick": 150,
+          "motionTick": 0,
+          "activated": true
+        },
+        {
+          "tick": 151,
+          "motionTick": 1,
+          "activated": true
+        },
+        {
+          "tick": 152,
+          "motionTick": 2,
+          "activated": true
+        },
+        {
+          "tick": 153,
+          "motionTick": 3,
+          "activated": true
+        },
+        {
+          "tick": 154,
+          "motionTick": 4,
+          "activated": true
+        },
+        {
+          "tick": 155,
+          "motionTick": 5,
+          "activated": true
+        },
+        {
+          "tick": 156,
+          "motionTick": 6,
+          "activated": true
+        },
+        {
+          "tick": 157,
+          "motionTick": 7,
+          "activated": true
+        },
+        {
+          "tick": 158,
+          "motionTick": 8,
+          "activated": true
+        },
+        {
+          "tick": 159,
+          "motionTick": 9,
+          "activated": true
+        },
+        {
+          "tick": 160,
+          "motionTick": 10,
+          "activated": true
+        },
+        {
+          "tick": 161,
+          "motionTick": 11,
+          "activated": true
+        },
+        {
+          "tick": 162,
+          "motionTick": 12,
+          "activated": true
+        },
+        {
+          "tick": 163,
+          "motionTick": 13,
+          "activated": true
+        },
+        {
+          "tick": 164,
+          "motionTick": 14,
+          "activated": true
+        },
+        {
+          "tick": 165,
+          "motionTick": 15,
+          "activated": true
+        },
+        {
+          "tick": 166,
+          "motionTick": 16,
+          "activated": true
+        },
+        {
+          "tick": 167,
+          "motionTick": 17,
+          "activated": true
+        },
+        {
+          "tick": 168,
+          "motionTick": 18,
+          "activated": true
+        },
+        {
+          "tick": 169,
+          "motionTick": 19,
+          "activated": true
+        },
+        {
+          "tick": 170,
+          "motionTick": 20,
+          "activated": true
+        },
+        {
+          "tick": 171,
+          "motionTick": 21,
+          "activated": true
+        },
+        {
+          "tick": 172,
+          "motionTick": 22,
+          "activated": true
+        },
+        {
+          "tick": 173,
+          "motionTick": 23,
+          "activated": true
+        },
+        {
+          "tick": 174,
+          "motionTick": 24,
+          "activated": true
+        },
+        {
+          "tick": 175,
+          "motionTick": 25,
+          "activated": true
+        },
+        {
+          "tick": 176,
+          "motionTick": 26,
+          "activated": true
+        },
+        {
+          "tick": 177,
+          "motionTick": 27,
+          "activated": true
+        },
+        {
+          "tick": 178,
+          "motionTick": 28,
+          "activated": true
+        },
+        {
+          "tick": 179,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 180,
+          "motionTick": 30,
+          "activated": true
+        },
+        {
+          "tick": 181,
+          "motionTick": 31,
+          "activated": true
+        },
+        {
+          "tick": 182,
+          "motionTick": 32,
+          "activated": true
+        },
+        {
+          "tick": 183,
+          "motionTick": 33,
+          "activated": true
+        },
+        {
+          "tick": 184,
+          "motionTick": 34,
+          "activated": true
+        },
+        {
+          "tick": 185,
+          "motionTick": 35,
+          "activated": true
+        },
+        {
+          "tick": 186,
+          "motionTick": 36,
+          "activated": true
+        },
+        {
+          "tick": 187,
+          "motionTick": 37,
+          "activated": true
+        },
+        {
+          "tick": 188,
+          "motionTick": 38,
+          "activated": true
+        },
+        {
+          "tick": 189,
+          "motionTick": 39,
+          "activated": true
+        },
+        {
+          "tick": 190,
+          "motionTick": 40,
+          "activated": true
+        },
+        {
+          "tick": 191,
+          "motionTick": 41,
+          "activated": true
+        },
+        {
+          "tick": 192,
+          "motionTick": 42,
+          "activated": true
+        },
+        {
+          "tick": 193,
+          "motionTick": 43,
+          "activated": true
+        },
+        {
+          "tick": 194,
+          "motionTick": 44,
+          "activated": true
+        },
+        {
+          "tick": 195,
+          "motionTick": 45,
+          "activated": true
+        },
+        {
+          "tick": 196,
+          "motionTick": 46,
+          "activated": true
+        },
+        {
+          "tick": 197,
+          "motionTick": 47,
+          "activated": true
+        },
+        {
+          "tick": 198,
+          "motionTick": 48,
+          "activated": true
+        },
+        {
+          "tick": 199,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 200,
+          "motionTick": 50,
+          "activated": true
+        },
+        {
+          "tick": 201,
+          "motionTick": 51,
+          "activated": true
+        },
+        {
+          "tick": 202,
+          "motionTick": 52,
+          "activated": true
+        },
+        {
+          "tick": 203,
+          "motionTick": 53,
+          "activated": true
+        },
+        {
+          "tick": 204,
+          "motionTick": 54,
+          "activated": true
+        },
+        {
+          "tick": 205,
+          "motionTick": 55,
+          "activated": true
+        },
+        {
+          "tick": 206,
+          "motionTick": 56,
+          "activated": true
+        },
+        {
+          "tick": 207,
+          "motionTick": 57,
+          "activated": true
+        },
+        {
+          "tick": 208,
+          "motionTick": 58,
+          "activated": true
+        },
+        {
+          "tick": 209,
+          "motionTick": 59,
+          "activated": true
+        },
+        {
+          "tick": 210,
+          "motionTick": 60,
+          "activated": true
+        },
+        {
+          "tick": 211,
+          "motionTick": 61,
+          "activated": true
+        },
+        {
+          "tick": 212,
+          "motionTick": 62,
+          "activated": true
+        },
+        {
+          "tick": 213,
+          "motionTick": 63,
+          "activated": true
+        },
+        {
+          "tick": 214,
+          "motionTick": 64,
+          "activated": true
+        },
+        {
+          "tick": 215,
+          "motionTick": 65,
+          "activated": true
+        },
+        {
+          "tick": 216,
+          "motionTick": 66,
+          "activated": true
+        },
+        {
+          "tick": 217,
+          "motionTick": 67,
+          "activated": true
+        },
+        {
+          "tick": 218,
+          "motionTick": 68,
+          "activated": true
+        },
+        {
+          "tick": 219,
+          "motionTick": 69,
+          "activated": true
+        },
+        {
+          "tick": 220,
+          "motionTick": 70,
+          "activated": true
+        },
+        {
+          "tick": 221,
+          "motionTick": 71,
+          "activated": true
+        },
+        {
+          "tick": 222,
+          "motionTick": 72,
+          "activated": true
+        },
+        {
+          "tick": 223,
+          "motionTick": 73,
+          "activated": true
+        },
+        {
+          "tick": 224,
+          "motionTick": 74,
+          "activated": true
+        },
+        {
+          "tick": 225,
+          "motionTick": 75,
+          "activated": true
+        },
+        {
+          "tick": 226,
+          "motionTick": 76,
+          "activated": true
+        },
+        {
+          "tick": 227,
+          "motionTick": 77,
+          "activated": true
+        },
+        {
+          "tick": 228,
+          "motionTick": 78,
+          "activated": true
+        },
+        {
+          "tick": 229,
+          "motionTick": 79,
+          "activated": true
+        },
+        {
+          "tick": 230,
+          "motionTick": 80,
+          "activated": true
+        },
+        {
+          "tick": 231,
+          "motionTick": 81,
+          "activated": true
+        },
+        {
+          "tick": 232,
+          "motionTick": 82,
+          "activated": true
+        },
+        {
+          "tick": 233,
+          "motionTick": 83,
+          "activated": true
+        },
+        {
+          "tick": 234,
+          "motionTick": 84,
+          "activated": true
+        },
+        {
+          "tick": 235,
+          "motionTick": 85,
+          "activated": true
+        },
+        {
+          "tick": 236,
+          "motionTick": 86,
+          "activated": true
+        },
+        {
+          "tick": 237,
+          "motionTick": 87,
+          "activated": true
+        },
+        {
+          "tick": 238,
+          "motionTick": 88,
+          "activated": true
+        },
+        {
+          "tick": 239,
+          "motionTick": 89,
+          "activated": true
+        },
+        {
+          "tick": 240,
+          "motionTick": 90,
+          "activated": true
+        },
+        {
+          "tick": 241,
+          "motionTick": 91,
+          "activated": true
+        },
+        {
+          "tick": 242,
+          "motionTick": 92,
+          "activated": true
+        },
+        {
+          "tick": 243,
+          "motionTick": 93,
+          "activated": true
+        },
+        {
+          "tick": 244,
+          "motionTick": 94,
+          "activated": true
+        },
+        {
+          "tick": 245,
+          "motionTick": 95,
+          "activated": true
+        },
+        {
+          "tick": 246,
+          "motionTick": 96,
+          "activated": true
+        },
+        {
+          "tick": 247,
+          "motionTick": 97,
+          "activated": true
+        },
+        {
+          "tick": 248,
+          "motionTick": 98,
+          "activated": true
+        },
+        {
+          "tick": 249,
+          "motionTick": 99,
+          "activated": true
+        }
+      ],
+      "b3": [
+        {
+          "tick": 129,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 130,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 131,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 132,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 133,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 134,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 135,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 136,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 137,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 138,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 139,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 140,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 141,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 142,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 143,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 144,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 145,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 146,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 147,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 148,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 149,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 150,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 151,
+          "motionTick": 1,
+          "activated": true
+        },
+        {
+          "tick": 152,
+          "motionTick": 2,
+          "activated": true
+        },
+        {
+          "tick": 153,
+          "motionTick": 3,
+          "activated": true
+        },
+        {
+          "tick": 154,
+          "motionTick": 4,
+          "activated": true
+        },
+        {
+          "tick": 155,
+          "motionTick": 5,
+          "activated": true
+        },
+        {
+          "tick": 156,
+          "motionTick": 6,
+          "activated": true
+        },
+        {
+          "tick": 157,
+          "motionTick": 7,
+          "activated": true
+        },
+        {
+          "tick": 158,
+          "motionTick": 8,
+          "activated": true
+        },
+        {
+          "tick": 159,
+          "motionTick": 9,
+          "activated": true
+        },
+        {
+          "tick": 160,
+          "motionTick": 10,
+          "activated": true
+        },
+        {
+          "tick": 161,
+          "motionTick": 11,
+          "activated": true
+        },
+        {
+          "tick": 162,
+          "motionTick": 12,
+          "activated": true
+        },
+        {
+          "tick": 163,
+          "motionTick": 13,
+          "activated": true
+        },
+        {
+          "tick": 164,
+          "motionTick": 14,
+          "activated": true
+        },
+        {
+          "tick": 165,
+          "motionTick": 15,
+          "activated": true
+        },
+        {
+          "tick": 166,
+          "motionTick": 16,
+          "activated": true
+        },
+        {
+          "tick": 167,
+          "motionTick": 17,
+          "activated": true
+        },
+        {
+          "tick": 168,
+          "motionTick": 18,
+          "activated": true
+        },
+        {
+          "tick": 169,
+          "motionTick": 19,
+          "activated": true
+        },
+        {
+          "tick": 170,
+          "motionTick": 20,
+          "activated": true
+        },
+        {
+          "tick": 171,
+          "motionTick": 21,
+          "activated": true
+        },
+        {
+          "tick": 172,
+          "motionTick": 22,
+          "activated": true
+        },
+        {
+          "tick": 173,
+          "motionTick": 23,
+          "activated": true
+        },
+        {
+          "tick": 174,
+          "motionTick": 24,
+          "activated": true
+        },
+        {
+          "tick": 175,
+          "motionTick": 25,
+          "activated": true
+        },
+        {
+          "tick": 176,
+          "motionTick": 26,
+          "activated": true
+        },
+        {
+          "tick": 177,
+          "motionTick": 27,
+          "activated": true
+        },
+        {
+          "tick": 178,
+          "motionTick": 28,
+          "activated": true
+        },
+        {
+          "tick": 179,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 180,
+          "motionTick": 30,
+          "activated": true
+        },
+        {
+          "tick": 181,
+          "motionTick": 31,
+          "activated": true
+        },
+        {
+          "tick": 182,
+          "motionTick": 32,
+          "activated": true
+        },
+        {
+          "tick": 183,
+          "motionTick": 33,
+          "activated": true
+        },
+        {
+          "tick": 184,
+          "motionTick": 34,
+          "activated": true
+        },
+        {
+          "tick": 185,
+          "motionTick": 35,
+          "activated": true
+        },
+        {
+          "tick": 186,
+          "motionTick": 36,
+          "activated": true
+        },
+        {
+          "tick": 187,
+          "motionTick": 37,
+          "activated": true
+        },
+        {
+          "tick": 188,
+          "motionTick": 38,
+          "activated": true
+        },
+        {
+          "tick": 189,
+          "motionTick": 39,
+          "activated": true
+        },
+        {
+          "tick": 190,
+          "motionTick": 40,
+          "activated": true
+        },
+        {
+          "tick": 191,
+          "motionTick": 41,
+          "activated": true
+        },
+        {
+          "tick": 192,
+          "motionTick": 42,
+          "activated": true
+        },
+        {
+          "tick": 193,
+          "motionTick": 43,
+          "activated": true
+        },
+        {
+          "tick": 194,
+          "motionTick": 44,
+          "activated": true
+        },
+        {
+          "tick": 195,
+          "motionTick": 45,
+          "activated": true
+        },
+        {
+          "tick": 196,
+          "motionTick": 46,
+          "activated": true
+        },
+        {
+          "tick": 197,
+          "motionTick": 47,
+          "activated": true
+        },
+        {
+          "tick": 198,
+          "motionTick": 48,
+          "activated": true
+        },
+        {
+          "tick": 199,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 200,
+          "motionTick": 50,
+          "activated": true
+        },
+        {
+          "tick": 201,
+          "motionTick": 51,
+          "activated": true
+        },
+        {
+          "tick": 202,
+          "motionTick": 52,
+          "activated": true
+        },
+        {
+          "tick": 203,
+          "motionTick": 53,
+          "activated": true
+        },
+        {
+          "tick": 204,
+          "motionTick": 54,
+          "activated": true
+        },
+        {
+          "tick": 205,
+          "motionTick": 55,
+          "activated": true
+        },
+        {
+          "tick": 206,
+          "motionTick": 56,
+          "activated": true
+        },
+        {
+          "tick": 207,
+          "motionTick": 57,
+          "activated": true
+        },
+        {
+          "tick": 208,
+          "motionTick": 58,
+          "activated": true
+        },
+        {
+          "tick": 209,
+          "motionTick": 59,
+          "activated": true
+        },
+        {
+          "tick": 210,
+          "motionTick": 60,
+          "activated": true
+        },
+        {
+          "tick": 211,
+          "motionTick": 61,
+          "activated": true
+        },
+        {
+          "tick": 212,
+          "motionTick": 62,
+          "activated": true
+        },
+        {
+          "tick": 213,
+          "motionTick": 63,
+          "activated": true
+        },
+        {
+          "tick": 214,
+          "motionTick": 64,
+          "activated": true
+        },
+        {
+          "tick": 215,
+          "motionTick": 0,
+          "activated": true
+        },
+        {
+          "tick": 216,
+          "motionTick": 1,
+          "activated": true
+        },
+        {
+          "tick": 217,
+          "motionTick": 2,
+          "activated": true
+        },
+        {
+          "tick": 218,
+          "motionTick": 3,
+          "activated": true
+        },
+        {
+          "tick": 219,
+          "motionTick": 4,
+          "activated": true
+        },
+        {
+          "tick": 220,
+          "motionTick": 5,
+          "activated": true
+        },
+        {
+          "tick": 221,
+          "motionTick": 6,
+          "activated": true
+        },
+        {
+          "tick": 222,
+          "motionTick": 7,
+          "activated": true
+        },
+        {
+          "tick": 223,
+          "motionTick": 8,
+          "activated": true
+        },
+        {
+          "tick": 224,
+          "motionTick": 9,
+          "activated": true
+        },
+        {
+          "tick": 225,
+          "motionTick": 10,
+          "activated": true
+        },
+        {
+          "tick": 226,
+          "motionTick": 11,
+          "activated": true
+        },
+        {
+          "tick": 227,
+          "motionTick": 12,
+          "activated": true
+        },
+        {
+          "tick": 228,
+          "motionTick": 13,
+          "activated": true
+        },
+        {
+          "tick": 229,
+          "motionTick": 14,
+          "activated": true
+        },
+        {
+          "tick": 230,
+          "motionTick": 15,
+          "activated": true
+        },
+        {
+          "tick": 231,
+          "motionTick": 16,
+          "activated": true
+        },
+        {
+          "tick": 232,
+          "motionTick": 17,
+          "activated": true
+        },
+        {
+          "tick": 233,
+          "motionTick": 18,
+          "activated": true
+        },
+        {
+          "tick": 234,
+          "motionTick": 19,
+          "activated": true
+        },
+        {
+          "tick": 235,
+          "motionTick": 20,
+          "activated": true
+        },
+        {
+          "tick": 236,
+          "motionTick": 21,
+          "activated": true
+        },
+        {
+          "tick": 237,
+          "motionTick": 22,
+          "activated": true
+        },
+        {
+          "tick": 238,
+          "motionTick": 23,
+          "activated": true
+        },
+        {
+          "tick": 239,
+          "motionTick": 24,
+          "activated": true
+        },
+        {
+          "tick": 240,
+          "motionTick": 25,
+          "activated": true
+        },
+        {
+          "tick": 241,
+          "motionTick": 26,
+          "activated": true
+        },
+        {
+          "tick": 242,
+          "motionTick": 27,
+          "activated": true
+        },
+        {
+          "tick": 243,
+          "motionTick": 28,
+          "activated": true
+        },
+        {
+          "tick": 244,
+          "motionTick": 29,
+          "activated": true
+        },
+        {
+          "tick": 245,
+          "motionTick": 30,
+          "activated": true
+        },
+        {
+          "tick": 246,
+          "motionTick": 31,
+          "activated": true
+        },
+        {
+          "tick": 247,
+          "motionTick": 32,
+          "activated": true
+        },
+        {
+          "tick": 248,
+          "motionTick": 33,
+          "activated": true
+        },
+        {
+          "tick": 249,
+          "motionTick": 34,
+          "activated": true
+        }
+      ],
+      "b4": [
+        {
+          "tick": 129,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 130,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 131,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 132,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 133,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 134,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 135,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 136,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 137,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 138,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 139,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 140,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 141,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 142,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 143,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 144,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 145,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 146,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 147,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 148,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 149,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 150,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 151,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 152,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 153,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 154,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 155,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 156,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 157,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 158,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 159,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 160,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 161,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 162,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 163,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 164,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 165,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 166,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 167,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 168,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 169,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 170,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 171,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 172,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 173,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 174,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 175,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 176,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 177,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 178,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 179,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 180,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 181,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 182,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 183,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 184,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 185,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 186,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 187,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 188,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 189,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 190,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 191,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 192,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 193,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 194,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 195,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 196,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 197,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 198,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 199,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 200,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 201,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 202,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 203,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 204,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 205,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 206,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 207,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 208,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 209,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 210,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 211,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 212,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 213,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 214,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 215,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 216,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 217,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 218,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 219,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 220,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 221,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 222,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 223,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 224,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 225,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 226,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 227,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 228,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 229,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 230,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 231,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 232,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 233,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 234,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 235,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 236,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 237,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 238,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 239,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 240,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 241,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 242,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 243,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 244,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 245,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 246,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 247,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 248,
+          "motionTick": 0,
+          "activated": false
+        },
+        {
+          "tick": 249,
+          "motionTick": 0,
+          "activated": false
+        }
+      ]
+    },
+    "commands": [
+      {
+        "tick": 250,
+        "tool": "rewind",
+        "targetId": "b1",
+        "rewindTicks": 120
+      },
+      {
+        "tick": 350,
+        "tool": "pause",
+        "targetId": "b4",
+        "rewindTicks": 120
+      }
+    ],
+    "actionLog": [
+      {
+        "tick": 30,
+        "tool": "pause",
+        "targetId": "b1",
+        "rewindTicks": 120,
+        "accepted": true,
+        "reason": null
+      },
+      {
+        "tick": 150,
+        "tool": "reset",
+        "targetId": "b2",
+        "rewindTicks": 120,
+        "accepted": true,
+        "reason": null
+      },
+      {
+        "tick": 215,
+        "tool": "reset",
+        "targetId": "b3",
+        "rewindTicks": 120,
+        "accepted": true,
+        "reason": null
+      }
+    ]
+  },
+  "finalSnapshot": {
+    "schemaVersion": 1,
+    "levelId": "level_18",
+    "signature": 277345213,
+    "status": "won",
+    "tick": 575,
+    "distance": 2300,
+    "pulse": [
+      620,
+      180
+    ],
+    "objects": {
+      "b1": {
+        "motionTick": 354,
+        "pauseTicks": 0,
+        "activated": true,
+        "lastTool": "rewind",
+        "lastToolTick": 250
+      },
+      "b2": {
+        "motionTick": 425,
+        "pauseTicks": 0,
+        "activated": true,
+        "lastTool": "reset",
+        "lastToolTick": 150
+      },
+      "b3": {
+        "motionTick": 360,
+        "pauseTicks": 0,
+        "activated": true,
+        "lastTool": "reset",
+        "lastToolTick": 215
+      },
+      "b4": {
+        "motionTick": 95,
+        "pauseTicks": 0,
+        "activated": true,
+        "lastTool": "pause",
+        "lastToolTick": 350
+      }
+    },
+    "remainingUses": {
+      "pause": 0,
+      "rewind": 0,
+      "reset": 0
+    },
+    "history": {
+      "b1": [
+        {
+          "tick": 455,
+          "motionTick": 234,
+          "activated": true
+        },
+        {
+          "tick": 456,
+          "motionTick": 235,
+          "activated": true
+        },
+        {
+          "tick": 457,
+          "motionTick": 236,
+          "activated": true
+        },
+        {
+          "tick": 458,
+          "motionTick": 237,
+          "activated": true
+        },
+        {
+          "tick": 459,
+          "motionTick": 238,
+          "activated": true
+        },
+        {
+          "tick": 460,
+          "motionTick": 239,
+          "activated": true
+        },
+        {
+          "tick": 461,
+          "motionTick": 240,
+          "activated": true
+        },
+        {
+          "tick": 462,
+          "motionTick": 241,
+          "activated": true
+        },
+        {
+          "tick": 463,
+          "motionTick": 242,
+          "activated": true
+        },
+        {
+          "tick": 464,
+          "motionTick": 243,
+          "activated": true
+        },
+        {
+          "tick": 465,
+          "motionTick": 244,
+          "activated": true
+        },
+        {
+          "tick": 466,
+          "motionTick": 245,
+          "activated": true
+        },
+        {
+          "tick": 467,
+          "motionTick": 246,
+          "activated": true
+        },
+        {
+          "tick": 468,
+          "motionTick": 247,
+          "activated": true
+        },
+        {
+          "tick": 469,
+          "motionTick": 248,
+          "activated": true
+        },
+        {
+          "tick": 470,
+          "motionTick": 249,
+          "activated": true
+        },
+        {
+          "tick": 471,
+          "motionTick": 250,
+          "activated": true
+        },
+        {
+          "tick": 472,
+          "motionTick": 251,
+          "activated": true
+        },
+        {
+          "tick": 473,
+          "motionTick": 252,
+          "activated": true
+        },
+        {
+          "tick": 474,
+          "motionTick": 253,
+          "activated": true
+        },
+        {
+          "tick": 475,
+          "motionTick": 254,
+          "activated": true
+        },
+        {
+          "tick": 476,
+          "motionTick": 255,
+          "activated": true
+        },
+        {
+          "tick": 477,
+          "motionTick": 256,
+          "activated": true
+        },
+        {
+          "tick": 478,
+          "motionTick": 257,
+          "activated": true
+        },
+        {
+          "tick": 479,
+          "motionTick": 258,
+          "activated": true
+        },
+        {
+          "tick": 480,
+          "motionTick": 259,
+          "activated": true
+        },
+        {
+          "tick": 481,
+          "motionTick": 260,
+          "activated": true
+        },
+        {
+          "tick": 482,
+          "motionTick": 261,
+          "activated": true
+        },
+        {
+          "tick": 483,
+          "motionTick": 262,
+          "activated": true
+        },
+        {
+          "tick": 484,
+          "motionTick": 263,
+          "activated": true
+        },
+        {
+          "tick": 485,
+          "motionTick": 264,
+          "activated": true
+        },
+        {
+          "tick": 486,
+          "motionTick": 265,
+          "activated": true
+        },
+        {
+          "tick": 487,
+          "motionTick": 266,
+          "activated": true
+        },
+        {
+          "tick": 488,
+          "motionTick": 267,
+          "activated": true
+        },
+        {
+          "tick": 489,
+          "motionTick": 268,
+          "activated": true
+        },
+        {
+          "tick": 490,
+          "motionTick": 269,
+          "activated": true
+        },
+        {
+          "tick": 491,
+          "motionTick": 270,
+          "activated": true
+        },
+        {
+          "tick": 492,
+          "motionTick": 271,
+          "activated": true
+        },
+        {
+          "tick": 493,
+          "motionTick": 272,
+          "activated": true
+        },
+        {
+          "tick": 494,
+          "motionTick": 273,
+          "activated": true
+        },
+        {
+          "tick": 495,
+          "motionTick": 274,
+          "activated": true
+        },
+        {
+          "tick": 496,
+          "motionTick": 275,
+          "activated": true
+        },
+        {
+          "tick": 497,
+          "motionTick": 276,
+          "activated": true
+        },
+        {
+          "tick": 498,
+          "motionTick": 277,
+          "activated": true
+        },
+        {
+          "tick": 499,
+          "motionTick": 278,
+          "activated": true
+        },
+        {
+          "tick": 500,
+          "motionTick": 279,
+          "activated": true
+        },
+        {
+          "tick": 501,
+          "motionTick": 280,
+          "activated": true
+        },
+        {
+          "tick": 502,
+          "motionTick": 281,
+          "activated": true
+        },
+        {
+          "tick": 503,
+          "motionTick": 282,
+          "activated": true
+        },
+        {
+          "tick": 504,
+          "motionTick": 283,
+          "activated": true
+        },
+        {
+          "tick": 505,
+          "motionTick": 284,
+          "activated": true
+        },
+        {
+          "tick": 506,
+          "motionTick": 285,
+          "activated": true
+        },
+        {
+          "tick": 507,
+          "motionTick": 286,
+          "activated": true
+        },
+        {
+          "tick": 508,
+          "motionTick": 287,
+          "activated": true
+        },
+        {
+          "tick": 509,
+          "motionTick": 288,
+          "activated": true
+        },
+        {
+          "tick": 510,
+          "motionTick": 289,
+          "activated": true
+        },
+        {
+          "tick": 511,
+          "motionTick": 290,
+          "activated": true
+        },
+        {
+          "tick": 512,
+          "motionTick": 291,
+          "activated": true
+        },
+        {
+          "tick": 513,
+          "motionTick": 292,
+          "activated": true
+        },
+        {
+          "tick": 514,
+          "motionTick": 293,
+          "activated": true
+        },
+        {
+          "tick": 515,
+          "motionTick": 294,
+          "activated": true
+        },
+        {
+          "tick": 516,
+          "motionTick": 295,
+          "activated": true
+        },
+        {
+          "tick": 517,
+          "motionTick": 296,
+          "activated": true
+        },
+        {
+          "tick": 518,
+          "motionTick": 297,
+          "activated": true
+        },
+        {
+          "tick": 519,
+          "motionTick": 298,
+          "activated": true
+        },
+        {
+          "tick": 520,
+          "motionTick": 299,
+          "activated": true
+        },
+        {
+          "tick": 521,
+          "motionTick": 300,
+          "activated": true
+        },
+        {
+          "tick": 522,
+          "motionTick": 301,
+          "activated": true
+        },
+        {
+          "tick": 523,
+          "motionTick": 302,
+          "activated": true
+        },
+        {
+          "tick": 524,
+          "motionTick": 303,
+          "activated": true
+        },
+        {
+          "tick": 525,
+          "motionTick": 304,
+          "activated": true
+        },
+        {
+          "tick": 526,
+          "motionTick": 305,
+          "activated": true
+        },
+        {
+          "tick": 527,
+          "motionTick": 306,
+          "activated": true
+        },
+        {
+          "tick": 528,
+          "motionTick": 307,
+          "activated": true
+        },
+        {
+          "tick": 529,
+          "motionTick": 308,
+          "activated": true
+        },
+        {
+          "tick": 530,
+          "motionTick": 309,
+          "activated": true
+        },
+        {
+          "tick": 531,
+          "motionTick": 310,
+          "activated": true
+        },
+        {
+          "tick": 532,
+          "motionTick": 311,
+          "activated": true
+        },
+        {
+          "tick": 533,
+          "motionTick": 312,
+          "activated": true
+        },
+        {
+          "tick": 534,
+          "motionTick": 313,
+          "activated": true
+        },
+        {
+          "tick": 535,
+          "motionTick": 314,
+          "activated": true
+        },
+        {
+          "tick": 536,
+          "motionTick": 315,
+          "activated": true
+        },
+        {
+          "tick": 537,
+          "motionTick": 316,
+          "activated": true
+        },
+        {
+          "tick": 538,
+          "motionTick": 317,
+          "activated": true
+        },
+        {
+          "tick": 539,
+          "motionTick": 318,
+          "activated": true
+        },
+        {
+          "tick": 540,
+          "motionTick": 319,
+          "activated": true
+        },
+        {
+          "tick": 541,
+          "motionTick": 320,
+          "activated": true
+        },
+        {
+          "tick": 542,
+          "motionTick": 321,
+          "activated": true
+        },
+        {
+          "tick": 543,
+          "motionTick": 322,
+          "activated": true
+        },
+        {
+          "tick": 544,
+          "motionTick": 323,
+          "activated": true
+        },
+        {
+          "tick": 545,
+          "motionTick": 324,
+          "activated": true
+        },
+        {
+          "tick": 546,
+          "motionTick": 325,
+          "activated": true
+        },
+        {
+          "tick": 547,
+          "motionTick": 326,
+          "activated": true
+        },
+        {
+          "tick": 548,
+          "motionTick": 327,
+          "activated": true
+        },
+        {
+          "tick": 549,
+          "motionTick": 328,
+          "activated": true
+        },
+        {
+          "tick": 550,
+          "motionTick": 329,
+          "activated": true
+        },
+        {
+          "tick": 551,
+          "motionTick": 330,
+          "activated": true
+        },
+        {
+          "tick": 552,
+          "motionTick": 331,
+          "activated": true
+        },
+        {
+          "tick": 553,
+          "motionTick": 332,
+          "activated": true
+        },
+        {
+          "tick": 554,
+          "motionTick": 333,
+          "activated": true
+        },
+        {
+          "tick": 555,
+          "motionTick": 334,
+          "activated": true
+        },
+        {
+          "tick": 556,
+          "motionTick": 335,
+          "activated": true
+        },
+        {
+          "tick": 557,
+          "motionTick": 336,
+          "activated": true
+        },
+        {
+          "tick": 558,
+          "motionTick": 337,
+          "activated": true
+        },
+        {
+          "tick": 559,
+          "motionTick": 338,
+          "activated": true
+        },
+        {
+          "tick": 560,
+          "motionTick": 339,
+          "activated": true
+        },
+        {
+          "tick": 561,
+          "motionTick": 340,
+          "activated": true
+        },
+        {
+          "tick": 562,
+          "motionTick": 341,
+          "activated": true
+        },
+        {
+          "tick": 563,
+          "motionTick": 342,
+          "activated": true
+        },
+        {
+          "tick": 564,
+          "motionTick": 343,
+          "activated": true
+        },
+        {
+          "tick": 565,
+          "motionTick": 344,
+          "activated": true
+        },
+        {
+          "tick": 566,
+          "motionTick": 345,
+          "activated": true
+        },
+        {
+          "tick": 567,
+          "motionTick": 346,
+          "activated": true
+        },
+        {
+          "tick": 568,
+          "motionTick": 347,
+          "activated": true
+        },
+        {
+          "tick": 569,
+          "motionTick": 348,
+          "activated": true
+        },
+        {
+          "tick": 570,
+          "motionTick": 349,
+          "activated": true
+        },
+        {
+          "tick": 571,
+          "motionTick": 350,
+          "activated": true
+        },
+        {
+          "tick": 572,
+          "motionTick": 351,
+          "activated": true
+        },
+        {
+          "tick": 573,
+          "motionTick": 352,
+          "activated": true
+        },
+        {
+          "tick": 574,
+          "motionTick": 353,
+          "activated": true
+        },
+        {
+          "tick": 575,
+          "motionTick": 354,
+          "activated": true
+        }
+      ],
+      "b2": [
+        {
+          "tick": 455,
+          "motionTick": 305,
+          "activated": true
+        },
+        {
+          "tick": 456,
+          "motionTick": 306,
+          "activated": true
+        },
+        {
+          "tick": 457,
+          "motionTick": 307,
+          "activated": true
+        },
+        {
+          "tick": 458,
+          "motionTick": 308,
+          "activated": true
+        },
+        {
+          "tick": 459,
+          "motionTick": 309,
+          "activated": true
+        },
+        {
+          "tick": 460,
+          "motionTick": 310,
+          "activated": true
+        },
+        {
+          "tick": 461,
+          "motionTick": 311,
+          "activated": true
+        },
+        {
+          "tick": 462,
+          "motionTick": 312,
+          "activated": true
+        },
+        {
+          "tick": 463,
+          "motionTick": 313,
+          "activated": true
+        },
+        {
+          "tick": 464,
+          "motionTick": 314,
+          "activated": true
+        },
+        {
+          "tick": 465,
+          "motionTick": 315,
+          "activated": true
+        },
+        {
+          "tick": 466,
+          "motionTick": 316,
+          "activated": true
+        },
+        {
+          "tick": 467,
+          "motionTick": 317,
+          "activated": true
+        },
+        {
+          "tick": 468,
+          "motionTick": 318,
+          "activated": true
+        },
+        {
+          "tick": 469,
+          "motionTick": 319,
+          "activated": true
+        },
+        {
+          "tick": 470,
+          "motionTick": 320,
+          "activated": true
+        },
+        {
+          "tick": 471,
+          "motionTick": 321,
+          "activated": true
+        },
+        {
+          "tick": 472,
+          "motionTick": 322,
+          "activated": true
+        },
+        {
+          "tick": 473,
+          "motionTick": 323,
+          "activated": true
+        },
+        {
+          "tick": 474,
+          "motionTick": 324,
+          "activated": true
+        },
+        {
+          "tick": 475,
+          "motionTick": 325,
+          "activated": true
+        },
+        {
+          "tick": 476,
+          "motionTick": 326,
+          "activated": true
+        },
+        {
+          "tick": 477,
+          "motionTick": 327,
+          "activated": true
+        },
+        {
+          "tick": 478,
+          "motionTick": 328,
+          "activated": true
+        },
+        {
+          "tick": 479,
+          "motionTick": 329,
+          "activated": true
+        },
+        {
+          "tick": 480,
+          "motionTick": 330,
+          "activated": true
+        },
+        {
+          "tick": 481,
+          "motionTick": 331,
+          "activated": true
+        },
+        {
+          "tick": 482,
+          "motionTick": 332,
+          "activated": true
+        },
+        {
+          "tick": 483,
+          "motionTick": 333,
+          "activated": true
+        },
+        {
+          "tick": 484,
+          "motionTick": 334,
+          "activated": true
+        },
+        {
+          "tick": 485,
+          "motionTick": 335,
+          "activated": true
+        },
+        {
+          "tick": 486,
+          "motionTick": 336,
+          "activated": true
+        },
+        {
+          "tick": 487,
+          "motionTick": 337,
+          "activated": true
+        },
+        {
+          "tick": 488,
+          "motionTick": 338,
+          "activated": true
+        },
+        {
+          "tick": 489,
+          "motionTick": 339,
+          "activated": true
+        },
+        {
+          "tick": 490,
+          "motionTick": 340,
+          "activated": true
+        },
+        {
+          "tick": 491,
+          "motionTick": 341,
+          "activated": true
+        },
+        {
+          "tick": 492,
+          "motionTick": 342,
+          "activated": true
+        },
+        {
+          "tick": 493,
+          "motionTick": 343,
+          "activated": true
+        },
+        {
+          "tick": 494,
+          "motionTick": 344,
+          "activated": true
+        },
+        {
+          "tick": 495,
+          "motionTick": 345,
+          "activated": true
+        },
+        {
+          "tick": 496,
+          "motionTick": 346,
+          "activated": true
+        },
+        {
+          "tick": 497,
+          "motionTick": 347,
+          "activated": true
+        },
+        {
+          "tick": 498,
+          "motionTick": 348,
+          "activated": true
+        },
+        {
+          "tick": 499,
+          "motionTick": 349,
+          "activated": true
+        },
+        {
+          "tick": 500,
+          "motionTick": 350,
+          "activated": true
+        },
+        {
+          "tick": 501,
+          "motionTick": 351,
+          "activated": true
+        },
+        {
+          "tick": 502,
+          "motionTick": 352,
+          "activated": true
+        },
+        {
+          "tick": 503,
+          "motionTick": 353,
+          "activated": true
+        },
+        {
+          "tick": 504,
+          "motionTick": 354,
+          "activated": true
+        },
+        {
+          "tick": 505,
+          "motionTick": 355,
+          "activated": true
+        },
+        {
+          "tick": 506,
+          "motionTick": 356,
+          "activated": true
+        },
+        {
+          "tick": 507,
+          "motionTick": 357,
+          "activated": true
+        },
+        {
+          "tick": 508,
+          "motionTick": 358,
+          "activated": true
+        },
+        {
+          "tick": 509,
+          "motionTick": 359,
+          "activated": true
+        },
+        {
+          "tick": 510,
+          "motionTick": 360,
+          "activated": true
+        },
+        {
+          "tick": 511,
+          "motionTick": 361,
+          "activated": true
+        },
+        {
+          "tick": 512,
+          "motionTick": 362,
+          "activated": true
+        },
+        {
+          "tick": 513,
+          "motionTick": 363,
+          "activated": true
+        },
+        {
+          "tick": 514,
+          "motionTick": 364,
+          "activated": true
+        },
+        {
+          "tick": 515,
+          "motionTick": 365,
+          "activated": true
+        },
+        {
+          "tick": 516,
+          "motionTick": 366,
+          "activated": true
+        },
+        {
+          "tick": 517,
+          "motionTick": 367,
+          "activated": true
+        },
+        {
+          "tick": 518,
+          "motionTick": 368,
+          "activated": true
+        },
+        {
+          "tick": 519,
+          "motionTick": 369,
+          "activated": true
+        },
+        {
+          "tick": 520,
+          "motionTick": 370,
+          "activated": true
+        },
+        {
+          "tick": 521,
+          "motionTick": 371,
+          "activated": true
+        },
+        {
+          "tick": 522,
+          "motionTick": 372,
+          "activated": true
+        },
+        {
+          "tick": 523,
+          "motionTick": 373,
+          "activated": true
+        },
+        {
+          "tick": 524,
+          "motionTick": 374,
+          "activated": true
+        },
+        {
+          "tick": 525,
+          "motionTick": 375,
+          "activated": true
+        },
+        {
+          "tick": 526,
+          "motionTick": 376,
+          "activated": true
+        },
+        {
+          "tick": 527,
+          "motionTick": 377,
+          "activated": true
+        },
+        {
+          "tick": 528,
+          "motionTick": 378,
+          "activated": true
+        },
+        {
+          "tick": 529,
+          "motionTick": 379,
+          "activated": true
+        },
+        {
+          "tick": 530,
+          "motionTick": 380,
+          "activated": true
+        },
+        {
+          "tick": 531,
+          "motionTick": 381,
+          "activated": true
+        },
+        {
+          "tick": 532,
+          "motionTick": 382,
+          "activated": true
+        },
+        {
+          "tick": 533,
+          "motionTick": 383,
+          "activated": true
+        },
+        {
+          "tick": 534,
+          "motionTick": 384,
+          "activated": true
+        },
+        {
+          "tick": 535,
+          "motionTick": 385,
+          "activated": true
+        },
+        {
+          "tick": 536,
+          "motionTick": 386,
+          "activated": true
+        },
+        {
+          "tick": 537,
+          "motionTick": 387,
+          "activated": true
+        },
+        {
+          "tick": 538,
+          "motionTick": 388,
+          "activated": true
+        },
+        {
+          "tick": 539,
+          "motionTick": 389,
+          "activated": true
+        },
+        {
+          "tick": 540,
+          "motionTick": 390,
+          "activated": true
+        },
+        {
+          "tick": 541,
+          "motionTick": 391,
+          "activated": true
+        },
+        {
+          "tick": 542,
+          "motionTick": 392,
+          "activated": true
+        },
+        {
+          "tick": 543,
+          "motionTick": 393,
+          "activated": true
+        },
+        {
+          "tick": 544,
+          "motionTick": 394,
+          "activated": true
+        },
+        {
+          "tick": 545,
+          "motionTick": 395,
+          "activated": true
+        },
+        {
+          "tick": 546,
+          "motionTick": 396,
+          "activated": true
+        },
+        {
+          "tick": 547,
+          "motionTick": 397,
+          "activated": true
+        },
+        {
+          "tick": 548,
+          "motionTick": 398,
+          "activated": true
+        },
+        {
+          "tick": 549,
+          "motionTick": 399,
+          "activated": true
+        },
+        {
+          "tick": 550,
+          "motionTick": 400,
+          "activated": true
+        },
+        {
+          "tick": 551,
+          "motionTick": 401,
+          "activated": true
+        },
+        {
+          "tick": 552,
+          "motionTick": 402,
+          "activated": true
+        },
+        {
+          "tick": 553,
+          "motionTick": 403,
+          "activated": true
+        },
+        {
+          "tick": 554,
+          "motionTick": 404,
+          "activated": true
+        },
+        {
+          "tick": 555,
+          "motionTick": 405,
+          "activated": true
+        },
+        {
+          "tick": 556,
+          "motionTick": 406,
+          "activated": true
+        },
+        {
+          "tick": 557,
+          "motionTick": 407,
+          "activated": true
+        },
+        {
+          "tick": 558,
+          "motionTick": 408,
+          "activated": true
+        },
+        {
+          "tick": 559,
+          "motionTick": 409,
+          "activated": true
+        },
+        {
+          "tick": 560,
+          "motionTick": 410,
+          "activated": true
+        },
+        {
+          "tick": 561,
+          "motionTick": 411,
+          "activated": true
+        },
+        {
+          "tick": 562,
+          "motionTick": 412,
+          "activated": true
+        },
+        {
+          "tick": 563,
+          "motionTick": 413,
+          "activated": true
+        },
+        {
+          "tick": 564,
+          "motionTick": 414,
+          "activated": true
+        },
+        {
+          "tick": 565,
+          "motionTick": 415,
+          "activated": true
+        },
+        {
+          "tick": 566,
+          "motionTick": 416,
+          "activated": true
+        },
+        {
+          "tick": 567,
+          "motionTick": 417,
+          "activated": true
+        },
+        {
+          "tick": 568,
+          "motionTick": 418,
+          "activated": true
+        },
+        {
+          "tick": 569,
+          "motionTick": 419,
+          "activated": true
+        },
+        {
+          "tick": 570,
+          "motionTick": 420,
+          "activated": true
+        },
+        {
+          "tick": 571,
+          "motionTick": 421,
+          "activated": true
+        },
+        {
+          "tick": 572,
+          "motionTick": 422,
+          "activated": true
+        },
+        {
+          "tick": 573,
+          "motionTick": 423,
+          "activated": true
+        },
+        {
+          "tick": 574,
+          "motionTick": 424,
+          "activated": true
+        },
+        {
+          "tick": 575,
+          "motionTick": 425,
+          "activated": true
+        }
+      ],
+      "b3": [
+        {
+          "tick": 455,
+          "motionTick": 240,
+          "activated": true
+        },
+        {
+          "tick": 456,
+          "motionTick": 241,
+          "activated": true
+        },
+        {
+          "tick": 457,
+          "motionTick": 242,
+          "activated": true
+        },
+        {
+          "tick": 458,
+          "motionTick": 243,
+          "activated": true
+        },
+        {
+          "tick": 459,
+          "motionTick": 244,
+          "activated": true
+        },
+        {
+          "tick": 460,
+          "motionTick": 245,
+          "activated": true
+        },
+        {
+          "tick": 461,
+          "motionTick": 246,
+          "activated": true
+        },
+        {
+          "tick": 462,
+          "motionTick": 247,
+          "activated": true
+        },
+        {
+          "tick": 463,
+          "motionTick": 248,
+          "activated": true
+        },
+        {
+          "tick": 464,
+          "motionTick": 249,
+          "activated": true
+        },
+        {
+          "tick": 465,
+          "motionTick": 250,
+          "activated": true
+        },
+        {
+          "tick": 466,
+          "motionTick": 251,
+          "activated": true
+        },
+        {
+          "tick": 467,
+          "motionTick": 252,
+          "activated": true
+        },
+        {
+          "tick": 468,
+          "motionTick": 253,
+          "activated": true
+        },
+        {
+          "tick": 469,
+          "motionTick": 254,
+          "activated": true
+        },
+        {
+          "tick": 470,
+          "motionTick": 255,
+          "activated": true
+        },
+        {
+          "tick": 471,
+          "motionTick": 256,
+          "activated": true
+        },
+        {
+          "tick": 472,
+          "motionTick": 257,
+          "activated": true
+        },
+        {
+          "tick": 473,
+          "motionTick": 258,
+          "activated": true
+        },
+        {
+          "tick": 474,
+          "motionTick": 259,
+          "activated": true
+        },
+        {
+          "tick": 475,
+          "motionTick": 260,
+          "activated": true
+        },
+        {
+          "tick": 476,
+          "motionTick": 261,
+          "activated": true
+        },
+        {
+          "tick": 477,
+          "motionTick": 262,
+          "activated": true
+        },
+        {
+          "tick": 478,
+          "motionTick": 263,
+          "activated": true
+        },
+        {
+          "tick": 479,
+          "motionTick": 264,
+          "activated": true
+        },
+        {
+          "tick": 480,
+          "motionTick": 265,
+          "activated": true
+        },
+        {
+          "tick": 481,
+          "motionTick": 266,
+          "activated": true
+        },
+        {
+          "tick": 482,
+          "motionTick": 267,
+          "activated": true
+        },
+        {
+          "tick": 483,
+          "motionTick": 268,
+          "activated": true
+        },
+        {
+          "tick": 484,
+          "motionTick": 269,
+          "activated": true
+        },
+        {
+          "tick": 485,
+          "motionTick": 270,
+          "activated": true
+        },
+        {
+          "tick": 486,
+          "motionTick": 271,
+          "activated": true
+        },
+        {
+          "tick": 487,
+          "motionTick": 272,
+          "activated": true
+        },
+        {
+          "tick": 488,
+          "motionTick": 273,
+          "activated": true
+        },
+        {
+          "tick": 489,
+          "motionTick": 274,
+          "activated": true
+        },
+        {
+          "tick": 490,
+          "motionTick": 275,
+          "activated": true
+        },
+        {
+          "tick": 491,
+          "motionTick": 276,
+          "activated": true
+        },
+        {
+          "tick": 492,
+          "motionTick": 277,
+          "activated": true
+        },
+        {
+          "tick": 493,
+          "motionTick": 278,
+          "activated": true
+        },
+        {
+          "tick": 494,
+          "motionTick": 279,
+          "activated": true
+        },
+        {
+          "tick": 495,
+          "motionTick": 280,
+          "activated": true
+        },
+        {
+          "tick": 496,
+          "motionTick": 281,
+          "activated": true
+        },
+        {
+          "tick": 497,
+          "motionTick": 282,
+          "activated": true
+        },
+        {
+          "tick": 498,
+          "motionTick": 283,
+          "activated": true
+        },
+        {
+          "tick": 499,
+          "motionTick": 284,
+          "activated": true
+        },
+        {
+          "tick": 500,
+          "motionTick": 285,
+          "activated": true
+        },
+        {
+          "tick": 501,
+          "motionTick": 286,
+          "activated": true
+        },
+        {
+          "tick": 502,
+          "motionTick": 287,
+          "activated": true
+        },
+        {
+          "tick": 503,
+          "motionTick": 288,
+          "activated": true
+        },
+        {
+          "tick": 504,
+          "motionTick": 289,
+          "activated": true
+        },
+        {
+          "tick": 505,
+          "motionTick": 290,
+          "activated": true
+        },
+        {
+          "tick": 506,
+          "motionTick": 291,
+          "activated": true
+        },
+        {
+          "tick": 507,
+          "motionTick": 292,
+          "activated": true
+        },
+        {
+          "tick": 508,
+          "motionTick": 293,
+          "activated": true
+        },
+        {
+          "tick": 509,
+          "motionTick": 294,
+          "activated": true
+        },
+        {
+          "tick": 510,
+          "motionTick": 295,
+          "activated": true
+        },
+        {
+          "tick": 511,
+          "motionTick": 296,
+          "activated": true
+        },
+        {
+          "tick": 512,
+          "motionTick": 297,
+          "activated": true
+        },
+        {
+          "tick": 513,
+          "motionTick": 298,
+          "activated": true
+        },
+        {
+          "tick": 514,
+          "motionTick": 299,
+          "activated": true
+        },
+        {
+          "tick": 515,
+          "motionTick": 300,
+          "activated": true
+        },
+        {
+          "tick": 516,
+          "motionTick": 301,
+          "activated": true
+        },
+        {
+          "tick": 517,
+          "motionTick": 302,
+          "activated": true
+        },
+        {
+          "tick": 518,
+          "motionTick": 303,
+          "activated": true
+        },
+        {
+          "tick": 519,
+          "motionTick": 304,
+          "activated": true
+        },
+        {
+          "tick": 520,
+          "motionTick": 305,
+          "activated": true
+        },
+        {
+          "tick": 521,
+          "motionTick": 306,
+          "activated": true
+        },
+        {
+          "tick": 522,
+          "motionTick": 307,
+          "activated": true
+        },
+        {
+          "tick": 523,
+          "motionTick": 308,
+          "activated": true
+        },
+        {
+          "tick": 524,
+          "motionTick": 309,
+          "activated": true
+        },
+        {
+          "tick": 525,
+          "motionTick": 310,
+          "activated": true
+        },
+        {
+          "tick": 526,
+          "motionTick": 311,
+          "activated": true
+        },
+        {
+          "tick": 527,
+          "motionTick": 312,
+          "activated": true
+        },
+        {
+          "tick": 528,
+          "motionTick": 313,
+          "activated": true
+        },
+        {
+          "tick": 529,
+          "motionTick": 314,
+          "activated": true
+        },
+        {
+          "tick": 530,
+          "motionTick": 315,
+          "activated": true
+        },
+        {
+          "tick": 531,
+          "motionTick": 316,
+          "activated": true
+        },
+        {
+          "tick": 532,
+          "motionTick": 317,
+          "activated": true
+        },
+        {
+          "tick": 533,
+          "motionTick": 318,
+          "activated": true
+        },
+        {
+          "tick": 534,
+          "motionTick": 319,
+          "activated": true
+        },
+        {
+          "tick": 535,
+          "motionTick": 320,
+          "activated": true
+        },
+        {
+          "tick": 536,
+          "motionTick": 321,
+          "activated": true
+        },
+        {
+          "tick": 537,
+          "motionTick": 322,
+          "activated": true
+        },
+        {
+          "tick": 538,
+          "motionTick": 323,
+          "activated": true
+        },
+        {
+          "tick": 539,
+          "motionTick": 324,
+          "activated": true
+        },
+        {
+          "tick": 540,
+          "motionTick": 325,
+          "activated": true
+        },
+        {
+          "tick": 541,
+          "motionTick": 326,
+          "activated": true
+        },
+        {
+          "tick": 542,
+          "motionTick": 327,
+          "activated": true
+        },
+        {
+          "tick": 543,
+          "motionTick": 328,
+          "activated": true
+        },
+        {
+          "tick": 544,
+          "motionTick": 329,
+          "activated": true
+        },
+        {
+          "tick": 545,
+          "motionTick": 330,
+          "activated": true
+        },
+        {
+          "tick": 546,
+          "motionTick": 331,
+          "activated": true
+        },
+        {
+          "tick": 547,
+          "motionTick": 332,
+          "activated": true
+        },
+        {
+          "tick": 548,
+          "motionTick": 333,
+          "activated": true
+        },
+        {
+          "tick": 549,
+          "motionTick": 334,
+          "activated": true
+        },
+        {
+          "tick": 550,
+          "motionTick": 335,
+          "activated": true
+        },
+        {
+          "tick": 551,
+          "motionTick": 336,
+          "activated": true
+        },
+        {
+          "tick": 552,
+          "motionTick": 337,
+          "activated": true
+        },
+        {
+          "tick": 553,
+          "motionTick": 338,
+          "activated": true
+        },
+        {
+          "tick": 554,
+          "motionTick": 339,
+          "activated": true
+        },
+        {
+          "tick": 555,
+          "motionTick": 340,
+          "activated": true
+        },
+        {
+          "tick": 556,
+          "motionTick": 341,
+          "activated": true
+        },
+        {
+          "tick": 557,
+          "motionTick": 342,
+          "activated": true
+        },
+        {
+          "tick": 558,
+          "motionTick": 343,
+          "activated": true
+        },
+        {
+          "tick": 559,
+          "motionTick": 344,
+          "activated": true
+        },
+        {
+          "tick": 560,
+          "motionTick": 345,
+          "activated": true
+        },
+        {
+          "tick": 561,
+          "motionTick": 346,
+          "activated": true
+        },
+        {
+          "tick": 562,
+          "motionTick": 347,
+          "activated": true
+        },
+        {
+          "tick": 563,
+          "motionTick": 348,
+          "activated": true
+        },
+        {
+          "tick": 564,
+          "motionTick": 349,
+          "activated": true
+        },
+        {
+          "tick": 565,
+          "motionTick": 350,
+          "activated": true
+        },
+        {
+          "tick": 566,
+          "motionTick": 351,
+          "activated": true
+        },
+        {
+          "tick": 567,
+          "motionTick": 352,
+          "activated": true
+        },
+        {
+          "tick": 568,
+          "motionTick": 353,
+          "activated": true
+        },
+        {
+          "tick": 569,
+          "motionTick": 354,
+          "activated": true
+        },
+        {
+          "tick": 570,
+          "motionTick": 355,
+          "activated": true
+        },
+        {
+          "tick": 571,
+          "motionTick": 356,
+          "activated": true
+        },
+        {
+          "tick": 572,
+          "motionTick": 357,
+          "activated": true
+        },
+        {
+          "tick": 573,
+          "motionTick": 358,
+          "activated": true
+        },
+        {
+          "tick": 574,
+          "motionTick": 359,
+          "activated": true
+        },
+        {
+          "tick": 575,
+          "motionTick": 360,
+          "activated": true
+        }
+      ],
+      "b4": [
+        {
+          "tick": 455,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 456,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 457,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 458,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 459,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 460,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 461,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 462,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 463,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 464,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 465,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 466,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 467,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 468,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 469,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 470,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 471,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 472,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 473,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 474,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 475,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 476,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 477,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 478,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 479,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 480,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 481,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 482,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 483,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 484,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 485,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 486,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 487,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 488,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 489,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 490,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 491,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 492,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 493,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 494,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 495,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 496,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 497,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 498,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 499,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 500,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 501,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 502,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 503,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 504,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 505,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 506,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 507,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 508,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 509,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 510,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 511,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 512,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 513,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 514,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 515,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 516,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 517,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 518,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 519,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 520,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 521,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 522,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 523,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 524,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 525,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 526,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 527,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 528,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 529,
+          "motionTick": 49,
+          "activated": true
+        },
+        {
+          "tick": 530,
+          "motionTick": 50,
+          "activated": true
+        },
+        {
+          "tick": 531,
+          "motionTick": 51,
+          "activated": true
+        },
+        {
+          "tick": 532,
+          "motionTick": 52,
+          "activated": true
+        },
+        {
+          "tick": 533,
+          "motionTick": 53,
+          "activated": true
+        },
+        {
+          "tick": 534,
+          "motionTick": 54,
+          "activated": true
+        },
+        {
+          "tick": 535,
+          "motionTick": 55,
+          "activated": true
+        },
+        {
+          "tick": 536,
+          "motionTick": 56,
+          "activated": true
+        },
+        {
+          "tick": 537,
+          "motionTick": 57,
+          "activated": true
+        },
+        {
+          "tick": 538,
+          "motionTick": 58,
+          "activated": true
+        },
+        {
+          "tick": 539,
+          "motionTick": 59,
+          "activated": true
+        },
+        {
+          "tick": 540,
+          "motionTick": 60,
+          "activated": true
+        },
+        {
+          "tick": 541,
+          "motionTick": 61,
+          "activated": true
+        },
+        {
+          "tick": 542,
+          "motionTick": 62,
+          "activated": true
+        },
+        {
+          "tick": 543,
+          "motionTick": 63,
+          "activated": true
+        },
+        {
+          "tick": 544,
+          "motionTick": 64,
+          "activated": true
+        },
+        {
+          "tick": 545,
+          "motionTick": 65,
+          "activated": true
+        },
+        {
+          "tick": 546,
+          "motionTick": 66,
+          "activated": true
+        },
+        {
+          "tick": 547,
+          "motionTick": 67,
+          "activated": true
+        },
+        {
+          "tick": 548,
+          "motionTick": 68,
+          "activated": true
+        },
+        {
+          "tick": 549,
+          "motionTick": 69,
+          "activated": true
+        },
+        {
+          "tick": 550,
+          "motionTick": 70,
+          "activated": true
+        },
+        {
+          "tick": 551,
+          "motionTick": 71,
+          "activated": true
+        },
+        {
+          "tick": 552,
+          "motionTick": 72,
+          "activated": true
+        },
+        {
+          "tick": 553,
+          "motionTick": 73,
+          "activated": true
+        },
+        {
+          "tick": 554,
+          "motionTick": 74,
+          "activated": true
+        },
+        {
+          "tick": 555,
+          "motionTick": 75,
+          "activated": true
+        },
+        {
+          "tick": 556,
+          "motionTick": 76,
+          "activated": true
+        },
+        {
+          "tick": 557,
+          "motionTick": 77,
+          "activated": true
+        },
+        {
+          "tick": 558,
+          "motionTick": 78,
+          "activated": true
+        },
+        {
+          "tick": 559,
+          "motionTick": 79,
+          "activated": true
+        },
+        {
+          "tick": 560,
+          "motionTick": 80,
+          "activated": true
+        },
+        {
+          "tick": 561,
+          "motionTick": 81,
+          "activated": true
+        },
+        {
+          "tick": 562,
+          "motionTick": 82,
+          "activated": true
+        },
+        {
+          "tick": 563,
+          "motionTick": 83,
+          "activated": true
+        },
+        {
+          "tick": 564,
+          "motionTick": 84,
+          "activated": true
+        },
+        {
+          "tick": 565,
+          "motionTick": 85,
+          "activated": true
+        },
+        {
+          "tick": 566,
+          "motionTick": 86,
+          "activated": true
+        },
+        {
+          "tick": 567,
+          "motionTick": 87,
+          "activated": true
+        },
+        {
+          "tick": 568,
+          "motionTick": 88,
+          "activated": true
+        },
+        {
+          "tick": 569,
+          "motionTick": 89,
+          "activated": true
+        },
+        {
+          "tick": 570,
+          "motionTick": 90,
+          "activated": true
+        },
+        {
+          "tick": 571,
+          "motionTick": 91,
+          "activated": true
+        },
+        {
+          "tick": 572,
+          "motionTick": 92,
+          "activated": true
+        },
+        {
+          "tick": 573,
+          "motionTick": 93,
+          "activated": true
+        },
+        {
+          "tick": 574,
+          "motionTick": 94,
+          "activated": true
+        },
+        {
+          "tick": 575,
+          "motionTick": 95,
+          "activated": true
+        }
+      ]
+    },
+    "commands": [],
+    "actionLog": [
+      {
+        "tick": 30,
+        "tool": "pause",
+        "targetId": "b1",
+        "rewindTicks": 120,
+        "accepted": true,
+        "reason": null
+      },
+      {
+        "tick": 150,
+        "tool": "reset",
+        "targetId": "b2",
+        "rewindTicks": 120,
+        "accepted": true,
+        "reason": null
+      },
+      {
+        "tick": 215,
+        "tool": "reset",
+        "targetId": "b3",
+        "rewindTicks": 120,
+        "accepted": true,
+        "reason": null
+      },
+      {
+        "tick": 250,
+        "tool": "rewind",
+        "targetId": "b1",
+        "rewindTicks": 120,
+        "accepted": true,
+        "reason": null
+      },
+      {
+        "tick": 350,
+        "tool": "pause",
+        "targetId": "b4",
+        "rewindTicks": 120,
+        "accepted": true,
+        "reason": null
+      }
+    ]
+  }
+}

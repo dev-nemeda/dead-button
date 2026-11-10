@@ -258,13 +258,26 @@ final class LevelDefinition {
           o.width <= 0 ||
           o.height <= 0 ||
           o.halfPeriodTicks <= 0 ||
-          o.min >= o.max ||
+          (o.motion != 'linear' && o.motion != 'rotation') ||
+          (o.isRotating
+              ? o.min != o.max || o.width > o.height
+              : o.min >= o.max) ||
           o.initialPhase < 0 ||
           o.initialPhase >= o.halfPeriodTicks * 2 ||
           o.startAfterDistance < 0 ||
           o.startAfterDistance > totalDistance ||
           o.allowedTools.isEmpty) {
         throw const FormatException('Invalid moving object.');
+      }
+      if (o.isRotating) {
+        final radius = o.height / 2;
+        if (o.fixed - radius < 0 ||
+            o.fixed + radius > width ||
+            o.min - radius < 0 ||
+            o.min + radius > height) {
+          throw const FormatException('Object leaves the room.');
+        }
+        continue;
       }
       for (final tick in [
         0,
@@ -307,6 +320,7 @@ final class ObjectDefinition {
   ObjectDefinition.fromJson(Map<String, dynamic> json)
     : id = json['id'] as String,
       label = json['label'] as String,
+      motion = json['motion'] as String? ?? 'linear',
       axis = MotionAxis.values.byName(json['axis'] as String),
       fixed = json['fixed'] as int,
       min = json['min'] as int,
@@ -322,7 +336,7 @@ final class ObjectDefinition {
         ),
       );
 
-  final String id, label;
+  final String id, label, motion;
   final MotionAxis axis;
   final int fixed,
       min,
@@ -334,19 +348,77 @@ final class ObjectDefinition {
       startAfterDistance;
   final Set<GameTool> allowedTools;
 
+  bool get isRotating => motion == 'rotation';
+
+  /// Clockwise in the y-down world. Fixed vectors avoid platform trigonometry.
+  /// The first direction points right; all components are scaled by 1024.
+  static const rotationDirections = <WorldPoint>[
+    WorldPoint(1024, 0),
+    WorldPoint(1004, 200),
+    WorldPoint(946, 392),
+    WorldPoint(851, 569),
+    WorldPoint(724, 724),
+    WorldPoint(569, 851),
+    WorldPoint(392, 946),
+    WorldPoint(200, 1004),
+    WorldPoint(0, 1024),
+    WorldPoint(-200, 1004),
+    WorldPoint(-392, 946),
+    WorldPoint(-569, 851),
+    WorldPoint(-724, 724),
+    WorldPoint(-851, 569),
+    WorldPoint(-946, 392),
+    WorldPoint(-1004, 200),
+    WorldPoint(-1024, 0),
+    WorldPoint(-1004, -200),
+    WorldPoint(-946, -392),
+    WorldPoint(-851, -569),
+    WorldPoint(-724, -724),
+    WorldPoint(-569, -851),
+    WorldPoint(-392, -946),
+    WorldPoint(-200, -1004),
+    WorldPoint(0, -1024),
+    WorldPoint(200, -1004),
+    WorldPoint(392, -946),
+    WorldPoint(569, -851),
+    WorldPoint(724, -724),
+    WorldPoint(851, -569),
+    WorldPoint(946, -392),
+    WorldPoint(1004, -200),
+  ];
+
+  WorldPoint rotationVectorAtTick(int tick) =>
+      rotationDirections[phaseAtTick(tick) * 32 ~/ (halfPeriodTicks * 2)];
+
   int phaseAtTick(int tick) => (initialPhase + tick) % (halfPeriodTicks * 2);
-  int directionAtTick(int tick) => phaseAtTick(tick) < halfPeriodTicks ? 1 : -1;
+  int directionAtTick(int tick) =>
+      isRotating || phaseAtTick(tick) < halfPeriodTicks ? 1 : -1;
   int centerAtTick(int tick) {
     final p = phaseAtTick(tick);
     final leg = p <= halfPeriodTicks ? p : halfPeriodTicks * 2 - p;
     return min + (max - min) * leg ~/ halfPeriodTicks;
   }
 
-  WorldPoint positionAtTick(int tick) => axis == MotionAxis.vertical
+  WorldPoint positionAtTick(int tick) => isRotating
+      ? WorldPoint(fixed, min)
+      : axis == MotionAxis.vertical
       ? WorldPoint(fixed, centerAtTick(tick))
       : WorldPoint(centerAtTick(tick), fixed);
   WorldRect rectAtTick(int tick) {
     final p = positionAtTick(tick);
+    if (isRotating) {
+      final direction = rotationVectorAtTick(tick);
+      // height is the entire capsule length, including its rounded end caps.
+      final halfLine = (height - width) / 2;
+      final halfWidth = direction.x.abs() * halfLine / 1024 + width / 2;
+      final halfHeight = direction.y.abs() * halfLine / 1024 + width / 2;
+      return WorldRect(
+        left: p.x - halfWidth,
+        top: p.y - halfHeight,
+        width: halfWidth * 2,
+        height: halfHeight * 2,
+      );
+    }
     return WorldRect(
       left: p.x - width / 2,
       top: p.y - height / 2,
@@ -358,6 +430,7 @@ final class ObjectDefinition {
   Map<String, Object?> toJson() => {
     'id': id,
     'label': label,
+    if (isRotating) 'motion': motion,
     'axis': axis.name,
     'fixed': fixed,
     'min': min,
