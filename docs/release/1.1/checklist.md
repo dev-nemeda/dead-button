@@ -20,25 +20,25 @@ durch diese Vorbereitung beauftragt oder ausgeführt.
   beobachtet.
 - [x] DE/EN-Release-Notes vorbereitet, jeweils unter 500 Unicode-Zeichen.
 - [x] CI-Aufruf für 1000 Kandidaten und Upload von `build/reports/` vorbereitet.
-- [ ] Integrierten 1.1-Prüfbericht verlinken/abgleichen: Formatierung, Analyze,
+- [x] [Integrierten 1.1-Prüfbericht](../../verification-1.1.md) abgleichen: Formatierung, Analyze,
   vollständige Flutter-Suite, Python-Suite und deren tatsächliche Ausgaben.
-- [ ] Tatsächlichen 1000er-Generator-/Solver-Lauf prüfen: gezählte Kandidaten,
+- [x] Tatsächlichen 1000er-Generator-/Solver-Lauf prüfen: gezählte Kandidaten,
   akzeptierte/verworfene Aufgaben, Ablehnungsgründe, Laufzeit, Schwierigkeit,
   Werkzeugfolgen, Wiederholungen und Lösungsaudit dokumentieren. Weder Anzahl
   noch Erfolgsquote aus dem CI-Befehl ableiten.
-- [ ] Alle 366 Daily-Einträge und Fallbacks mit derselben produktiven Simulation
+- [x] Alle 366 Daily-Einträge und Fallbacks mit derselben produktiven Simulation
   prüfen; Katalog, Seed, Generator-/Konfigurationsversion archivieren.
-- [ ] Legacy-Story-Snapshots, bestehende Spielstände/Einstellungen und getrennten
+- [x] Legacy-Story-Snapshots, bestehende Spielstände/Einstellungen und getrennten
   Modespeicher einschließlich beschädigter/zukünftiger Daten nachweisen.
 
 ## Aktuelle Android-Artefakte
 
-- [ ] Debug-APK und unsigniertes Release-AAB aus dem finalen 1.1-Stand erfolgreich
+- [x] Installierbare Profile-Test-APK und unsigniertes Release-AAB aus dem finalen 1.1-Stand erfolgreich
   bauen. Vorher vorhandene Signierungswerte im Build-Prozess ausschließen;
   keine Debug-Signierung als Produktionssignierung verwenden.
-- [ ] Herkunft, Toolversionen, Buildzeit und SHA-256 des tatsächlichen AAB sichern.
-- [ ] Bundletool-Validierung und Manifest-Dump aus genau diesem AAB prüfen.
-- [ ] Aktuelles Merge-Manifest und AAB gegen die Standards prüfen:
+- [x] Herkunft, Toolversionen, Builddatum und SHA-256 des tatsächlichen AAB sichern.
+- [x] Bundletool-Validierung und Manifest-Dump aus genau diesem AAB prüfen.
+- [x] Aktuelles Merge-Manifest und AAB gegen die Standards prüfen:
 
   ```sh
   python3 tool/verify_release.py --merged-manifest build/app/intermediates/merged_manifests/release/processReleaseManifest/AndroidManifest.xml --aab build/app/outputs/bundle/release/app-release.aab
@@ -50,16 +50,17 @@ durch diese Vorbereitung beauftragt oder ausgeführt.
   AndroidX-Signatur-Permission und der konkret durch `android.permission.DUMP`
   geschützte `ProfileInstallReceiver` sind zusätzliche enge Ausnahmen; DUMP
   wird nicht als App-Permission angefordert.
-- [ ] Bundle-`PAGE_ALIGNMENT_16K`, 64-Bit-ELF-LOAD/GNU_RELRO und APK-`zipalign`
+- [x] Bundle-`PAGE_ALIGNMENT_16K`, 64-Bit-ELF-LOAD/GNU_RELRO und Test-APK-`zipalign`
   tatsächlich prüfen; statische Ergebnisse getrennt von Runtime dokumentieren.
 - [ ] Erfolgreichen Lauf auf Android 16/API 36 sowie auf einem bestätigten
   16-KB-System (`adb shell getconf PAGE_SIZE` = `16384`) dokumentieren.
 
 ## Native Funktions- und Bedienabnahme
 
-Die früheren Software-Emulatorversuche scheiterten vor einem App-Start. Sie sind
-keine erfolgreiche Geräteabnahme und kein Nachweis eines App-Fehlers.
-Eine physische 1.1-Abnahme ist weiterhin offen.
+Frühere Software-Emulatorversuche scheiterten vor einem App-Start. Diese Sitzung
+erreichte einen tatsächlichen begrenzten API36-Smoke einschließlich gesäter
+1.0→1.1-Upgradefixture; Details im integrierten Prüfbericht. Das ersetzt keine
+physische 1.1-Abnahme oder Messung der Bildrate.
 
 - [ ] Offline-Kaltstart; alle 20 Story-Level; INFINITE-Start/Fortschritt/Replay;
   DAILY inklusive UTC-Tageswechsel, archivierter Tage und 366er-Wiederholung.

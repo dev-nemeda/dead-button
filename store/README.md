@@ -1,7 +1,7 @@
 # Store-Material · Vorlagen und Textentwürfe
 
-**Nicht veröffentlicht.** Die DE/EN-Texte beschreiben die geplante 1.0-Fassung
-mit 20 handgefertigten Levels. Vor Upload mit dem tatsächlich abgenommenen Build
+**Nicht veröffentlicht.** Die DE/EN-Texte beschreiben die vorbereitete 1.1-Fassung
+mit 20 Story-Levels, INFINITE und zyklischem DAILY. Vor Upload mit dem tatsächlich abgenommenen Build
 abgleichen. Anbieter-/Kontaktangaben und öffentliche Datenschutz-URL bleiben
 Eigentümeraufgaben. Die Datenschutzdateien enthalten absichtlich sichtbare
 Platzhalter und sind nicht unverändert veröffentlichbar.

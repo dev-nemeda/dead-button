@@ -10,13 +10,19 @@ DEAD BUTTON ist ein offline spielbares Android-Puzzlespiel. Die App enthält kei
 Nutzerkonten, Werbung, In-App-Käufe, Analyse- oder Trackingdienste. Sie erhebt oder
 überträgt keine Spieler- oder Gerätedaten an den Anbieter oder Dritte.
 
-Die App speichert Einstellungen, Levelfortschritt und eine fortsetzbare Spielsitzung
-lokal in ihrem privaten App-Speicher. Diese Daten dienen ausschließlich dazu,
+Die App speichert Einstellungen, Story- und INFINITE-Fortschritt sowie fortsetzbare
+Spielsitzungen lokal in ihrem privaten App-Speicher. Generierte Level enthalten
+Seed, Generatorversion, Konfiguration, Leveldaten und einen geprüften Lösungsweg,
+damit sie unverändert erneut gespielt werden können. Für DAILY bleiben UTC-Datum,
+Level-ID, Generatorversion, Abschlussstatus und Anzahl Versuche lokal gespeichert.
+Die Geräteuhr bestimmt den Tag ohne Online-Abgleich. Diese Daten dienen dazu,
 deine Auswahl anzuwenden, Fortschritt freizuschalten und das Spiel fortzusetzen.
 Spielinhalte, Musik und Soundeffekte sind in der App enthalten. Die App fordert
 keinen Zugriff auf Kontakte, Standort, Kamera oder Mikrofon an und benötigt zum
 Spielen keine Internetverbindung.
 
+„Spielstand zurücksetzen“ entfernt Fortschritt, gespeicherte generierte Level,
+Tagesabschlüsse, Versuche und Läufe; Einstellungen bleiben dabei erhalten.
 Lokale Daten bleiben gespeichert, bis sie beim Spielen ersetzt oder gelöscht
 werden. Du kannst sie in Android unter Einstellungen → Apps → DEAD BUTTON →
 Speicher → Daten löschen entfernen oder die App deinstallieren; die Bezeichnungen

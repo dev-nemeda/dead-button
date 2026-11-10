@@ -53,6 +53,9 @@ Keine Behauptung unbegrenzt einzigartiger Tagesaufgaben oder globaler Fairness.
   niemals heuristisch halbgeprüfte Aufgaben freigeben.
 - Bewertung aus bewiesenem Minimum, Werkzeugvielfalt/-folge, Timingfenstern,
   Aktivierung, Rotation und Beobachtungsbedarf. Einfach/Mittel/Schwierig/Experte.
+- Jedes neue Objekt lässt sämtliche grundsätzlich verfügbaren Werkzeuge zu.
+  Werkzeugbudgets und reale Wirkungen bilden die Aufgabe; alternative korrekte
+  Strategien sind erlaubt. Diese Entscheidung folgt dem späteren Nutzerfeedback.
 - Ähnlichkeit berücksichtigt normalisierte Route/Anordnung, Bewegung, Werkzeuge
   und Lösung. Keine Farb-/Titel-/Seedunterschiede als spielerische Vielfalt zählen.
 
@@ -104,10 +107,12 @@ Seed, Version, gesamte Definition, Lösung, Bewertung und Konfiguration.
 Assets `assets/generated/g1/index.json`:
 ```
 {"schemaVersion":1,"generatorVersion":"g1",
- "fallbacks":{"easy":["assets/generated/g1/....json"],"medium":[],"hard":[],"expert":[]},
+  "fallbacks":{"easy":["assets/generated/g1/....json"],"medium":[],"hard":[],"expert":[]},
  "daily":["assets/generated/g1/....json", "...366 Einträge..."]}
 ```
 Blätter enthalten GeneratedLevel.toJson; nur Index + benötigtes Blatt laden.
+32 archivierte Fallback-Blätter je Schwierigkeitsgrad sind Teil des 366er-Katalogs.
+Der Service rotiert ihre Reihenfolge und prüft mechanische Ähnlichkeit.
 
 ## Schnittstellen: Modi und Speicher (mode_data)
 
@@ -155,7 +160,7 @@ Vollständige Levelaufzeichnung pro Level separat; Listen laden nur Metadaten.
 Fortschritt schaltet genau den nächsten Infinite-Index frei. Gesperrte Indizes
 ablehnen, vergangene Levels über gespeicherte Daten erneut öffnen.
 Zähler Attempts steigen bei tatsächlichem Neustart, nicht bei Resume/Navigation.
-Stale Callbacks durch Sitzungstoken abweisen, auch nach Reset/Datumswechsel.
+Stale Callbacks durch Sitzungstoken nach Reset oder neuem Öffnen abweisen. Aktivierte Daily-Läufe bleiben über Mitternacht an ihr Datum gebunden; explizite Datums-Replays dürfen über Mitternacht laden. Nur ein noch laufendes Standard-HEUTE-Laden wird bei Tageswechsel abgewiesen.
 
 ## Darstellung (mode_ui)
 
@@ -169,6 +174,10 @@ INFINITE-Erfolg öffnet nächsten generierten Lauf; DAILY-Erfolg zeigt Tagesabsc
 App-Lifecycle pausiert/speichert auch generierte Läufe, keine Nachholzeit.
 Spielstandreset umfasst beide Speicherbereiche; Einstellungen bleiben erhalten.
 Material 3, bestehende Palette, Safe Areas, 48 dp, System-Reduce-Motion.
+Nach Nutzer-Gerätetest: Start-Countdown 3 reale Sekunden; ruhiges Tempo 0,7× als
+persistierter Standard, Originaltempo 1× wählbar. Beim Werkzeug-Zielen hält die
+Sessionzeit an; Wirkung bleibt 3 Spielsekunden. Erfolg nutzt Weiter als primäre
+Aktion und Levels als klar sichtbare Navigation, Neustart ist sekundär.
 
 ## Prüfen und Release
 

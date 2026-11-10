@@ -4,13 +4,16 @@
 
 Ein kostenloses, werbefreies Android-Puzzle: PULSE folgt seinem Weg, du veränderst
 bewegliche Objekte mit **PAUSE**, **REWIND** und **RESET**. Die vollständige
-handgestaltete Kampagne enthält **20 Levels in vier Kapiteln**. Kein Konto,
-Backend, Tracking, In-App-Kauf oder Levelgenerator. Alles ist offline spielbar.
+handgestaltete STORY enthält **20 Levels in vier Kapiteln**. **INFINITE** ergänzt
+nachweisbar lösbare generierte Räume, **DAILY** eine Aufgabe pro UTC-Tag aus einem
+archivierten 366er-Katalog. Kein Konto, Backend, Tracking oder In-App-Kauf.
+Alles ist offline spielbar.
 
-Version **1.0.0+100** · Flutter / Dart / Flame · Material Design 3.
+Version **1.1.0+110** · Flutter / Dart / Flame · Material Design 3.
 
 Der aktuelle Prüfstand und die offenen Freigaben stehen in
-[docs/verification.md](docs/verification.md). Ein technisch gebautes, unsigniertes
+[docs/verification-1.1.md](docs/verification-1.1.md). Laut Inhaber ist noch keine
+Version in Play Console veröffentlicht. Ein technisch gebautes, unsigniertes
 Bundle ist noch keine Store-Veröffentlichungsfreigabe.
 
 ## Entwicklungsumgebung
@@ -51,17 +54,30 @@ flutter devices
 flutter run -d <android-device-id>
 ```
 
+Eine installierbare [1.1-Test-APK (72,4 MB)](https://github.com/dev-nemeda/dead-button/raw/refs/heads/download/phone-test-1.1-2026-11-10/DEAD-BUTTON-1.1.0-phone-test.apk)
+liegt im privaten Repository. Auf dem Handy zuerst mit dem berechtigten GitHub-Konto
+anmelden. Android 7.0 oder neuer; universelles Testpaket mit lokaler Debugsignatur,
+kein Play-Release. Der echte Download wurde mit SHA-256 geprüft; Details stehen im
+[Prüfbericht](docs/verification-1.1.md).
+
 1. **SPIELEN** öffnet den empfohlenen freigeschalteten Level; ein gespeicherter Lauf
    bietet **FORTSETZEN**. **LEVELS** zeigt Kapitel, Abschlüsse und nächste Aufgabe.
-2. Den Lauf starten. Ein Werkzeug auf ein hervorgehobenes Objekt ziehen oder erst
-   das Werkzeug, dann das beschriftete Objekt antippen.
-3. **PAUSE** hält genau dieses Objekt 3 Simulationssekunden an. Ein Ring zeigt die Restzeit.
-4. **REWIND** stellt tatsächlich aufgezeichnete Phase/Richtung/Aktivierung von bis
+2. Den Lauf starten: Ein abbrechbarer **3-Sekunden-Countdown** gibt Zeit zur Orientierung.
+   Das ruhige Standardtempo läuft mit 70 %; „Original“ bleibt in Einstellungen wählbar.
+3. Ein Werkzeug auf ein hervorgehobenes Objekt ziehen oder erst das Werkzeug,
+   dann das beschriftete Objekt antippen. **Beim Zielen steht die Spielzeit still.**
+4. **PAUSE** hält genau dieses Objekt 3 Simulationssekunden an. Ein Ring zeigt die Restzeit.
+5. **REWIND** stellt tatsächlich aufgezeichnete Phase/Richtung/Aktivierung von bis
    zu 2 Sekunden zuvor wieder her. **RESET** stellt dessen anfänglichen Zustand her.
-5. PULSE und andere Objekte laufen weiter. Verbrauchte Werkzeuge sind deaktiviert;
+6. Nach dem Anwenden laufen PULSE und andere Objekte weiter. Verbrauchte Werkzeuge sind deaktiviert;
    ungültige Ziele und widersprüchliche Effekte verbrauchen nichts.
-6. Die allgemeine Lauf-Pause hält die gesamte Simulation an. **NEUSTART** beginnt
-   den Level neu; ein Erfolg schaltet den nächsten Level frei.
+7. Die allgemeine Lauf-Pause hält die gesamte Simulation an. **NEUSTART** beginnt
+   den Level neu. Nach Erfolg ist **WEITER** die Hauptaktion; **LEVELS** führt zurück.
+
+In **LEVELS** zwischen STORY und INFINITE wechseln. INFINITE schaltet den nächsten
+Raum nach jedem Erfolg frei; „BISHERIGE LEVELS“ öffnet gespeicherte Räume erneut.
+DAILY ist freiwillig, verwendet UTC und wiederholt seinen festen Katalog nach
+366 Tagen. Die Geräteuhr ist lokal; es gibt keinen globalen Wettbewerb.
 
 Der Offline-Spielstand enthält Abschlüsse, Freischaltungen, ausgewählten Level,
 Einstellungen und einen aktuellen Lauf einschließlich Objekt-Historie. Hintergrund
@@ -82,6 +98,8 @@ benötigt eine Bestätigung und behält Einstellungen bei. Datenschutz ist offli
 | `lib/game/tools/` | Tickgebundene, objektbezogene Eingaben |
 | `lib/game/engine/` | Flame-Renderer und Session-/Lifecycle-Adapter |
 | `lib/levels/`, `assets/levels/` | Versionierter Katalog und20 explizite Leveldefinitionen |
+| `lib/generation/` | Versionierter reiner Dart-Generator, begrenzter Solver und Qualitätsfilter |
+| `lib/modes/`, `assets/generated/g1/` | Isolate, geprüfte Fallbacks, archivierte Tagesräume, separater Modespeicher |
 | `lib/progress/` | Freischaltung und Abschlusszustände |
 | `lib/settings/`, `lib/storage/` | Einstellungen und Schema 2-Snapshots mit Schema 1-Migration |
 | `lib/audio/`, `assets/audio/` | Sechs lokal synthetisierte Original-WAVs, kein Download im Spiel |
@@ -99,12 +117,20 @@ stehen in [docs/levels.md](docs/levels.md). Lösungstests führen genau diese Da
 über denselben Kern aus wie die App. Der frühere Phase-1-Level bleibt ausschließlich
 als Regressionstest-Asset erhalten; die App lädt `campaign.json`.
 
+Generator und Solver verwenden **dieselbe PulseSimulation**. Seeds, Generatorversion,
+Definition und nachgewiesene Lösung werden zusammen gespeichert; eine neue
+Generatorversion ersetzt keine alten Level. Laufzeitgenerierung läuft im abbrechbaren
+Isolate (2 s pro Versuch, maximal 3 Versuche); geprüfte mitgelieferte Räume sind der
+Fallback. Beide Varianten und ihre Grenzen erklärt [docs/generation.md](docs/generation.md).
+
 ## Automatisierte Prüfung
 
 ```sh
 dart format --output=none --set-exit-if-changed lib test
 flutter analyze
 flutter test --coverage
+dart run tool/generation_benchmark.dart --count 1000 --output build/reports/generation-benchmark.json
+dart run tool/build_generated_assets.dart --verify
 python3 -m unittest discover -s tool -p 'test_*.py'
 python3 tool/verify_release.py
 flutter build apk --debug
@@ -118,6 +144,10 @@ Die Tests umfassen alle 20 Lösungen, Fehlschläge ohne Eingriff, ausgelassene A
 ±12 Tick-Toleranzen, kombinierte Zeitfenster, Werkzeugkosten/Konflikte, Swept-
 Kollisionen,30/60/120 Hz-Determinismus, Migration/Fehlerfälle, Wiederaufnahme, Themes,
 Drag/Tippen, überlappende Touch-Ziele, große Schrift und kleine/weite Layouts.
+Zusätzlich: Seed-/Versionsreplay, Rotation, Solverlimits, alle 366 Archivlösungen
+einschließlich gemischter ±12-Tick-Grenzen, Isolate-Abbruch, Daily-Tageswechsel,
+getrennter Modespeicher, Navigation während Generierung und 1.0-Kompatibilität.
+Der Archiv-Builder verweigert ein Überschreiben bestehender g1-Daten.
 
 ## Release vorbereiten
 
@@ -131,7 +161,7 @@ python3 tool/verify_release.py \
 
 Der tatsächliche Manifestpfad kann von der Gradle-Version abhängen; ggf. die
 aktuelle `processReleaseMainManifest`-/Merge-Ausgabe verwenden. Der Checker
-verlangt standardmäßig Version 1.0.0, Build 100 und Target mindestens36.
+verlangt standardmäßig Version 1.1.0, Build 110 und Target mindestens36.
 
 Die vom Inhaber festgelegte finale App-ID lautet **`ch.nemeda.deadbutton`**.
 Sie ist der Standard für Android-Builds und Release-Prüfungen. Explizite
@@ -150,13 +180,14 @@ für Flutter-Entwicklungswerkzeuge; Release hat keine entsprechende App-Anforder
 ## Store und Übergabe
 
 - [Verbindliche Regeln](AGENTS.md), [Designsystem und übernommene Prinzipien](DESIGN.md)
-- [Prüfbericht](docs/verification.md), [Review](docs/review.md), [Levellösungen](docs/levels.md)
-- [Release-Checkliste](docs/release/checklist.md), [Play Console](docs/release/play-console.md)
+- [Aktueller Prüfbericht](docs/verification-1.1.md), [Review 1.1](docs/review-1.1.md), [Storylösungen](docs/levels.md)
+- [Release 1.1 / Checkliste](docs/release/1.1/README.md), [Play Console](docs/release/play-console.md)
 - [Storetexte DE/EN, Datenschutz und Grafikvorlagen](store/README.md)
-- [PR-Beschreibung](docs/pull-request.md)
+- [PR-Beschreibung 1.1](docs/pull-request-1.1.md)
 
 Storetexte sind überprüfbare Vorschläge; Grafikdateien sind sichtbar markierte
 Vorlagen, keine erfundenen Spiel-Screenshots. Betreiber-/Kontaktangaben und eine
 öffentliche Datenschutz-URL müssen vor Einreichung ergänzt werden. Echte Geräte-
 und Performanceabnahme, Produktionssignierung und Veröffentlichung sind eigene
-Freigabeschritte. Phase 3/Generator ist für diese 20 Level nicht erforderlich.
+Freigabeschritte. Historische 1.0-Nachweise bleiben in [docs/verification.md](docs/verification.md)
+erhalten und ersetzen keine aktuelle Prüfung.

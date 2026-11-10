@@ -1,0 +1,104 @@
+[
+  {
+    "library": "base/lib/arm64-v8a/libapp.so",
+    "relroChecks": [],
+    "result": "PASS",
+    "noGnuRelro": true
+  },
+  {
+    "library": "base/lib/arm64-v8a/libdartjni.so",
+    "relroChecks": [
+      {
+        "end": 147456,
+        "endRemainder16K": 0,
+        "writableLoadEnds": [
+          147456
+        ],
+        "reason": "endAligned16K"
+      }
+    ],
+    "result": "PASS",
+    "noGnuRelro": false
+  },
+  {
+    "library": "base/lib/arm64-v8a/libdatastore_shared_counter.so",
+    "relroChecks": [
+      {
+        "end": 49152,
+        "endRemainder16K": 0,
+        "writableLoadEnds": [
+          49152
+        ],
+        "reason": "endAligned16K"
+      }
+    ],
+    "result": "PASS",
+    "noGnuRelro": false
+  },
+  {
+    "library": "base/lib/arm64-v8a/libflutter.so",
+    "relroChecks": [
+      {
+        "end": 11821056,
+        "endRemainder16K": 8192,
+        "writableLoadEnds": [
+          11821056
+        ],
+        "reason": "occupiesRemainderOfWritableLoad"
+      }
+    ],
+    "result": "PASS",
+    "noGnuRelro": false
+  },
+  {
+    "library": "base/lib/x86_64/libapp.so",
+    "relroChecks": [],
+    "result": "PASS",
+    "noGnuRelro": true
+  },
+  {
+    "library": "base/lib/x86_64/libdartjni.so",
+    "relroChecks": [
+      {
+        "end": 131072,
+        "endRemainder16K": 0,
+        "writableLoadEnds": [
+          131072
+        ],
+        "reason": "endAligned16K"
+      }
+    ],
+    "result": "PASS",
+    "noGnuRelro": false
+  },
+  {
+    "library": "base/lib/x86_64/libdatastore_shared_counter.so",
+    "relroChecks": [
+      {
+        "end": 49152,
+        "endRemainder16K": 0,
+        "writableLoadEnds": [
+          49152
+        ],
+        "reason": "endAligned16K"
+      }
+    ],
+    "result": "PASS",
+    "noGnuRelro": false
+  },
+  {
+    "library": "base/lib/x86_64/libflutter.so",
+    "relroChecks": [
+      {
+        "end": 13127680,
+        "endRemainder16K": 4096,
+        "writableLoadEnds": [
+          13127680
+        ],
+        "reason": "occupiesRemainderOfWritableLoad"
+      }
+    ],
+    "result": "PASS",
+    "noGnuRelro": false
+  }
+]

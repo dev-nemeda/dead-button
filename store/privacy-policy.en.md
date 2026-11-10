@@ -10,12 +10,17 @@ DEAD BUTTON is an offline Android puzzle game. The app has no user accounts,
 advertising, in-app purchases, analytics or tracking services. It does not collect
 or transmit player or device data to the provider or third parties.
 
-The app stores your settings, level progress and resumable game session locally
-in its private app storage. It uses this information only to apply your choices,
-unlock completed progress and continue play. Game content, music and sound effects
+The app stores settings, Story and INFINITE progress and resumable sessions locally
+in private app storage. Generated levels include their seed, generator version,
+configuration, definition and verified solution so that replay preserves the level.
+DAILY stores the UTC date, level ID, generator version, completion and attempt count
+locally. The device clock determines the date without online synchronization.
+These records apply your choices, unlock progress and continue play. Game content, music and sound effects
 are included in the app. The app does not request access to contacts, location,
 camera or microphone and does not require an internet connection to play.
 
+The in-game progress reset removes progress, generated levels, Daily completions,
+attempts and sessions while retaining settings.
 Local data remains until it is replaced during play or removed. To delete it,
 use Android Settings → Apps → DEAD BUTTON → Storage → Clear storage (wording
 varies by device), or uninstall the app. Clearing storage removes saved progress,

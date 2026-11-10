@@ -1,0 +1,4 @@
+PASS: source manifest, backup exclusions, listing lengths, labeled SVG template dimensions.
+PASS: supplied release XML manifest identity/version/API, permission and component checks.
+PASS: supplied unsigned AAB ZIP structure, integrity and signature absence (not bundletool validation).
+NOT CHECKED: upload certificate, Play Console, 16 KB runtime compatibility or native devices.

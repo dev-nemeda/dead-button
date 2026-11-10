@@ -1,5 +1,11 @@
 # Tatsächlicher Teilprüfstand · Release 1.1
 
+Historischer Teilstand vor der Root-Integration. Aktuelle vollständige Ergebnisse,
+643 Flutter-Tests, 1000er-Messung und tatsächliche 1.1-Artefakte stehen im
+[integrierten 1.1-Prüfbericht](../../verification-1.1.md).
+Die Release-Notes wurden danach um Bedienungsänderungen ergänzt und erneut
+gemessen: Deutsch 343, Englisch 327 Zeichen, jeweils unter 500.
+
 Stand: **2026-11-10 UTC**. Diese Ergebnisse stammen aus der abgegrenzten
 Release-Vorbereitung. Toolchain-Umgebung wurde aus der vorhandenen lokalen
 Einrichtung geladen; keine SDK-Pfade werden dafür neu ins Repository geschrieben.
@@ -8,12 +14,12 @@ ausgeführt und hier nicht als bereits bestanden ausgegeben.
 
 | Tatsächlich ausgeführte Prüfung | Beobachtetes Ergebnis |
 | --- | --- |
-| Baseline `python3 -m unittest discover -s tool -p test_verify_release.py` | **23 Tests bestanden**, Exit **0**. |
+| Baseline `python 3 -m unittest discover -s tool -p test_verify_release.py` | **23 Tests bestanden**, Exit **0**. |
 | Neue 1.1-Fixture/Regressionsfälle vor Änderung der Verifier-Standards | **27 Tests**, **9 erwartete Fehlschläge**, Exit **1**: 1.1 noch abgelehnt und die alte lokale Fassung noch standardmäßig angenommen. |
-| `python3 -m unittest discover -s tool -p test_verify_release.py` nach Änderung | **27 Tests bestanden**, Exit **0**. Neue Fälle decken alte lokale Version 1.0.0/100, explizite historische Overrides, paketfremde AndroidX-Permissions und die exakte DUMP-Receiver-Ausnahme ab. Der Test gegen die alte Application-ID bleibt erhalten. |
-| `python3 -m unittest discover -s tool -p 'test_*.py'` | **30 Tests bestanden**, Exit **0**, einschließlich der bestehenden ELF-Gate-Tests. Das ist ein Test von Prüflogik/Fixtures, keine Prüfung eines neuen 1.1-AAB. |
-| `python3 tool/verify_release.py` | Exit **0**. Quellmanifest, Backup-/Transfer-Ausschlüsse, bestehende Store-Textlängen und markierte SVG-Abmessungen bestanden. Ausgabe nennt Merge-Manifest, AAB, Upload-Zertifikat, Console, 16-KB-Runtime und native Geräte ausdrücklich als **nicht geprüft**. |
-| `python3 -m py_compile tool/verify_release.py tool/test_verify_release.py` | Exit **0**. |
+| `python 3 -m unittest discover -s tool -p test_verify_release.py` nach Änderung | **27 Tests bestanden**, Exit **0**. Neue Fälle decken alte lokale Version 1.0.0/100, explizite historische Overrides, paketfremde AndroidX-Permissions und die exakte DUMP-Receiver-Ausnahme ab. Der Test gegen die alte Application-ID bleibt erhalten. |
+| `python 3 -m unittest discover -s tool -p 'test_*.py'` | **30 Tests bestanden**, Exit **0**, einschließlich der bestehenden ELF-Gate-Tests. Das ist ein Test von Prüflogik/Fixtures, keine Prüfung eines neuen 1.1-AAB. |
+| `python 3 tool/verify_release.py` | Exit **0**. Quellmanifest, Backup-/Transfer-Ausschlüsse, bestehende Store-Textlängen und markierte SVG-Abmessungen bestanden. Ausgabe nennt Merge-Manifest, AAB, Upload-Zertifikat, Console, 16-KB-Runtime und native Geräte ausdrücklich als **nicht geprüft**. |
+| `python 3 -m py_compile tool/verify_release.py tool/test_verify_release.py` | Exit **0**. |
 | `sha256sum assets/levels/campaign.json` | `8fca1559f913e1fa28d4b9f0bf80139f5b73a107568353a5b2e26c6493d51e8b`, entspricht dem archivierten Story-Hash. |
 | Acht offizielle Quellen per HTTPS mit geerbtem Proxy/CA, TLS aktiv | Jeweils HTTP **200**, Rechercheprozesse Exit **0**. URLs, Inhalte und sichtbare Änderungsstände in [requirements.md](requirements.md). |
 | DE/EN-Release-Notes mit Python als Unicode-Text gezählt | Deutsch **330**, Englisch **295** Zeichen ohne abschließenden Zeilenumbruch; beide unter 500, Exit **0**. |

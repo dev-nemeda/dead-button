@@ -9,7 +9,7 @@ Diese Unterlagen ergänzen die historischen 1.0-Unterlagen im übergeordneten
 Verzeichnis. Deren damalige Prüfstände und Artefakt-Hashes bleiben erhalten.
 Für 1.1 gelten die [aktuellen Anforderungen](requirements.md), die
 [Checkliste](checklist.md) und der [tatsächliche Teilprüfstand](verification.md).
-Der [Projektprüfbericht](../../verification.md) hält die integrierten App-Prüfungen
+Der [Projektprüfbericht](../../verification-1.1.md) hält die integrierten App-Prüfungen
 fest; Ergebnisse von 1.0 ersetzen keine 1.1-Prüfung.
 
 ## Inhalt und Datenschutz
@@ -35,8 +35,8 @@ fest; Ergebnisse von 1.0 ersetzen keine 1.1-Prüfung.
 Vorbereitete Release-Notes: [Deutsch](../../../store/release-notes/1.1.0/de-DE.txt)
 und [Englisch](../../../store/release-notes/1.1.0/en-US.txt). Beide Texte sind
 Entwürfe für den tatsächlich abgenommenen 1.1-Build. Sie erlauben keinen Upload.
-Die vorhandenen Store-Beschreibungen und Datenschutzentwürfe beschreiben noch
-den 1.0-Stand und müssen vor einem ersten Store-Release abgeglichen werden.
+Die Store-Beschreibungen und Datenschutzentwürfe enthalten die 1.1-Modi und ihren
+lokalen Speicherumfang. Anbieterangaben, URL und finale Abnahme bleiben offen.
 
 ## Artefakt- und Freigabegrenze
 

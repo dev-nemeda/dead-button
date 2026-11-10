@@ -1,0 +1,109 @@
+{
+  "latest": {
+    "source_commit": "45ff060",
+    "apk_sha256": "5030d01d190e21e17ddfb4178a86b85db2389ebb4039e637bd78256e5dff3b60",
+    "install_success": true,
+    "visible_ui_verified": true,
+    "install_exit_code": 0,
+    "launch_command_exit_code": 0,
+    "visible_ui_evidence": "app-110-latest-home.png",
+    "seeded_100_snapshot_preserved": true,
+    "seed_provenance": "Explicit QA fixture, not earned gameplay",
+    "activity_resumed": true
+  },
+  "device": {
+    "serial": "emulator-5554",
+    "api": 36,
+    "abi": "x86_64",
+    "page_size_bytes": 4096,
+    "system_image": "API36 AOSP ATD revision1",
+    "emulator": "37.2.13",
+    "kvm_available": false,
+    "accel_check_code": 3,
+    "main_system_server_pid": 665,
+    "zygote_pid": 427,
+    "gpu": "swiftshader",
+    "guest_cores": 2,
+    "guest_ram_mib": 2560
+  },
+  "qualification": "Limited software-ATD native smoke; background Android phone/media ANRs occurred. No formal native or performance acceptance.",
+  "fixture": {
+    "provenance": "Explicit QA fixture, not earned by gameplay",
+    "app_version_code": 100,
+    "serial": "emulator-5554",
+    "legacy_key": "flutter.dead_button.snapshot",
+    "snapshot": {
+      "schemaVersion": 2,
+      "settings": {
+        "theme": "dark",
+        "music": false,
+        "soundEffects": false,
+        "haptics": false,
+        "reduceMotion": true,
+        "inputMode": "tapOnly",
+        "tempo": "original"
+      },
+      "completed": [
+        "first_contact"
+      ],
+      "unlocked": [
+        "first_contact",
+        "level_02"
+      ],
+      "currentLevelId": "level_02",
+      "activeRun": null
+    },
+    "setting_compatibility": {
+      "tempo": "Additional forward-setting field unknown to 1.0; Original was observed only in 1.1 UI. This is not evidence of an old 1.0 tempo control."
+    }
+  },
+  "upgrade_sequence": [
+    "100/1.0.0 installed and visible",
+    "Seeded 100 fixture visibly loaded and read back",
+    "100\u2192110 pre-review upgrade retained fixture",
+    "110 05c9206 replacement retained fixture and native modes smoke",
+    "110 45ff060 replacement retained fixture and visible home"
+  ],
+  "mode_smoke_05c9206": {
+    "apk_sha256": "9c28f0f30bdbbe251b97a7e94e88c254cb019907ea2fea6f64aff3852c8d3967",
+    "settings_visible": true,
+    "story_list_visible": true,
+    "infinite_tab_visible": true,
+    "daily_2026_11_10_opened_ready_puzzle": true,
+    "home_pause_request_and_same_pid_resume_observed": true,
+    "full_background_stop_observed": false
+  },
+  "not_verified": [
+    "countdown execution",
+    "won gameplay",
+    "history replay runtime regression",
+    "process-death checkpoint recovery",
+    "audio/haptics on physical hardware",
+    "physical gestures",
+    "60 FPS",
+    "16 KiB page-size device",
+    "formal native acceptance"
+  ],
+  "launch_limitations": "am start -W reported Status: timeout before later visible UI; initial black/solid startup frames are not UI evidence.",
+  "system_server_watchdog_kills_observed": 0,
+  "app_anrs_observed": 0,
+  "smoke_ended_utc": "2026-11-10T12:28:22.379726+00:00",
+  "owned_emulator_pid": 14370,
+  "fixture_limitations": [
+    "Tempo original was injected as an extra field unknown to 1.0; old UI verification covered dark theme and campaign progress. Original was visibly verified only in 1.1 settings."
+  ],
+  "old_ui_verified_fields": [
+    "dark theme",
+    "first_contact completed",
+    "level_02 unlocked/current",
+    "1 of20 campaign completion"
+  ],
+  "owned_vm_cleanup": {
+    "serial": "emulator-5554",
+    "owned_pid": 14370,
+    "ready_for_limited_smoke": true,
+    "stop_reason": "stop requested by probe owner",
+    "owned_emulator_alive": false,
+    "elapsed_s": 1755.1
+  }
+}

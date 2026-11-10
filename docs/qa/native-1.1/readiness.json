@@ -1,0 +1,10 @@
+{
+  "ready_for_limited_smoke": true,
+  "serial": "emulator-5554",
+  "owned_pid": 14370,
+  "main_system_server_pid": "665",
+  "zygote_pid": "427",
+  "core_conditions_observed_since_utc": "2026-11-10T12:03:14.713202+00:00",
+  "hardware_acceleration": false,
+  "caveat": "Background Android phone/media ANRs occurred. Limited install/launch only; no full native or performance acceptance."
+}

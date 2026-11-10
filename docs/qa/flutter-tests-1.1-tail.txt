@@ -1,0 +1,22 @@
+00:56 +623: /workspace/dead-button/test/mode_storage_test.dart: recent fingerprints survive process restart without eager record reads
+00:57 +624: /workspace/dead-button/test/mode_storage_test.dart: corrupt mode index and read failures do not damage story and can retry
+00:57 +625: /workspace/dead-button/test/mode_storage_test.dart: daily archive records persist actual seed and date seed independently
+00:58 +626: /workspace/dead-button/test/mode_storage_test.dart: difficulty rises through all four infinite bands
+00:59 +627: loading /workspace/dead-button/test/rotation_test.dart
+00:59 +627: /workspace/dead-button/test/rotation_test.dart: rotors accept a fixed center and rotate their full rod bounds
+00:59 +628: /workspace/dead-button/test/rotation_test.dart: unknown motion types cannot silently become linear barriers
+00:59 +629: /workspace/dead-button/test/rotation_test.dart: integer rotor phases make a full clockwise cycle and preserve offsets
+00:59 +630: /workspace/dead-button/test/rotation_test.dart: rotor validation checks the full sweep and consistent dimensions
+00:59 +631: /workspace/dead-button/test/rotation_test.dart: a fast half turn sweeps through a pulse between clear endpoint poses
+00:59 +632: /workspace/dead-button/test/rotation_test.dart: the static diagonal capsule leaves its bounding-box corners clear
+00:59 +633: /workspace/dead-button/test/rotation_test.dart: a rotor catches the circular arc beyond the chord between two poses
+00:59 +634: /workspace/dead-button/test/rotation_test.dart: RESET teleports to its initial angle without sweeping the old angle
+00:59 +635: /workspace/dead-button/test/rotation_test.dart: a fast pulse cannot tunnel through a paused rod
+00:59 +636: /workspace/dead-button/test/rotation_test.dart: PAUSE spans activation and freezes a rotor for exactly 180 ticks
+00:59 +637: /workspace/dead-button/test/rotation_test.dart: rotor REWIND restores actual history across PAUSE and RESET
+00:59 +638: /workspace/dead-button/test/rotation_test.dart: rotor inputs replay identically across frame rates and long frames
+00:59 +639: /workspace/dead-button/test/rotation_test.dart: native rotor targets follow the rotated rod bounds with a 48dp minimum
+01:00 +640: /workspace/dead-button/test/rotation_test.dart: renderer paints a diagonal rod and leaves its bounding-box corners clear
+01:00 +641: /workspace/dead-button/test/rotation_test.dart: all authored level serialization stays byte-identical to the old core
+01:00 +642: /workspace/dead-button/test/rotation_test.dart: a pre-rotation live snapshot restores its signature, history and commands
+01:01 +643: All tests passed!

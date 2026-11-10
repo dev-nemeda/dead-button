@@ -6,7 +6,7 @@ Ruhige geometrische Spielkammer, präzise Material-3-Bedienung, großzügiger Fr
 Die charakteristische Interaktion ist ein UI-Button, der die Barriere sichtbar
 anhält. Keine Web-Integrationen, Verlaufsflächen, Glaseffekte oder dekorativen Schatten.
 Impeccable wird als Gestaltungsrichtlinie verwendet, nicht als Flutter-Bibliothek.
-Der Cloud-Skill-Launcher ist nicht installiert; die Android-Richtlinie ist die Grundlage.
+Die nativen Material-Komponenten bleiben die Grundlage; keine Web-Integration.
 
 ## Tokens
 
@@ -65,3 +65,24 @@ Drag/Tap und Abschlusszustände ab; kleine Spielansichten zusätzlich mit 24 dp
 Systemleisten oben/unten. Sieben headless Widget-Renderings wurden betrachtet.
 Das ist kein Ersatz für Android-Screenshots oder
 physische Geräteabnahme; der tatsächliche native Prüfstand steht im Prüfbericht.
+
+## Phase 3 · Bedienung und Moduswahl
+
+Der Impeccable-Skill wurde als Gestaltungsprüfung angewendet. Übernommen wurden
+klare Aktionshierarchie, progressive Offenlegung, kurze Zustandsmeldungen und
+funktionale Bewegung. STORY und INFINITE nutzen ein natives SegmentedButton;
+DAILY eine einzelne Karte. Seed-/Versionsdetails stehen in der Hilfe, damit die
+Spielfläche groß bleibt. Fehler bieten Wiederholen, begrenzte Generierung zeigt
+einen Ladezustand, Reduce Motion ersetzt den animierten Loader durch ein Symbol.
+
+Nach einem Erfolg ersetzt WEITER den Start-/Neustart-Hauptbutton. Erneutspielen
+bleibt als sekundäres Icon, LEVELS als untere Rückkehraktion erreichbar. Ein
+abbrechbarer Countdown, 70-%-Tempo und angehaltene Zielwahl lösen das im
+Handytest berichtete gleichzeitige Auswählen/Zielen. Originaltempo bleibt wählbar.
+Dies verändert den Session-Zeitfluss, nicht Werkzeugdauer oder Physik in Ticks.
+Die Werkzeuge bleiben lesbar, Objekte besitzen mindestens 48 dp Treffflächen.
+
+Zusätzliche Widgettests prüfen die Modi und Erfolgsaktionen bei 320×568 und
+568×320, Schriftfaktor 1.8 und 24 dp Systemleisten. Betrachtete Headless-Bilder
+belegen Layoutzustände; native Aufnahmen und Geräteabnahme werden im
+[1.1-Prüfbericht](docs/verification-1.1.md) getrennt ausgewiesen.

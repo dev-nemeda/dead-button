@@ -1,0 +1,56 @@
+{
+  "dateUtc": "2026-11-10",
+  "sourceCommit": "45ff0604a698f588b078fb9976f92b56cbc77bec",
+  "applicationId": "ch.nemeda.deadbutton",
+  "versionName": "1.1.0",
+  "versionCode": 110,
+  "minSdk": 24,
+  "targetSdk": 36,
+  "abis": [
+    "armeabi-v7a",
+    "arm64-v8a",
+    "x86_64"
+  ],
+  "flutter": "3.47.9",
+  "dart": "3.13.7",
+  "profileApk": {
+    "name": "DEAD-BUTTON-1.1.0-phone-test.apk",
+    "bytes": 72381151,
+    "sha256": "5030d01d190e21e17ddfb4178a86b85db2389ebb4039e637bd78256e5dff3b60",
+    "testOnlyDistribution": true,
+    "debuggable": true,
+    "signatureSchemeV2Verified": true,
+    "signerCertificateSha256": "f12ab76608b183c4ab75773b49af9a16ca7f9ef11a2bbf6d1fc2d17087b4514f",
+    "signerMatchesLocal1_0": true,
+    "zipalign16KVerified": true,
+    "internetPermissionForFlutterTools": true
+  },
+  "releaseAab": {
+    "name": "app-release.aab",
+    "bytes": 51737202,
+    "sha256": "e454f8748cf8dcccdc75e1b4a264c4fd1708f80ae3360e35bb9f39428af54fd8",
+    "unsigned": true,
+    "bundletoolValidateExitCode": 0,
+    "mergeAndBundleManifestsVerified": true,
+    "pageAlignment": "PAGE_ALIGNMENT_16K",
+    "elf64LibrariesChecked": 8,
+    "elfLoadAlignmentAtLeast16K": true,
+    "gnuRelroStaticAlternativesVerified": true,
+    "internetPermission": false,
+    "productionSigningPerformed": false
+  },
+  "assetVerification": {
+    "generatedJsonFiles": 367,
+    "allGeneratedBytesMatchSourceInBothArtifacts": true,
+    "storySha256": "8fca1559f913e1fa28d4b9f0bf80139f5b73a107568353a5b2e26c6493d51e8b"
+  },
+  "notVerified": [
+    "physicalDeviceAcceptance",
+    "60fps",
+    "16KRuntime",
+    "PlayDeliveredSplits",
+    "PlayConsoleAcceptance",
+    "productionSigning"
+  ],
+  "productionPublicationPerformed": false
+}

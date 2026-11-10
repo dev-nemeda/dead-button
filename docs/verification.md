@@ -1,5 +1,7 @@
 # Prüfbericht · DEAD BUTTON 1.0.0 / Phase 2
 
+Historischer Bericht. Aktuelle 1.1-Ergebnisse: [verification-1.1.md](verification-1.1.md).
+
 Stand: 2026-11-09. Dieser Bericht trennt ausgeführte Prüfungen von offenen
 Abnahmekriterien. Der Phase-1-Bericht liegt unverändert im Archiv.
 Die folgenden Phase-2-Buildnachweise entstanden mit der damaligen vorläufigen

@@ -12,6 +12,8 @@ flutter pub get
 dart format lib test
 flutter analyze
 flutter test --coverage
+dart run tool/generation_benchmark.dart --count 1000 --output build/reports/generation-benchmark.json
+dart run tool/build_generated_assets.dart --verify
 python3 -m unittest discover -s tool -p 'test_*.py'
 python3 tool/verify_release.py
 

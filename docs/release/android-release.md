@@ -22,7 +22,9 @@ verändert dadurch nicht den Namen der tatsächlich vorhandenen Activity.
 Der Besitzer muss Start und Updates mit seiner finalen Identität prüfen.
 
 VersionName und VersionCode kommen aus `pubspec.yaml` über Flutter. Für diese
-Fassung ist `1.0.0+100` vorgesehen. Vor jedem Upload einen höheren, bisher unbenutzten VersionCode
+Fassung ist `1.1.0+110` vorgesehen. Laut Inhaber gibt es noch keine Play-Veröffentlichung.
+Die aktuelle [1.1-Checkliste](1.1/checklist.md) ergänzt diese Anleitung.
+Vor jedem Upload einen höheren, bisher unbenutzten VersionCode
 wählen und den gebauten Wert nachweisen; `--build-name`/`--build-number` können
 den Quellwert überschreiben. `compileSdk` und `targetSdk` sind explizit **36**;
 `minSdk` und NDK folgen der gepinnten Flutter-Version. Die tatsächlichen Werte

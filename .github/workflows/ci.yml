@@ -35,6 +35,9 @@ jobs:
       - name: Benchmark 1000 generated candidates
         timeout-minutes: 15
         run: dart run tool/generation_benchmark.dart --count 1000 --output build/reports/generation-benchmark.json
+      - name: Verify frozen generator archive
+        timeout-minutes: 15
+        run: dart run tool/build_generated_assets.dart --verify
       - run: python3 -m unittest discover -s tool -p 'test_*.py'
       - run: python3 tool/verify_release.py
       - run: flutter build apk --debug
