@@ -1,0 +1,15 @@
+{
+  "applicationId": "ch.nemeda.deadbutton",
+  "version": "1.0.0+100",
+  "buildMode": "profile",
+  "signing": "Android Debug test certificate, APK v2 verified",
+  "flutterEnginesAndAotCode": [
+    "armeabi-v7a",
+    "arm64-v8a",
+    "x86_64"
+  ],
+  "minSdk": 24,
+  "bytes": 70757549,
+  "sha256": "0d6e9b4a02f93113e95c2f22a02191808b3c36f968de74f755b907b0c77cef2d",
+  "deviceLaunchTested": false
+}
