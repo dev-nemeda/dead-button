@@ -1,0 +1,2176 @@
+{
+  "created_utc": "2026-11-11T08:03:27.692462+00:00",
+  "app": {
+    "package": "ch.nemeda.deadbutton",
+    "version_name": "1.1.0",
+    "version_code": 110,
+    "apk_filename": "DEAD-BUTTON-1.1.0-phone-test.apk",
+    "apk_sha256": "5030d01d190e21e17ddfb4178a86b85db2389ebb4039e637bd78256e5dff3b60",
+    "build_kind": "Existing profile phone-test APK; test signing, no new app build or production signing."
+  },
+  "device": {
+    "serial": "emulator-5556",
+    "api": 36,
+    "abi": "x86_64",
+    "image": "AOSP ATD API 36 revision 1",
+    "emulator_version": "37.2.13",
+    "native_width_px": 1080,
+    "native_height_px": 1920,
+    "density_dpi": 320,
+    "hardware_acceleration": false,
+    "gpu": "SwiftShader",
+    "capture_kind": "Real running Android emulator app, adb native framebuffer capture",
+    "physical_device_acceptance": false,
+    "fps_acceptance": false
+  },
+  "processing": {
+    "source": "adb exec-out screencap -p",
+    "store_conversion": "ImageMagick alpha off and PNG24 RGB encoding only",
+    "raw_and_store_rgb_pixels_verified_identical": true,
+    "cropping": false,
+    "stretching": false,
+    "upscaling": false,
+    "compositing": false,
+    "generated_gameplay": false
+  },
+  "staging": {
+    "settings": "Dark theme, calm tempo, tapOnly, reduceMotion true, audio and haptics off.",
+    "story_progress": "Explicit staged local fixture; not earned gameplay.",
+    "simulation": "Unchanged production PulseSimulation and original authored campaign solution commands. Snapshots exported and restored through production validation.",
+    "generated_modes": "Opened through the actual APK UI. No fabricated game scene or translated UI.",
+    "capture_scripts_and_logs": "/workspace/scratch/dead-button-tools/store-capture-2026-11-11"
+  },
+  "source_evidence": {
+    "campaign_sha256": "8fca1559f913e1fa28d4b9f0bf80139f5b73a107568353a5b2e26c6493d51e8b",
+    "production_simulation_sha256": "c436fb4ec115e4b57f5e10384ec2f332db183fab5c7aa4f44cf85d4c50f431d3",
+    "device_facts": "Physical size: 1080x1920\nPhysical density: 320\n36\nx86_64\nAndroid/sdk_slim_x86_64/emu64x:16/BE2A.250530.027/13847098:userdebug/test-keys\n4096\n",
+    "interaction_events": "/workspace/scratch/dead-button-tools/store-capture-2026-11-11/interaction-events.jsonl",
+    "runtime_note": "Software ATD produced background com.android.phone and com.android.bluetooth framework ANRs. This task captures actual app visuals and does not establish native acceptance or performance."
+  },
+  "screenshots": [
+    {
+      "name": "01-home",
+      "fixture": "home",
+      "capture_started_utc": "2026-11-11T07:56:05.828044+00:00",
+      "capture_completed_utc": "2026-11-11T07:56:23.862419+00:00",
+      "method": "adb -s emulator-5556 exec-out screencap -p",
+      "raw_path": "/workspace/scratch/dead-button-tools/store-capture-2026-11-11/raw/01-home.png",
+      "store_path": "phone/01-home.png",
+      "width": 1080,
+      "height": 1920,
+      "format": "PNG24 RGB, no alpha",
+      "rgb_pixels_identical_to_raw": true,
+      "pixel_rgb_sha256": "f641e2d762507f2561b7f07d70fa274b8eef3a2f5cbb44074759fd5a4ef7774a",
+      "raw_sha256": "7fa91297e54c90eaded22ba30bf3321eee78a5d0210612b04086b2081e2477f2",
+      "store_sha256": "5303f054420e5b3b62603d69173434912ed4810270fd325c63b70be14f904a08",
+      "note": "Actual home screen; dark calm settings staged, no completed Story levels.",
+      "visually_inspected": true,
+      "inspection_utc": "2026-11-11T07:56:37.249084+00:00",
+      "inspection_note": "Fully rendered German home, intact preview and OFFLINE. IMMER. footer; no startup, blank, error, or overlay.",
+      "description_de": "Startseite",
+      "fixture_provenance": {
+        "name": "home",
+        "provenance": "Explicit store capture fixture; progress is staged, not earned gameplay.",
+        "simulationMethod": "No active simulation; real app ready UI.",
+        "campaignPath": "assets/levels/campaign.json",
+        "levelId": "first_contact",
+        "levelTitle": "Erstkontakt",
+        "snapshot": {
+          "schemaVersion": 2,
+          "settings": {
+            "theme": "dark",
+            "music": false,
+            "soundEffects": false,
+            "haptics": false,
+            "reduceMotion": true,
+            "inputMode": "tapOnly",
+            "tempo": "calm"
+          },
+          "completed": [],
+          "unlocked": [
+            "first_contact"
+          ],
+          "currentLevelId": "first_contact",
+          "activeRun": null
+        }
+      }
+    },
+    {
+      "name": "02-story",
+      "fixture": "home",
+      "capture_started_utc": "2026-11-11T07:56:32.105242+00:00",
+      "capture_completed_utc": "2026-11-11T07:56:49.665778+00:00",
+      "method": "adb -s emulator-5556 exec-out screencap -p",
+      "raw_path": "/workspace/scratch/dead-button-tools/store-capture-2026-11-11/raw/02-story.png",
+      "store_path": "phone/02-story.png",
+      "width": 1080,
+      "height": 1920,
+      "format": "PNG24 RGB, no alpha",
+      "rgb_pixels_identical_to_raw": true,
+      "pixel_rgb_sha256": "0ad3178d08aee95a6760ec2631f7f33dc24d0ef9fb90f87f168a79596e844151",
+      "raw_sha256": "5cbb6c02816bb24408f3616aefc163c605384425edb3c7a1455f53f1959f16e0",
+      "store_sha256": "428f020b4bd1f7a0217a1f9e9ce731020465a1d2d8aed65980fba0fd20c3e597",
+      "note": "Story selection opened by actual LEVELS button; no earned or staged completed levels in this frame.",
+      "visually_inspected": true,
+      "inspection_utc": "2026-11-11T07:56:59.889699+00:00",
+      "inspection_note": "Fully rendered Story selection with current UTC Daily card, 0 of 20 progress, FREEZE chapter and actual level rows; natural scrollable viewport.",
+      "description_de": "Story-Auswahl",
+      "fixture_provenance": {
+        "name": "home",
+        "provenance": "Explicit store capture fixture; progress is staged, not earned gameplay.",
+        "simulationMethod": "No active simulation; real app ready UI.",
+        "campaignPath": "assets/levels/campaign.json",
+        "levelId": "first_contact",
+        "levelTitle": "Erstkontakt",
+        "snapshot": {
+          "schemaVersion": 2,
+          "settings": {
+            "theme": "dark",
+            "music": false,
+            "soundEffects": false,
+            "haptics": false,
+            "reduceMotion": true,
+            "inputMode": "tapOnly",
+            "tempo": "calm"
+          },
+          "completed": [],
+          "unlocked": [
+            "first_contact"
+          ],
+          "currentLevelId": "first_contact",
+          "activeRun": null
+        }
+      }
+    },
+    {
+      "name": "03-freeze",
+      "fixture": "freeze",
+      "capture_started_utc": "2026-11-11T07:59:10.328882+00:00",
+      "capture_completed_utc": "2026-11-11T07:59:29.160397+00:00",
+      "method": "adb -s emulator-5556 exec-out screencap -p",
+      "raw_path": "/workspace/scratch/dead-button-tools/store-capture-2026-11-11/raw/03-freeze.png",
+      "store_path": "phone/03-freeze.png",
+      "width": 1080,
+      "height": 1920,
+      "format": "PNG24 RGB, no alpha",
+      "rgb_pixels_identical_to_raw": true,
+      "pixel_rgb_sha256": "13f5c098f6035341b37644d1daccaa220e91e4158e2990023d00ebe41b579a11",
+      "raw_sha256": "fc9e6f0ab1e2c1b874871d1e34507327648981103cc87061aad09616ad964f7c",
+      "store_sha256": "b51eff941c1b7c6f798e7f383d3211f783664d907fd824ef185c4c4a4b4d6e51",
+      "note": "Authored FREEZE room04 Zwei Fenster. Reachable production simulation snapshot at tick40, with accepted PAUSE on A at tick30; staged campaign progress, restored as paused by normal app behavior.",
+      "visually_inspected": true,
+      "inspection_utc": "2026-11-11T07:59:57.145603+00:00",
+      "inspection_note": "Fully rendered authored room04 Zwei Fenster, actual restored PAUSE effect on A, purple 2.8-second timer, B and PULSE visible; normal paused restore UI.",
+      "description_de": "FREEZE · Zwei Fenster",
+      "fixture_provenance": {
+        "name": "freeze",
+        "provenance": "Explicit store capture fixture; progress is staged, not earned gameplay.",
+        "simulationMethod": "Production PulseSimulation with original authored solution commands through requested tick; exportSnapshot and restoreSnapshot roundtrip verified.",
+        "campaignPath": "assets/levels/campaign.json",
+        "levelId": "level_04",
+        "levelTitle": "Zwei Fenster",
+        "simulationTick": 40,
+        "simulationStatus": "running",
+        "actionLog": [
+          {
+            "tick": 30,
+            "tool": "pause",
+            "targetId": "b1",
+            "rewindTicks": 120,
+            "accepted": true,
+            "reason": null
+          }
+        ],
+        "snapshot": {
+          "schemaVersion": 2,
+          "settings": {
+            "theme": "dark",
+            "music": false,
+            "soundEffects": false,
+            "haptics": false,
+            "reduceMotion": true,
+            "inputMode": "tapOnly",
+            "tempo": "calm"
+          },
+          "completed": [
+            "first_contact",
+            "level_02",
+            "level_03"
+          ],
+          "unlocked": [
+            "first_contact",
+            "level_02",
+            "level_03",
+            "level_04"
+          ],
+          "currentLevelId": "level_04",
+          "activeRun": {
+            "schemaVersion": 1,
+            "levelId": "level_04",
+            "signature": 30052310,
+            "status": "running",
+            "tick": 40,
+            "distance": 160,
+            "pulse": [
+              240,
+              860
+            ],
+            "objects": {
+              "b1": {
+                "motionTick": 29,
+                "pauseTicks": 169,
+                "activated": true,
+                "lastTool": "pause",
+                "lastToolTick": 30
+              },
+              "b2": {
+                "motionTick": 40,
+                "pauseTicks": 0,
+                "activated": true,
+                "lastTool": null,
+                "lastToolTick": -1
+              }
+            },
+            "remainingUses": {
+              "pause": 1,
+              "rewind": 0,
+              "reset": 0
+            },
+            "history": {
+              "b1": [
+                {
+                  "tick": 0,
+                  "motionTick": 0,
+                  "activated": true
+                },
+                {
+                  "tick": 1,
+                  "motionTick": 1,
+                  "activated": true
+                },
+                {
+                  "tick": 2,
+                  "motionTick": 2,
+                  "activated": true
+                },
+                {
+                  "tick": 3,
+                  "motionTick": 3,
+                  "activated": true
+                },
+                {
+                  "tick": 4,
+                  "motionTick": 4,
+                  "activated": true
+                },
+                {
+                  "tick": 5,
+                  "motionTick": 5,
+                  "activated": true
+                },
+                {
+                  "tick": 6,
+                  "motionTick": 6,
+                  "activated": true
+                },
+                {
+                  "tick": 7,
+                  "motionTick": 7,
+                  "activated": true
+                },
+                {
+                  "tick": 8,
+                  "motionTick": 8,
+                  "activated": true
+                },
+                {
+                  "tick": 9,
+                  "motionTick": 9,
+                  "activated": true
+                },
+                {
+                  "tick": 10,
+                  "motionTick": 10,
+                  "activated": true
+                },
+                {
+                  "tick": 11,
+                  "motionTick": 11,
+                  "activated": true
+                },
+                {
+                  "tick": 12,
+                  "motionTick": 12,
+                  "activated": true
+                },
+                {
+                  "tick": 13,
+                  "motionTick": 13,
+                  "activated": true
+                },
+                {
+                  "tick": 14,
+                  "motionTick": 14,
+                  "activated": true
+                },
+                {
+                  "tick": 15,
+                  "motionTick": 15,
+                  "activated": true
+                },
+                {
+                  "tick": 16,
+                  "motionTick": 16,
+                  "activated": true
+                },
+                {
+                  "tick": 17,
+                  "motionTick": 17,
+                  "activated": true
+                },
+                {
+                  "tick": 18,
+                  "motionTick": 18,
+                  "activated": true
+                },
+                {
+                  "tick": 19,
+                  "motionTick": 19,
+                  "activated": true
+                },
+                {
+                  "tick": 20,
+                  "motionTick": 20,
+                  "activated": true
+                },
+                {
+                  "tick": 21,
+                  "motionTick": 21,
+                  "activated": true
+                },
+                {
+                  "tick": 22,
+                  "motionTick": 22,
+                  "activated": true
+                },
+                {
+                  "tick": 23,
+                  "motionTick": 23,
+                  "activated": true
+                },
+                {
+                  "tick": 24,
+                  "motionTick": 24,
+                  "activated": true
+                },
+                {
+                  "tick": 25,
+                  "motionTick": 25,
+                  "activated": true
+                },
+                {
+                  "tick": 26,
+                  "motionTick": 26,
+                  "activated": true
+                },
+                {
+                  "tick": 27,
+                  "motionTick": 27,
+                  "activated": true
+                },
+                {
+                  "tick": 28,
+                  "motionTick": 28,
+                  "activated": true
+                },
+                {
+                  "tick": 29,
+                  "motionTick": 29,
+                  "activated": true
+                },
+                {
+                  "tick": 30,
+                  "motionTick": 29,
+                  "activated": true
+                },
+                {
+                  "tick": 31,
+                  "motionTick": 29,
+                  "activated": true
+                },
+                {
+                  "tick": 32,
+                  "motionTick": 29,
+                  "activated": true
+                },
+                {
+                  "tick": 33,
+                  "motionTick": 29,
+                  "activated": true
+                },
+                {
+                  "tick": 34,
+                  "motionTick": 29,
+                  "activated": true
+                },
+                {
+                  "tick": 35,
+                  "motionTick": 29,
+                  "activated": true
+                },
+                {
+                  "tick": 36,
+                  "motionTick": 29,
+                  "activated": true
+                },
+                {
+                  "tick": 37,
+                  "motionTick": 29,
+                  "activated": true
+                },
+                {
+                  "tick": 38,
+                  "motionTick": 29,
+                  "activated": true
+                },
+                {
+                  "tick": 39,
+                  "motionTick": 29,
+                  "activated": true
+                },
+                {
+                  "tick": 40,
+                  "motionTick": 29,
+                  "activated": true
+                }
+              ],
+              "b2": [
+                {
+                  "tick": 0,
+                  "motionTick": 0,
+                  "activated": true
+                },
+                {
+                  "tick": 1,
+                  "motionTick": 1,
+                  "activated": true
+                },
+                {
+                  "tick": 2,
+                  "motionTick": 2,
+                  "activated": true
+                },
+                {
+                  "tick": 3,
+                  "motionTick": 3,
+                  "activated": true
+                },
+                {
+                  "tick": 4,
+                  "motionTick": 4,
+                  "activated": true
+                },
+                {
+                  "tick": 5,
+                  "motionTick": 5,
+                  "activated": true
+                },
+                {
+                  "tick": 6,
+                  "motionTick": 6,
+                  "activated": true
+                },
+                {
+                  "tick": 7,
+                  "motionTick": 7,
+                  "activated": true
+                },
+                {
+                  "tick": 8,
+                  "motionTick": 8,
+                  "activated": true
+                },
+                {
+                  "tick": 9,
+                  "motionTick": 9,
+                  "activated": true
+                },
+                {
+                  "tick": 10,
+                  "motionTick": 10,
+                  "activated": true
+                },
+                {
+                  "tick": 11,
+                  "motionTick": 11,
+                  "activated": true
+                },
+                {
+                  "tick": 12,
+                  "motionTick": 12,
+                  "activated": true
+                },
+                {
+                  "tick": 13,
+                  "motionTick": 13,
+                  "activated": true
+                },
+                {
+                  "tick": 14,
+                  "motionTick": 14,
+                  "activated": true
+                },
+                {
+                  "tick": 15,
+                  "motionTick": 15,
+                  "activated": true
+                },
+                {
+                  "tick": 16,
+                  "motionTick": 16,
+                  "activated": true
+                },
+                {
+                  "tick": 17,
+                  "motionTick": 17,
+                  "activated": true
+                },
+                {
+                  "tick": 18,
+                  "motionTick": 18,
+                  "activated": true
+                },
+                {
+                  "tick": 19,
+                  "motionTick": 19,
+                  "activated": true
+                },
+                {
+                  "tick": 20,
+                  "motionTick": 20,
+                  "activated": true
+                },
+                {
+                  "tick": 21,
+                  "motionTick": 21,
+                  "activated": true
+                },
+                {
+                  "tick": 22,
+                  "motionTick": 22,
+                  "activated": true
+                },
+                {
+                  "tick": 23,
+                  "motionTick": 23,
+                  "activated": true
+                },
+                {
+                  "tick": 24,
+                  "motionTick": 24,
+                  "activated": true
+                },
+                {
+                  "tick": 25,
+                  "motionTick": 25,
+                  "activated": true
+                },
+                {
+                  "tick": 26,
+                  "motionTick": 26,
+                  "activated": true
+                },
+                {
+                  "tick": 27,
+                  "motionTick": 27,
+                  "activated": true
+                },
+                {
+                  "tick": 28,
+                  "motionTick": 28,
+                  "activated": true
+                },
+                {
+                  "tick": 29,
+                  "motionTick": 29,
+                  "activated": true
+                },
+                {
+                  "tick": 30,
+                  "motionTick": 30,
+                  "activated": true
+                },
+                {
+                  "tick": 31,
+                  "motionTick": 31,
+                  "activated": true
+                },
+                {
+                  "tick": 32,
+                  "motionTick": 32,
+                  "activated": true
+                },
+                {
+                  "tick": 33,
+                  "motionTick": 33,
+                  "activated": true
+                },
+                {
+                  "tick": 34,
+                  "motionTick": 34,
+                  "activated": true
+                },
+                {
+                  "tick": 35,
+                  "motionTick": 35,
+                  "activated": true
+                },
+                {
+                  "tick": 36,
+                  "motionTick": 36,
+                  "activated": true
+                },
+                {
+                  "tick": 37,
+                  "motionTick": 37,
+                  "activated": true
+                },
+                {
+                  "tick": 38,
+                  "motionTick": 38,
+                  "activated": true
+                },
+                {
+                  "tick": 39,
+                  "motionTick": 39,
+                  "activated": true
+                },
+                {
+                  "tick": 40,
+                  "motionTick": 40,
+                  "activated": true
+                }
+              ]
+            },
+            "commands": [],
+            "actionLog": [
+              {
+                "tick": 30,
+                "tool": "pause",
+                "targetId": "b1",
+                "rewindTicks": 120,
+                "accepted": true,
+                "reason": null
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "04-rewind",
+      "fixture": "rewind",
+      "capture_started_utc": "2026-11-11T08:00:46.613062+00:00",
+      "capture_completed_utc": "2026-11-11T08:01:05.317854+00:00",
+      "method": "adb -s emulator-5556 exec-out screencap -p",
+      "raw_path": "/workspace/scratch/dead-button-tools/store-capture-2026-11-11/raw/04-rewind.png",
+      "store_path": "phone/04-rewind.png",
+      "width": 1080,
+      "height": 1920,
+      "format": "PNG24 RGB, no alpha",
+      "rgb_pixels_identical_to_raw": true,
+      "pixel_rgb_sha256": "13fbcde0b47dc5129745166c4e6f6936992ddc12eb1292561411d177f3960ae3",
+      "raw_sha256": "05de4d95c0d766e64ded37f5419df62d91957284040d930b974a97e8b83433a6",
+      "store_sha256": "f8fc21b28241ce57e2ebe359e411ef9d5c8d3180bd9130dc7e2d8efb26bddf99",
+      "note": "Authored REWIND room08 Geteilte Vergangenheit. Reachable production snapshot at tick140 after accepted REWIND A at tick135 with full object history; normal paused restore state, campaign progression explicitly staged.",
+      "visually_inspected": true,
+      "inspection_utc": "2026-11-11T08:01:37.332509+00:00",
+      "inspection_note": "Fully rendered authored room08 Geteilte Vergangenheit. A is purple after a real REWIND while B and PULSE retain their independent states. Normal restored paused UI, intact controls.",
+      "description_de": "REWIND · Geteilte Vergangenheit",
+      "fixture_provenance": {
+        "name": "rewind",
+        "provenance": "Explicit store capture fixture; progress is staged, not earned gameplay.",
+        "simulationMethod": "Production PulseSimulation with original authored solution commands through requested tick; exportSnapshot and restoreSnapshot roundtrip verified.",
+        "campaignPath": "assets/levels/campaign.json",
+        "levelId": "level_08",
+        "levelTitle": "Geteilte Vergangenheit",
+        "simulationTick": 140,
+        "simulationStatus": "running",
+        "actionLog": [
+          {
+            "tick": 135,
+            "tool": "rewind",
+            "targetId": "b1",
+            "rewindTicks": 120,
+            "accepted": true,
+            "reason": null
+          }
+        ],
+        "snapshot": {
+          "schemaVersion": 2,
+          "settings": {
+            "theme": "dark",
+            "music": false,
+            "soundEffects": false,
+            "haptics": false,
+            "reduceMotion": true,
+            "inputMode": "tapOnly",
+            "tempo": "calm"
+          },
+          "completed": [
+            "first_contact",
+            "level_02",
+            "level_03",
+            "level_04",
+            "level_05",
+            "level_06",
+            "level_07"
+          ],
+          "unlocked": [
+            "first_contact",
+            "level_02",
+            "level_03",
+            "level_04",
+            "level_05",
+            "level_06",
+            "level_07",
+            "level_08"
+          ],
+          "currentLevelId": "level_08",
+          "activeRun": {
+            "schemaVersion": 1,
+            "levelId": "level_08",
+            "signature": 362565465,
+            "status": "running",
+            "tick": 140,
+            "distance": 560,
+            "pulse": [
+              420,
+              680
+            ],
+            "objects": {
+              "b1": {
+                "motionTick": 19,
+                "pauseTicks": 0,
+                "activated": true,
+                "lastTool": "rewind",
+                "lastToolTick": 135
+              },
+              "b2": {
+                "motionTick": 140,
+                "pauseTicks": 0,
+                "activated": true,
+                "lastTool": null,
+                "lastToolTick": -1
+              }
+            },
+            "remainingUses": {
+              "pause": 0,
+              "rewind": 1,
+              "reset": 0
+            },
+            "history": {
+              "b1": [
+                {
+                  "tick": 20,
+                  "motionTick": 20,
+                  "activated": true
+                },
+                {
+                  "tick": 21,
+                  "motionTick": 21,
+                  "activated": true
+                },
+                {
+                  "tick": 22,
+                  "motionTick": 22,
+                  "activated": true
+                },
+                {
+                  "tick": 23,
+                  "motionTick": 23,
+                  "activated": true
+                },
+                {
+                  "tick": 24,
+                  "motionTick": 24,
+                  "activated": true
+                },
+                {
+                  "tick": 25,
+                  "motionTick": 25,
+                  "activated": true
+                },
+                {
+                  "tick": 26,
+                  "motionTick": 26,
+                  "activated": true
+                },
+                {
+                  "tick": 27,
+                  "motionTick": 27,
+                  "activated": true
+                },
+                {
+                  "tick": 28,
+                  "motionTick": 28,
+                  "activated": true
+                },
+                {
+                  "tick": 29,
+                  "motionTick": 29,
+                  "activated": true
+                },
+                {
+                  "tick": 30,
+                  "motionTick": 30,
+                  "activated": true
+                },
+                {
+                  "tick": 31,
+                  "motionTick": 31,
+                  "activated": true
+                },
+                {
+                  "tick": 32,
+                  "motionTick": 32,
+                  "activated": true
+                },
+                {
+                  "tick": 33,
+                  "motionTick": 33,
+                  "activated": true
+                },
+                {
+                  "tick": 34,
+                  "motionTick": 34,
+                  "activated": true
+                },
+                {
+                  "tick": 35,
+                  "motionTick": 35,
+                  "activated": true
+                },
+                {
+                  "tick": 36,
+                  "motionTick": 36,
+                  "activated": true
+                },
+                {
+                  "tick": 37,
+                  "motionTick": 37,
+                  "activated": true
+                },
+                {
+                  "tick": 38,
+                  "motionTick": 38,
+                  "activated": true
+                },
+                {
+                  "tick": 39,
+                  "motionTick": 39,
+                  "activated": true
+                },
+                {
+                  "tick": 40,
+                  "motionTick": 40,
+                  "activated": true
+                },
+                {
+                  "tick": 41,
+                  "motionTick": 41,
+                  "activated": true
+                },
+                {
+                  "tick": 42,
+                  "motionTick": 42,
+                  "activated": true
+                },
+                {
+                  "tick": 43,
+                  "motionTick": 43,
+                  "activated": true
+                },
+                {
+                  "tick": 44,
+                  "motionTick": 44,
+                  "activated": true
+                },
+                {
+                  "tick": 45,
+                  "motionTick": 45,
+                  "activated": true
+                },
+                {
+                  "tick": 46,
+                  "motionTick": 46,
+                  "activated": true
+                },
+                {
+                  "tick": 47,
+                  "motionTick": 47,
+                  "activated": true
+                },
+                {
+                  "tick": 48,
+                  "motionTick": 48,
+                  "activated": true
+                },
+                {
+                  "tick": 49,
+                  "motionTick": 49,
+                  "activated": true
+                },
+                {
+                  "tick": 50,
+                  "motionTick": 50,
+                  "activated": true
+                },
+                {
+                  "tick": 51,
+                  "motionTick": 51,
+                  "activated": true
+                },
+                {
+                  "tick": 52,
+                  "motionTick": 52,
+                  "activated": true
+                },
+                {
+                  "tick": 53,
+                  "motionTick": 53,
+                  "activated": true
+                },
+                {
+                  "tick": 54,
+                  "motionTick": 54,
+                  "activated": true
+                },
+                {
+                  "tick": 55,
+                  "motionTick": 55,
+                  "activated": true
+                },
+                {
+                  "tick": 56,
+                  "motionTick": 56,
+                  "activated": true
+                },
+                {
+                  "tick": 57,
+                  "motionTick": 57,
+                  "activated": true
+                },
+                {
+                  "tick": 58,
+                  "motionTick": 58,
+                  "activated": true
+                },
+                {
+                  "tick": 59,
+                  "motionTick": 59,
+                  "activated": true
+                },
+                {
+                  "tick": 60,
+                  "motionTick": 60,
+                  "activated": true
+                },
+                {
+                  "tick": 61,
+                  "motionTick": 61,
+                  "activated": true
+                },
+                {
+                  "tick": 62,
+                  "motionTick": 62,
+                  "activated": true
+                },
+                {
+                  "tick": 63,
+                  "motionTick": 63,
+                  "activated": true
+                },
+                {
+                  "tick": 64,
+                  "motionTick": 64,
+                  "activated": true
+                },
+                {
+                  "tick": 65,
+                  "motionTick": 65,
+                  "activated": true
+                },
+                {
+                  "tick": 66,
+                  "motionTick": 66,
+                  "activated": true
+                },
+                {
+                  "tick": 67,
+                  "motionTick": 67,
+                  "activated": true
+                },
+                {
+                  "tick": 68,
+                  "motionTick": 68,
+                  "activated": true
+                },
+                {
+                  "tick": 69,
+                  "motionTick": 69,
+                  "activated": true
+                },
+                {
+                  "tick": 70,
+                  "motionTick": 70,
+                  "activated": true
+                },
+                {
+                  "tick": 71,
+                  "motionTick": 71,
+                  "activated": true
+                },
+                {
+                  "tick": 72,
+                  "motionTick": 72,
+                  "activated": true
+                },
+                {
+                  "tick": 73,
+                  "motionTick": 73,
+                  "activated": true
+                },
+                {
+                  "tick": 74,
+                  "motionTick": 74,
+                  "activated": true
+                },
+                {
+                  "tick": 75,
+                  "motionTick": 75,
+                  "activated": true
+                },
+                {
+                  "tick": 76,
+                  "motionTick": 76,
+                  "activated": true
+                },
+                {
+                  "tick": 77,
+                  "motionTick": 77,
+                  "activated": true
+                },
+                {
+                  "tick": 78,
+                  "motionTick": 78,
+                  "activated": true
+                },
+                {
+                  "tick": 79,
+                  "motionTick": 79,
+                  "activated": true
+                },
+                {
+                  "tick": 80,
+                  "motionTick": 80,
+                  "activated": true
+                },
+                {
+                  "tick": 81,
+                  "motionTick": 81,
+                  "activated": true
+                },
+                {
+                  "tick": 82,
+                  "motionTick": 82,
+                  "activated": true
+                },
+                {
+                  "tick": 83,
+                  "motionTick": 83,
+                  "activated": true
+                },
+                {
+                  "tick": 84,
+                  "motionTick": 84,
+                  "activated": true
+                },
+                {
+                  "tick": 85,
+                  "motionTick": 85,
+                  "activated": true
+                },
+                {
+                  "tick": 86,
+                  "motionTick": 86,
+                  "activated": true
+                },
+                {
+                  "tick": 87,
+                  "motionTick": 87,
+                  "activated": true
+                },
+                {
+                  "tick": 88,
+                  "motionTick": 88,
+                  "activated": true
+                },
+                {
+                  "tick": 89,
+                  "motionTick": 89,
+                  "activated": true
+                },
+                {
+                  "tick": 90,
+                  "motionTick": 90,
+                  "activated": true
+                },
+                {
+                  "tick": 91,
+                  "motionTick": 91,
+                  "activated": true
+                },
+                {
+                  "tick": 92,
+                  "motionTick": 92,
+                  "activated": true
+                },
+                {
+                  "tick": 93,
+                  "motionTick": 93,
+                  "activated": true
+                },
+                {
+                  "tick": 94,
+                  "motionTick": 94,
+                  "activated": true
+                },
+                {
+                  "tick": 95,
+                  "motionTick": 95,
+                  "activated": true
+                },
+                {
+                  "tick": 96,
+                  "motionTick": 96,
+                  "activated": true
+                },
+                {
+                  "tick": 97,
+                  "motionTick": 97,
+                  "activated": true
+                },
+                {
+                  "tick": 98,
+                  "motionTick": 98,
+                  "activated": true
+                },
+                {
+                  "tick": 99,
+                  "motionTick": 99,
+                  "activated": true
+                },
+                {
+                  "tick": 100,
+                  "motionTick": 100,
+                  "activated": true
+                },
+                {
+                  "tick": 101,
+                  "motionTick": 101,
+                  "activated": true
+                },
+                {
+                  "tick": 102,
+                  "motionTick": 102,
+                  "activated": true
+                },
+                {
+                  "tick": 103,
+                  "motionTick": 103,
+                  "activated": true
+                },
+                {
+                  "tick": 104,
+                  "motionTick": 104,
+                  "activated": true
+                },
+                {
+                  "tick": 105,
+                  "motionTick": 105,
+                  "activated": true
+                },
+                {
+                  "tick": 106,
+                  "motionTick": 106,
+                  "activated": true
+                },
+                {
+                  "tick": 107,
+                  "motionTick": 107,
+                  "activated": true
+                },
+                {
+                  "tick": 108,
+                  "motionTick": 108,
+                  "activated": true
+                },
+                {
+                  "tick": 109,
+                  "motionTick": 109,
+                  "activated": true
+                },
+                {
+                  "tick": 110,
+                  "motionTick": 110,
+                  "activated": true
+                },
+                {
+                  "tick": 111,
+                  "motionTick": 111,
+                  "activated": true
+                },
+                {
+                  "tick": 112,
+                  "motionTick": 112,
+                  "activated": true
+                },
+                {
+                  "tick": 113,
+                  "motionTick": 113,
+                  "activated": true
+                },
+                {
+                  "tick": 114,
+                  "motionTick": 114,
+                  "activated": true
+                },
+                {
+                  "tick": 115,
+                  "motionTick": 115,
+                  "activated": true
+                },
+                {
+                  "tick": 116,
+                  "motionTick": 116,
+                  "activated": true
+                },
+                {
+                  "tick": 117,
+                  "motionTick": 117,
+                  "activated": true
+                },
+                {
+                  "tick": 118,
+                  "motionTick": 118,
+                  "activated": true
+                },
+                {
+                  "tick": 119,
+                  "motionTick": 119,
+                  "activated": true
+                },
+                {
+                  "tick": 120,
+                  "motionTick": 120,
+                  "activated": true
+                },
+                {
+                  "tick": 121,
+                  "motionTick": 121,
+                  "activated": true
+                },
+                {
+                  "tick": 122,
+                  "motionTick": 122,
+                  "activated": true
+                },
+                {
+                  "tick": 123,
+                  "motionTick": 123,
+                  "activated": true
+                },
+                {
+                  "tick": 124,
+                  "motionTick": 124,
+                  "activated": true
+                },
+                {
+                  "tick": 125,
+                  "motionTick": 125,
+                  "activated": true
+                },
+                {
+                  "tick": 126,
+                  "motionTick": 126,
+                  "activated": true
+                },
+                {
+                  "tick": 127,
+                  "motionTick": 127,
+                  "activated": true
+                },
+                {
+                  "tick": 128,
+                  "motionTick": 128,
+                  "activated": true
+                },
+                {
+                  "tick": 129,
+                  "motionTick": 129,
+                  "activated": true
+                },
+                {
+                  "tick": 130,
+                  "motionTick": 130,
+                  "activated": true
+                },
+                {
+                  "tick": 131,
+                  "motionTick": 131,
+                  "activated": true
+                },
+                {
+                  "tick": 132,
+                  "motionTick": 132,
+                  "activated": true
+                },
+                {
+                  "tick": 133,
+                  "motionTick": 133,
+                  "activated": true
+                },
+                {
+                  "tick": 134,
+                  "motionTick": 134,
+                  "activated": true
+                },
+                {
+                  "tick": 135,
+                  "motionTick": 14,
+                  "activated": true
+                },
+                {
+                  "tick": 136,
+                  "motionTick": 15,
+                  "activated": true
+                },
+                {
+                  "tick": 137,
+                  "motionTick": 16,
+                  "activated": true
+                },
+                {
+                  "tick": 138,
+                  "motionTick": 17,
+                  "activated": true
+                },
+                {
+                  "tick": 139,
+                  "motionTick": 18,
+                  "activated": true
+                },
+                {
+                  "tick": 140,
+                  "motionTick": 19,
+                  "activated": true
+                }
+              ],
+              "b2": [
+                {
+                  "tick": 20,
+                  "motionTick": 20,
+                  "activated": true
+                },
+                {
+                  "tick": 21,
+                  "motionTick": 21,
+                  "activated": true
+                },
+                {
+                  "tick": 22,
+                  "motionTick": 22,
+                  "activated": true
+                },
+                {
+                  "tick": 23,
+                  "motionTick": 23,
+                  "activated": true
+                },
+                {
+                  "tick": 24,
+                  "motionTick": 24,
+                  "activated": true
+                },
+                {
+                  "tick": 25,
+                  "motionTick": 25,
+                  "activated": true
+                },
+                {
+                  "tick": 26,
+                  "motionTick": 26,
+                  "activated": true
+                },
+                {
+                  "tick": 27,
+                  "motionTick": 27,
+                  "activated": true
+                },
+                {
+                  "tick": 28,
+                  "motionTick": 28,
+                  "activated": true
+                },
+                {
+                  "tick": 29,
+                  "motionTick": 29,
+                  "activated": true
+                },
+                {
+                  "tick": 30,
+                  "motionTick": 30,
+                  "activated": true
+                },
+                {
+                  "tick": 31,
+                  "motionTick": 31,
+                  "activated": true
+                },
+                {
+                  "tick": 32,
+                  "motionTick": 32,
+                  "activated": true
+                },
+                {
+                  "tick": 33,
+                  "motionTick": 33,
+                  "activated": true
+                },
+                {
+                  "tick": 34,
+                  "motionTick": 34,
+                  "activated": true
+                },
+                {
+                  "tick": 35,
+                  "motionTick": 35,
+                  "activated": true
+                },
+                {
+                  "tick": 36,
+                  "motionTick": 36,
+                  "activated": true
+                },
+                {
+                  "tick": 37,
+                  "motionTick": 37,
+                  "activated": true
+                },
+                {
+                  "tick": 38,
+                  "motionTick": 38,
+                  "activated": true
+                },
+                {
+                  "tick": 39,
+                  "motionTick": 39,
+                  "activated": true
+                },
+                {
+                  "tick": 40,
+                  "motionTick": 40,
+                  "activated": true
+                },
+                {
+                  "tick": 41,
+                  "motionTick": 41,
+                  "activated": true
+                },
+                {
+                  "tick": 42,
+                  "motionTick": 42,
+                  "activated": true
+                },
+                {
+                  "tick": 43,
+                  "motionTick": 43,
+                  "activated": true
+                },
+                {
+                  "tick": 44,
+                  "motionTick": 44,
+                  "activated": true
+                },
+                {
+                  "tick": 45,
+                  "motionTick": 45,
+                  "activated": true
+                },
+                {
+                  "tick": 46,
+                  "motionTick": 46,
+                  "activated": true
+                },
+                {
+                  "tick": 47,
+                  "motionTick": 47,
+                  "activated": true
+                },
+                {
+                  "tick": 48,
+                  "motionTick": 48,
+                  "activated": true
+                },
+                {
+                  "tick": 49,
+                  "motionTick": 49,
+                  "activated": true
+                },
+                {
+                  "tick": 50,
+                  "motionTick": 50,
+                  "activated": true
+                },
+                {
+                  "tick": 51,
+                  "motionTick": 51,
+                  "activated": true
+                },
+                {
+                  "tick": 52,
+                  "motionTick": 52,
+                  "activated": true
+                },
+                {
+                  "tick": 53,
+                  "motionTick": 53,
+                  "activated": true
+                },
+                {
+                  "tick": 54,
+                  "motionTick": 54,
+                  "activated": true
+                },
+                {
+                  "tick": 55,
+                  "motionTick": 55,
+                  "activated": true
+                },
+                {
+                  "tick": 56,
+                  "motionTick": 56,
+                  "activated": true
+                },
+                {
+                  "tick": 57,
+                  "motionTick": 57,
+                  "activated": true
+                },
+                {
+                  "tick": 58,
+                  "motionTick": 58,
+                  "activated": true
+                },
+                {
+                  "tick": 59,
+                  "motionTick": 59,
+                  "activated": true
+                },
+                {
+                  "tick": 60,
+                  "motionTick": 60,
+                  "activated": true
+                },
+                {
+                  "tick": 61,
+                  "motionTick": 61,
+                  "activated": true
+                },
+                {
+                  "tick": 62,
+                  "motionTick": 62,
+                  "activated": true
+                },
+                {
+                  "tick": 63,
+                  "motionTick": 63,
+                  "activated": true
+                },
+                {
+                  "tick": 64,
+                  "motionTick": 64,
+                  "activated": true
+                },
+                {
+                  "tick": 65,
+                  "motionTick": 65,
+                  "activated": true
+                },
+                {
+                  "tick": 66,
+                  "motionTick": 66,
+                  "activated": true
+                },
+                {
+                  "tick": 67,
+                  "motionTick": 67,
+                  "activated": true
+                },
+                {
+                  "tick": 68,
+                  "motionTick": 68,
+                  "activated": true
+                },
+                {
+                  "tick": 69,
+                  "motionTick": 69,
+                  "activated": true
+                },
+                {
+                  "tick": 70,
+                  "motionTick": 70,
+                  "activated": true
+                },
+                {
+                  "tick": 71,
+                  "motionTick": 71,
+                  "activated": true
+                },
+                {
+                  "tick": 72,
+                  "motionTick": 72,
+                  "activated": true
+                },
+                {
+                  "tick": 73,
+                  "motionTick": 73,
+                  "activated": true
+                },
+                {
+                  "tick": 74,
+                  "motionTick": 74,
+                  "activated": true
+                },
+                {
+                  "tick": 75,
+                  "motionTick": 75,
+                  "activated": true
+                },
+                {
+                  "tick": 76,
+                  "motionTick": 76,
+                  "activated": true
+                },
+                {
+                  "tick": 77,
+                  "motionTick": 77,
+                  "activated": true
+                },
+                {
+                  "tick": 78,
+                  "motionTick": 78,
+                  "activated": true
+                },
+                {
+                  "tick": 79,
+                  "motionTick": 79,
+                  "activated": true
+                },
+                {
+                  "tick": 80,
+                  "motionTick": 80,
+                  "activated": true
+                },
+                {
+                  "tick": 81,
+                  "motionTick": 81,
+                  "activated": true
+                },
+                {
+                  "tick": 82,
+                  "motionTick": 82,
+                  "activated": true
+                },
+                {
+                  "tick": 83,
+                  "motionTick": 83,
+                  "activated": true
+                },
+                {
+                  "tick": 84,
+                  "motionTick": 84,
+                  "activated": true
+                },
+                {
+                  "tick": 85,
+                  "motionTick": 85,
+                  "activated": true
+                },
+                {
+                  "tick": 86,
+                  "motionTick": 86,
+                  "activated": true
+                },
+                {
+                  "tick": 87,
+                  "motionTick": 87,
+                  "activated": true
+                },
+                {
+                  "tick": 88,
+                  "motionTick": 88,
+                  "activated": true
+                },
+                {
+                  "tick": 89,
+                  "motionTick": 89,
+                  "activated": true
+                },
+                {
+                  "tick": 90,
+                  "motionTick": 90,
+                  "activated": true
+                },
+                {
+                  "tick": 91,
+                  "motionTick": 91,
+                  "activated": true
+                },
+                {
+                  "tick": 92,
+                  "motionTick": 92,
+                  "activated": true
+                },
+                {
+                  "tick": 93,
+                  "motionTick": 93,
+                  "activated": true
+                },
+                {
+                  "tick": 94,
+                  "motionTick": 94,
+                  "activated": true
+                },
+                {
+                  "tick": 95,
+                  "motionTick": 95,
+                  "activated": true
+                },
+                {
+                  "tick": 96,
+                  "motionTick": 96,
+                  "activated": true
+                },
+                {
+                  "tick": 97,
+                  "motionTick": 97,
+                  "activated": true
+                },
+                {
+                  "tick": 98,
+                  "motionTick": 98,
+                  "activated": true
+                },
+                {
+                  "tick": 99,
+                  "motionTick": 99,
+                  "activated": true
+                },
+                {
+                  "tick": 100,
+                  "motionTick": 100,
+                  "activated": true
+                },
+                {
+                  "tick": 101,
+                  "motionTick": 101,
+                  "activated": true
+                },
+                {
+                  "tick": 102,
+                  "motionTick": 102,
+                  "activated": true
+                },
+                {
+                  "tick": 103,
+                  "motionTick": 103,
+                  "activated": true
+                },
+                {
+                  "tick": 104,
+                  "motionTick": 104,
+                  "activated": true
+                },
+                {
+                  "tick": 105,
+                  "motionTick": 105,
+                  "activated": true
+                },
+                {
+                  "tick": 106,
+                  "motionTick": 106,
+                  "activated": true
+                },
+                {
+                  "tick": 107,
+                  "motionTick": 107,
+                  "activated": true
+                },
+                {
+                  "tick": 108,
+                  "motionTick": 108,
+                  "activated": true
+                },
+                {
+                  "tick": 109,
+                  "motionTick": 109,
+                  "activated": true
+                },
+                {
+                  "tick": 110,
+                  "motionTick": 110,
+                  "activated": true
+                },
+                {
+                  "tick": 111,
+                  "motionTick": 111,
+                  "activated": true
+                },
+                {
+                  "tick": 112,
+                  "motionTick": 112,
+                  "activated": true
+                },
+                {
+                  "tick": 113,
+                  "motionTick": 113,
+                  "activated": true
+                },
+                {
+                  "tick": 114,
+                  "motionTick": 114,
+                  "activated": true
+                },
+                {
+                  "tick": 115,
+                  "motionTick": 115,
+                  "activated": true
+                },
+                {
+                  "tick": 116,
+                  "motionTick": 116,
+                  "activated": true
+                },
+                {
+                  "tick": 117,
+                  "motionTick": 117,
+                  "activated": true
+                },
+                {
+                  "tick": 118,
+                  "motionTick": 118,
+                  "activated": true
+                },
+                {
+                  "tick": 119,
+                  "motionTick": 119,
+                  "activated": true
+                },
+                {
+                  "tick": 120,
+                  "motionTick": 120,
+                  "activated": true
+                },
+                {
+                  "tick": 121,
+                  "motionTick": 121,
+                  "activated": true
+                },
+                {
+                  "tick": 122,
+                  "motionTick": 122,
+                  "activated": true
+                },
+                {
+                  "tick": 123,
+                  "motionTick": 123,
+                  "activated": true
+                },
+                {
+                  "tick": 124,
+                  "motionTick": 124,
+                  "activated": true
+                },
+                {
+                  "tick": 125,
+                  "motionTick": 125,
+                  "activated": true
+                },
+                {
+                  "tick": 126,
+                  "motionTick": 126,
+                  "activated": true
+                },
+                {
+                  "tick": 127,
+                  "motionTick": 127,
+                  "activated": true
+                },
+                {
+                  "tick": 128,
+                  "motionTick": 128,
+                  "activated": true
+                },
+                {
+                  "tick": 129,
+                  "motionTick": 129,
+                  "activated": true
+                },
+                {
+                  "tick": 130,
+                  "motionTick": 130,
+                  "activated": true
+                },
+                {
+                  "tick": 131,
+                  "motionTick": 131,
+                  "activated": true
+                },
+                {
+                  "tick": 132,
+                  "motionTick": 132,
+                  "activated": true
+                },
+                {
+                  "tick": 133,
+                  "motionTick": 133,
+                  "activated": true
+                },
+                {
+                  "tick": 134,
+                  "motionTick": 134,
+                  "activated": true
+                },
+                {
+                  "tick": 135,
+                  "motionTick": 135,
+                  "activated": true
+                },
+                {
+                  "tick": 136,
+                  "motionTick": 136,
+                  "activated": true
+                },
+                {
+                  "tick": 137,
+                  "motionTick": 137,
+                  "activated": true
+                },
+                {
+                  "tick": 138,
+                  "motionTick": 138,
+                  "activated": true
+                },
+                {
+                  "tick": 139,
+                  "motionTick": 139,
+                  "activated": true
+                },
+                {
+                  "tick": 140,
+                  "motionTick": 140,
+                  "activated": true
+                }
+              ]
+            },
+            "commands": [],
+            "actionLog": [
+              {
+                "tick": 135,
+                "tool": "rewind",
+                "targetId": "b1",
+                "rewindTicks": 120,
+                "accepted": true,
+                "reason": null
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "05-combine",
+      "fixture": "combine",
+      "capture_started_utc": "2026-11-11T08:02:42.156147+00:00",
+      "capture_completed_utc": "2026-11-11T08:02:59.635278+00:00",
+      "method": "adb -s emulator-5556 exec-out screencap -p",
+      "raw_path": "/workspace/scratch/dead-button-tools/store-capture-2026-11-11/raw/05-combine.png",
+      "store_path": "phone/05-combine.png",
+      "width": 1080,
+      "height": 1920,
+      "format": "PNG24 RGB, no alpha",
+      "rgb_pixels_identical_to_raw": true,
+      "pixel_rgb_sha256": "06c3ae3ba6e797a9b63dd7dd6be073c9c3c1366a7b4a31dae1bb174d46d975e3",
+      "raw_sha256": "db1c2643e339dd48e7b6923ceed1a96ef31a222d36a39e65aa147614acf9e180",
+      "store_sha256": "670fc4f9104965e24127c432c3cc815dbccfb627186430ed40ed1d7f25b0d257",
+      "note": "Authored COMBINE room16 Staffelstart. Real UI STARTEN countdown then REWIND selection through adb touch input; first15 Story levels explicitly staged for access, not earned wins.",
+      "visually_inspected": true,
+      "inspection_utc": "2026-11-11T08:03:26.409836+00:00",
+      "inspection_note": "Fully rendered actual room16 after real countdown and REWIND touch selection: Ziel wählen · Zeit steht, four highlighted real targets, PULSE partway along path, intact tool budgets and controls.",
+      "description_de": "COMBINE · Staffelstart",
+      "fixture_provenance": {
+        "name": "combine",
+        "provenance": "Explicit store capture fixture; progress is staged, not earned gameplay.",
+        "simulationMethod": "No simulation snapshot injected. Original authored room opened in actual APK; countdown, running simulation and target-selection state reached with normal touch controls.",
+        "campaignPath": "assets/levels/campaign.json",
+        "levelId": "level_16",
+        "levelTitle": "Staffelstart",
+        "snapshot": {
+          "schemaVersion": 2,
+          "settings": {
+            "theme": "dark",
+            "music": false,
+            "soundEffects": false,
+            "haptics": false,
+            "reduceMotion": true,
+            "inputMode": "tapOnly",
+            "tempo": "calm"
+          },
+          "completed": [
+            "first_contact",
+            "level_02",
+            "level_03",
+            "level_04",
+            "level_05",
+            "level_06",
+            "level_07",
+            "level_08",
+            "level_09",
+            "level_10",
+            "level_11",
+            "level_12",
+            "level_13",
+            "level_14",
+            "level_15"
+          ],
+          "unlocked": [
+            "first_contact",
+            "level_02",
+            "level_03",
+            "level_04",
+            "level_05",
+            "level_06",
+            "level_07",
+            "level_08",
+            "level_09",
+            "level_10",
+            "level_11",
+            "level_12",
+            "level_13",
+            "level_14",
+            "level_15",
+            "level_16"
+          ],
+          "currentLevelId": "level_16",
+          "activeRun": null
+        }
+      }
+    },
+    {
+      "name": "06-infinite",
+      "fixture": "home",
+      "capture_started_utc": "2026-11-11T07:57:02.463318+00:00",
+      "capture_completed_utc": "2026-11-11T07:57:18.208365+00:00",
+      "method": "adb -s emulator-5556 exec-out screencap -p",
+      "raw_path": "/workspace/scratch/dead-button-tools/store-capture-2026-11-11/raw/06-infinite.png",
+      "store_path": "phone/06-infinite.png",
+      "width": 1080,
+      "height": 1920,
+      "format": "PNG24 RGB, no alpha",
+      "rgb_pixels_identical_to_raw": true,
+      "pixel_rgb_sha256": "2cb055162800c8ba60981682abbe385c165126bb9c1ae977900d8d3b1ac15caa",
+      "raw_sha256": "62f9020f3ba30a618c921b0d259a0655182b8cf6843ba6ac322f72cbe6c20767",
+      "store_sha256": "4a07fee8b6763a00b42ae0c7f8232b178e65b89634099adc4849cb21ee5a92a0",
+      "note": "Actual INFINITE selection opened by segmented tab; no generated progression seeded.",
+      "visually_inspected": true,
+      "inspection_utc": "2026-11-11T07:57:26.308712+00:00",
+      "inspection_note": "Fully rendered INFINITE tab, Daily card, 0 completed and Level1 ready, actual play button.",
+      "description_de": "INFINITE-Auswahl",
+      "fixture_provenance": {
+        "name": "home",
+        "provenance": "Explicit store capture fixture; progress is staged, not earned gameplay.",
+        "simulationMethod": "No active simulation; real app ready UI.",
+        "campaignPath": "assets/levels/campaign.json",
+        "levelId": "first_contact",
+        "levelTitle": "Erstkontakt",
+        "snapshot": {
+          "schemaVersion": 2,
+          "settings": {
+            "theme": "dark",
+            "music": false,
+            "soundEffects": false,
+            "haptics": false,
+            "reduceMotion": true,
+            "inputMode": "tapOnly",
+            "tempo": "calm"
+          },
+          "completed": [],
+          "unlocked": [
+            "first_contact"
+          ],
+          "currentLevelId": "first_contact",
+          "activeRun": null
+        }
+      }
+    },
+    {
+      "name": "07-daily",
+      "fixture": "home",
+      "capture_started_utc": "2026-11-11T07:57:27.903718+00:00",
+      "capture_completed_utc": "2026-11-11T07:57:46.301126+00:00",
+      "method": "adb -s emulator-5556 exec-out screencap -p",
+      "raw_path": "/workspace/scratch/dead-button-tools/store-capture-2026-11-11/raw/07-daily.png",
+      "store_path": "phone/07-daily.png",
+      "width": 1080,
+      "height": 1920,
+      "format": "PNG24 RGB, no alpha",
+      "rgb_pixels_identical_to_raw": true,
+      "pixel_rgb_sha256": "c573ee0d030e9df45602aaa6c74e70e494568e5c618684c0462a142b9692614b",
+      "raw_sha256": "22999dbb95bfaea1d01bc75333360865084a63c2272582cc9990ceb985ce2add",
+      "store_sha256": "34fe3ac8e2248fbc7fa5b3e086c0a329305921c6f0af368be21cb328b84e969a",
+      "note": "Actual 2026-11-11 UTC Daily opened by HEUTE SPIELEN, real archived catalog room in ready state; no generated mode fixture was injected.",
+      "visually_inspected": true,
+      "inspection_utc": "2026-11-11T07:58:14.396481+00:00",
+      "inspection_note": "Actual 2026-11-11 Daily, EINFACH, complete rendered room and STARTEN/tool controls visible; no error or loading overlay.",
+      "description_de": "DAILY · echte Tagesaufgabe",
+      "fixture_provenance": {
+        "name": "home",
+        "provenance": "Explicit store capture fixture; progress is staged, not earned gameplay.",
+        "simulationMethod": "No active simulation; real app ready UI.",
+        "campaignPath": "assets/levels/campaign.json",
+        "levelId": "first_contact",
+        "levelTitle": "Erstkontakt",
+        "snapshot": {
+          "schemaVersion": 2,
+          "settings": {
+            "theme": "dark",
+            "music": false,
+            "soundEffects": false,
+            "haptics": false,
+            "reduceMotion": true,
+            "inputMode": "tapOnly",
+            "tempo": "calm"
+          },
+          "completed": [],
+          "unlocked": [
+            "first_contact"
+          ],
+          "currentLevelId": "first_contact",
+          "activeRun": null
+        }
+      }
+    }
+  ]
+}

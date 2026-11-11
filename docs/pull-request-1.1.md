@@ -11,6 +11,12 @@ stillstehende Zeit während der Zielwahl und WEITER als Hauptaktion nach Erfolg.
 Gültige Alternativlösungen bleiben erlaubt. Alte Story-Saves/Settings/App-ID und
 Signierungskonfiguration bleiben erhalten; Ziel 1.1.0+110.
 
+Die manuelle Play-Übergabe ergänzt sieben echte Android-Screenshots1080×1920,
+fertige Icon-/Feature-PNGs, kopierbare DE/EN-Texte und Signierhilfen für den eigenen
+Upload-Key. Das vollständige Download-ZIP wurde nach dem Upload erneut heruntergeladen,
+mit SHA-256 verglichen und einschließlich aller enthaltenen Dateihashes geprüft.
+Der Inhaber veröffentlicht selbst; dafür ist keine weitere API-Einrichtung nötig.
+
 ## Nachweis
 
 - 643 Flutter-Tests mit Coverage, Analyze ohne Befunde; 30 Python-Tests bestanden.
@@ -23,6 +29,11 @@ Signierungskonfiguration bleiben erhalten; Ziel 1.1.0+110.
 - Unabhängiger Review: drei konkrete Befunde behoben, Regressionen RED→GREEN.
 - Tatsächlicher Software-ATD-Smoke und gesäte Upgradefixture separat dokumentiert;
   keine erfundenen physischen Tests oder Performancewerte.
+- Manuelle Übergabe: sieben native PNG24-Aufnahmen mit pixelgleichem RGB-Inhalt
+  zur jeweiligen Rohaufnahme; beide finalen Storegrafiken visuell und technisch geprüft.
+- Bash-Signierhilfen:39 Prüfungen, Key-Helfer:10 Prüfungen mit temporären
+  synthetischen RSA-/EC-Schlüsseln. Kein produktiver App-Key erzeugt/verwendet.
+  Optionale PowerShell-Hilfen manuell geprüft, hier nicht ausgeführt.
 
 [Integrierter Prüfbericht](https://github.com/dev-nemeda/dead-button/blob/feat/generation-1.1/docs/verification-1.1.md) ·
 [Generator und Grenzen](https://github.com/dev-nemeda/dead-button/blob/feat/generation-1.1/docs/generation.md) ·
@@ -30,9 +41,10 @@ Signierungskonfiguration bleiben erhalten; Ziel 1.1.0+110.
 
 ## Noch vor Google Play
 
-Physische Abnahme/60-FPS-/16-KB-Laufzeit, finale native Storegrafiken und
-Screenshots, Anbieter/Kontakt/öffentliche Datenschutz-URL, Console-Angaben und
-gegebenenfalls Testtrack, ausdrückliche Produktionssignier- und Rolloutfreigabe.
+Physische Abnahme/60-FPS-/16-KB-Laufzeit, eigene finale Anbieter-/Kontakt-/
+Datenschutzangaben, Console-Formulare und gegebenenfalls Testtrack. Das gelieferte
+AAB ist unsigniert; der Inhaber signiert mit seinem eigenen Upload-Key und veröffentlicht
+manuell. Details und Download in der [manuellen Übergabe](https://github.com/dev-nemeda/dead-button/blob/feat/generation-1.1/docs/release/1.1/manual-handoff.md).
 Laut Inhaber wurde noch keine Version in Play veröffentlicht. Keine Signierung
 mit Produktionsschlüssel, kein Console-Upload, kein Merge oder Cloud-Release.
 

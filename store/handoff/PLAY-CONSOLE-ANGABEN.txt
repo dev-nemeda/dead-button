@@ -1,0 +1,45 @@
+BEKANNTE ANGABEN FUER PLAY CONSOLE
+
+App-Name: DEAD BUTTON
+Paketname: ch.nemeda.deadbutton
+Version: 1.1.0 (Code 110)
+App oder Spiel: Spiel
+Kategorie: Puzzle
+Preis: Kostenlos
+Werbung: Nein
+In-App-Kaeufe/Abonnements: Nein
+App-Zugriff: Alle Funktionen ohne Benutzerkonto oder Anmeldung nutzbar.
+Internet zum Spielen: Nicht erforderlich, alle Level und Audiodateien lokal.
+Angeforderte sensible Geraeteberechtigungen: Keine Kontakte/Standort/Kamera/Mikrofon.
+
+DATA SAFETY — NACH AKTUELLEM RELEASE-UMFANG
+- Keine Erhebung oder Weitergabe von Spieler-/Geraetedaten durch die App.
+- Keine Kontenerstellung, daher kein Konto-Loeschprozess erforderlich.
+- Einstellungen, Fortschritt, laufende Sitzung, generierte Level und Loesungen,
+  Seeds, Generatorversionen sowie DAILY-Datum/Abschluesse/Versuche nur lokal.
+- Keine Analyse-/Tracking-SDKs oder Cloud-Synchronisierung.
+- Plattformverarbeitung durch Google/Android ist davon zu unterscheiden.
+- Oeffentliche Datenschutz-URL und Anbieter-/Kontaktangaben selbst einsetzen.
+
+INHALTSBEWERTUNG UND ZIELGRUPPE
+Den IARC-/Zielgruppenfragebogen nach der tatsaechlichen App beantworten.
+Keine automatisch bestaetigte Altersfreigabe liegt diesem Paket bei.
+Die Spielfigur ist eine geometrische Kugel; es gibt keine Menschen-/Tiergewalt,
+sexuellen Inhalte, Drogen, Gluecksspiel, Chat oder nutzergenerierten Inhalte.
+Die Ziel-Altersgruppe ist eine Inhaberentscheidung und hier nicht vorgegeben.
+
+INHALTE, DIE DU BEWERBEN KANNST
+- 20 handgestaltete STORY-Level in vier Kapiteln.
+- PAUSE, REWIND und RESET fuer einzelne bewegliche Objekte.
+- INFINITE mit geprueften generierten Raeumen und lokalem Replay/Fortschritt.
+- DAILY ganz offline, fester zyklischer Katalog mit 366 Aufgaben.
+- Countdown, ruhiges Tempo und stillstehende Zeit beim Zielen.
+- Theme Hell/Dunkel/System, optionale Musik/Effekte/Haptik, Reduce Motion.
+Keine unbegrenzt einzigartigen Raeume, manipulationssicheren Wettbewerbe oder
+nicht gemessenen 60 FPS versprechen. Die Benutzeroberflaeche ist deutsch.
+
+ERSTEN RELEASE PRUEFEN
+- Upload-Schluessel, Play App Signing und Zertifikat-Zuordnung kontrollieren.
+- Ggf. Produktionszugang/Testpflichten deines Entwicklerkontos abschliessen.
+- Nur die nach eigener Signierung erzeugte UPLOAD.aab hochladen.
+- Console-Warnungen, Pre-launch-Bericht und native Tests vor Produktion pruefen.

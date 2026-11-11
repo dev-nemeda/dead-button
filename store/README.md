@@ -6,6 +6,12 @@ abgleichen. Anbieter-/Kontaktangaben und öffentliche Datenschutz-URL bleiben
 Eigentümeraufgaben. Die Datenschutzdateien enthalten absichtlich sichtbare
 Platzhalter und sind nicht unverändert veröffentlichbar.
 
+Die [manuelle Übergabe](handoff/README.md) enthält jetzt das AAB, Signierhilfen
+und alle Store-Dateien als Download-ZIP. Fertige PNG-Exporte liegen unter
+[final/](final/README.md), sieben echte Android-Aufnahmen unter
+[screenshots/phone/](screenshots/phone/). Die folgenden SVG-Vorlagen bleiben als
+bearbeitbare Entwurfsquellen erhalten; sie sind nicht die finalen Upload-Dateien.
+
 | Inhalt | Pfad | Status |
 | --- | --- | --- |
 | Titel, Kurz- und Vollbeschreibung Deutsch | `listing/de-DE/` | Reviewfähiger Textentwurf |
@@ -66,4 +72,5 @@ adb -s "$DEVICE_SERIAL" exec-out screencap -p > /tmp/dead-button-native-phone.pn
 Eine erfolgreiche ADB-Aufnahme beweist keine Spielabnahme. Screenshots visuell
 mit der installierten App vergleichen, sinnvoll benennen, passende Alt-Texte
 ergänzen und erst dann nach `store/screenshots/<locale>/` übernehmen. Dort sind
-derzeit keine echten nativen Store-Screenshots enthalten.
+seit der manuellen Übergabe echte native Store-Screenshots enthalten; genaue
+Herkunft und Prüfungen stehen im [Aufnahmemanifest](screenshots/CAPTURE-MANIFEST.json).

@@ -179,6 +179,7 @@ für Flutter-Entwicklungswerkzeuge; Release hat keine entsprechende App-Anforder
 
 ## Store und Übergabe
 
+- [Komplettes Paket für die manuelle Play-Veröffentlichung](store/handoff/README.md), einschließlich sieben echten Android-Screenshots und Signierhilfen.
 - [Verbindliche Regeln](AGENTS.md), [Designsystem und übernommene Prinzipien](DESIGN.md)
 - [Aktueller Prüfbericht](docs/verification-1.1.md), [Review 1.1](docs/review-1.1.md), [Storylösungen](docs/levels.md)
 - [Release 1.1 / Checkliste](docs/release/1.1/README.md), [Play Console](docs/release/play-console.md)

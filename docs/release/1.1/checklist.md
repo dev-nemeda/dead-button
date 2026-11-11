@@ -73,8 +73,9 @@ physische 1.1-Abnahme oder Messung der Bildrate.
   Dark/Light Theme und Reduce Motion prüfen.
 - [ ] Spielstandreset für beide Speicherbereiche und Erhalt der Einstellungen
   nativ prüfen.
-- [ ] Tatsächliche native Store-Aufnahmen vom abgenommenen Build erstellen;
-  bestehende TEMPLATE-Grafiken und Screenshotflächen sind keine fertigen Assets.
+- [x] Sieben tatsächliche native Telefon-Aufnahmen des finalen App-Codes und
+  fertige Icon-/Feature-PNGs bereitgestellt; [manuelle Übergabe](manual-handoff.md).
+  Die visuelle Aufnahme ersetzt keine vollständige physische Geräteabnahme.
 
 ## Offene Inhaber-/Console-Schritte
 

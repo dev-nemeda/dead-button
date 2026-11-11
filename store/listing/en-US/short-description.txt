@@ -1,1 +1,1 @@
-Pause, rewind and reset objects. Solve 20 handcrafted offline timing puzzles.
+Control time with PAUSE, REWIND and RESET. Story, Infinite and Daily. Offline.

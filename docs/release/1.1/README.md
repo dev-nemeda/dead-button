@@ -1,5 +1,9 @@
 # DEAD BUTTON 1.1 · Release-Vorbereitung
 
+Aktuelle [manuelle Dateiübergabe vom 11. November 2026](manual-handoff.md): AAB,
+sieben native Screenshots, fertige PNG-Grafiken, Storetexte und Signierhilfen.
+Der Inhaber veröffentlicht selbst; keine weitere API-Einrichtung erforderlich.
+
 Stand: **2026-11-10 UTC**. Ziel ist `1.1.0+110` mit unveränderter
 Application-ID `ch.nemeda.deadbutton`. Laut Inhaber ist noch keine Fassung in
 Play Console veröffentlicht. `110` liegt über dem bisherigen lokalen Code
