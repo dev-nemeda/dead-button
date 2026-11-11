@@ -1,0 +1,25 @@
+Ein kleiner Eingriff im richtigen Moment verändert alles.
+
+PULSE bewegt sich von selbst zum Zielportal. Beobachte geometrische Räume und verändere einzelne Hindernisse, damit der Weg frei bleibt. Jeder Versuch folgt denselben Regeln.
+
+DREI WERKZEUGE
+PAUSE hält ein Objekt drei Spielsekunden lang an.
+REWIND stellt bis zu zwei Sekunden seiner tatsächlich aufgezeichneten Bewegung wieder her.
+RESET versetzt ein Objekt in seinen Anfangszustand.
+
+Ziehe ein Werkzeug auf ein Objekt oder tippe erst auf das Werkzeug, dann auf sein Ziel. Während du zielst, steht die Spielzeit still. Ein Start-Countdown und das wählbare ruhige Tempo geben dir Raum zum Planen.
+
+STORY: 20 HANDGESTALTETE LEVELS
+FREEZE, REWIND, RESET und COMBINE führen durch vier Kapitel. Neue Werkzeuge, bewegliche Barrieren und ihre Zeitabläufe machen jeden Raum zum Puzzle.
+
+INFINITE: NEUE RÄUME
+Erspiele schrittweise weitere generierte Rätsel in vier Schwierigkeitsstufen. Der Spielkern prüft ihre Lösungen. Freigeschaltete Räume bleiben lokal gespeichert und erneut spielbar. Geprüfte mitgelieferte Aufgaben dienen als Reserve, falls die Erzeugung länger dauert. Aufgaben und Lösungsstrategien können sich wiederholen.
+
+DAILY: EINE AUFGABE PRO TAG
+Eine freiwillige Herausforderung nach UTC-Kalendertag, ganz offline. Der feste Katalog umfasst 366 Aufgaben und wiederholt sich zyklisch. Die Geräteuhr bestimmt den Tag; es gibt keine globale Rangliste.
+
+DEIN SPIELGEFÜHL
+Setze gespeicherte Läufe fort. Wähle Systemdesign, Hell oder Dunkel. Musik, Soundeffekte, Haptik und reduzierte Animationen sind unabhängig einstellbar. Das Spiel funktioniert vollständig stumm.
+
+OFFLINE UND WERBEFREI
+Kein Konto, keine Werbung, In-App-Käufe, Abonnements, Analyse-Telemetrie oder Cloud-Anbindung. Alle Inhalte und Audiodateien sind enthalten. Fortschritt, Level und Einstellungen bleiben auf deinem Gerät.

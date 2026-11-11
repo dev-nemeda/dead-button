@@ -1,0 +1,1 @@
+Control time with PAUSE, REWIND and RESET. Story, Infinite and Daily. Offline.

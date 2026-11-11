@@ -1,0 +1,28 @@
+A small change in timing can change everything.
+
+PULSE moves toward the goal portal on its own. Observe geometric rooms and change individual obstacles to clear its path. Every attempt follows the same rules.
+
+THREE TOOLS
+PAUSE holds one object for three game seconds.
+REWIND restores up to two seconds of its recorded movement.
+RESET returns an object to its starting state.
+
+Drag a tool onto an object, or tap a tool and then its target. Game time stops while you aim. A start countdown and an optional calm pace give you room to plan.
+
+STORY: 20 HANDCRAFTED LEVELS
+Four chapters introduce the tools: FREEZE, REWIND, RESET and COMBINE. Moving barriers and their timing make each room a puzzle.
+
+INFINITE: MORE ROOMS
+Unlock generated puzzles across four difficulty tiers. Their solutions are checked with the game's simulation. Saved rooms remain available for replay on your device. Verified bundled puzzles provide a fallback when generation takes too long. Puzzles and solution strategies can repeat.
+
+DAILY: ONE TASK PER DAY
+An optional offline challenge follows the UTC calendar date. Its fixed catalogue contains 366 tasks and repeats in a cycle. Your device clock determines the date; there is no global leaderboard.
+
+PLAY AT YOUR PACE
+Continue saved runs. Choose System, Light or Dark themes. Adjust music, sound effects, haptics and reduced animations independently. The game is fully playable in silence.
+
+OFFLINE AND AD-FREE
+No account, ads, in-app purchases, subscriptions, analytics or cloud connection. All content and audio are included. Progress, levels and settings stay on your device.
+
+LANGUAGE
+The game interface is in German.

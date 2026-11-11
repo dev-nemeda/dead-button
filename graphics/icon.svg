@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 108 108" role="img" aria-labelledby="title desc">
+  <title id="title">DEAD BUTTON</title>
+  <desc id="desc">PULSE und Pausenzeichen aus dem Android-Launcher-Icon.</desc>
+  <rect width="108" height="108" fill="#10131A"/>
+  <path fill="#7EE3D1" d="M36,38a16,16 0,1 0,0 32a16,16 0,1 0,0 -32"/>
+  <path fill="#BAA7F5" d="M66,34h6v40h-6zM78,34h6v40h-6z"/>
+</svg>

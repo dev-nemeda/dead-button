@@ -1,0 +1,100 @@
+DEAD BUTTON 1.1.0 — MANUELL IN GOOGLE PLAY VEROEFFENTLICHEN
+Stand: 11. November 2026
+
+Paketname / Application-ID: ch.nemeda.deadbutton
+App-Name: DEAD BUTTON
+VersionName: 1.1.0
+VersionCode: 110
+Android: mindestens 7.0 / API24; Target API36
+Preis: kostenlos. Keine Werbung, In-App-Kaeufe oder Abonnements.
+Sprache der App: Deutsch. Store-Texte: Deutsch und Englisch.
+
+1. ZUERST DAS BUNDLE SIGNIEREN
+
+app/DEAD-BUTTON-1.1.0-UNSIGNED.aab ist ein geprueftes, aber noch UNSIGNIERTES
+Release-Bundle. Diese Datei kann so noch nicht in Google Play veroeffentlicht
+werden. Ein produktiver Upload-Key liegt diesem Paket absichtlich nicht bei.
+
+Oeffne signing/CLOUD-SHELL-KURZSTART.md. Du kannst in Google Cloud Shell oder
+lokal mit dem JDK signieren, ohne Flutter, Android SDK, API-Schluessel,
+Dienstkonto oder Zugriffstoken einzurichten. Die Bash-Variante wurde mit
+echten synthetischen RSA- und EC-Testdateien geprueft. Die optionale
+PowerShell-Variante ist manuell geprueft, hier aber nicht ausgefuehrt.
+
+Vorhandenen registrierten Upload-Key verwenden. Nur vor dem allerersten
+Upload und ohne bereits registrierten Upload-Key einen neuen erzeugen.
+Vorhandene App-Signierungsidentitaet nicht ersetzen. Keystore und Passwort
+sicher ausserhalb des Pakets aufbewahren und getrennt sichern.
+
+Nach erfolgreichem Signieren entsteht:
+app/DEAD-BUTTON-1.1.0-UPLOAD.aab
+Genau diese Datei verwendest du fuer den Play-Upload.
+
+2. STORE-EINTRAG AUSFUELLEN
+
+Unter store/de-DE/ und store/en-US/ findest du jeweils:
+- title.txt: App-Name
+- short-description.txt: Kurzbeschreibung
+- full-description.txt: Vollbeschreibung
+- release-notes.txt: Versionshinweise
+
+Die Texte sind direkt kopierbar und auf die Laengengrenzen geprueft.
+Die englische Beschreibung nennt die deutsche App-Oberflaeche ausdruecklich.
+
+Unter graphics/ liegen fertige Exporte:
+- icon-512.png: 512x512, 32-Bit-RGBA-PNG, unter 1 MB
+- feature-graphic-1024x500.png: 1024x500, 24-Bit-RGB-PNG ohne Alpha
+- bearbeitbare SVG-Quelldateien
+
+Unter screenshots/ liegen echte Android-Aufnahmen. Namen, Masse und
+Aufnahmeherkunft stehen in screenshots/CAPTURE-MANIFEST.json.
+Die App wurde fuer spaetere Raeume mit dokumentiertem Testfortschritt
+vorbereitet; dies sind keine kuenstlich gezeichneten Gameplay-Bilder und
+kein Nachweis erspielter Erfolge oder physischer Leistungstests.
+
+3. DATENSCHUTZ UND APP-INHALTE
+
+Du hast deine Anbieter-/Kontaktangaben und Datenschutzseite selbst.
+Trage die oeffentlich erreichbare Datenschutz-URL und deine oeffentliche
+Support-E-Mail in Play Console ein. privacy-vorlagen/ ist nur eine optionale
+Referenz: markierte OWNER-Felder ausfuellen, bevor du eine Vorlage verwendest.
+Die privaten lokalen Seeds, Level, Versuche und Spielstaende werden nicht
+an einen Server uebertragen. Datenschutzangaben mit deinem finalen Text und
+der in der App vorhandenen Offline-Kurzinfo abgleichen.
+
+Konkrete bekannte App-Angaben stehen in PLAY-CONSOLE-ANGABEN.txt.
+Zielgruppe, Inhaltsbewertung, Laender, Kontoverifizierung und eventuelle
+Testpflichten beantwortest du in deiner Console. Es wird keine bestaetigte
+Altersfreigabe oder erteilte Produktionszulassung erfunden.
+
+4. TESTEN UND EINREICHEN
+
+Zuerst die signierte Version in einem internen Test pruefen und den
+Pre-launch-Bericht ansehen. Falls Google fuer deinen Kontotyp einen
+vorgeschriebenen geschlossenen Test/Produktionsantrag verlangt, diesen abschliessen.
+Danach Produktion -> Release erstellen -> signierte UPLOAD.aab hochladen,
+Versionshinweise einfuegen, Warnungen/Pflichtfelder abarbeiten und zur Pruefung
+senden. Produktionsfreigabe und Sichtbarkeit bestimmt Google Play.
+
+Code 110 vor Upload auf freie Verwendbarkeit pruefen. Falls er in Console
+bereits verwendet wurde, wird ein neu gebautes Bundle mit hoeherem Code
+benoetigt; blosses Umbenennen der Datei aendert den Code nicht.
+
+handytest/ enthaelt die signierte Debug/Profile-Test-APK nur zur direkten
+Handyinstallation, nicht fuer den Store. Deren Testsignatur unterscheidet sich
+von der spaeteren Play-Signatur. Android kann deshalb ein direktes Update dieser
+Testinstallation durch Play ablehnen. Eine Deinstallation loescht mangels
+Cloud-Backup den lokalen Testspielstand; diesen Unterschied vorher beachten.
+
+5. PRUEFSTAND UND QUELLEN
+
+verification/ enthaelt Artefakt-Hashes, den bisherigen vollstaendigen Pruefbericht
+und den echten 1000er-Generatorlauf. Die App hatte 643 bestandene Flutter-Tests,
+30 Python-Tests und erfolgreiche CI-Pruefungen. Screenshots ersetzen keine
+vollstaendige physische Abnahme, kein 60-FPS-Profiling und keinen 16-KB-Runtime-Test.
+Solche Nachweise sind weiter offen. Dieses Paket behauptet keine Store-Freigabe.
+
+SHA256SUMS prueft alle Paketdateien ausser sich selbst; HANDOFF-MANIFEST.json
+nennt die Dateigroessen und Herkunft. Es sind keine privaten Schluessel,
+Passwoerter oder API-Zugangsdaten enthalten. Die Bereitstellung dieses Pakets
+veroeffentlicht weder das Spiel noch die Cloud-Umgebung.

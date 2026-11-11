@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-11-11T09:07:04.854127+01:00",
+  "applicationId": "ch.nemeda.deadbutton",
+  "versionName": "1.1.0",
+  "versionCode": 110,
+  "bundleUnsigned": true,
+  "readyForImmediatePlayUpload": false,
+  "signingInstructions": "signing/CLOUD-SHELL-KURZSTART.md",
+  "productionKeysOrCredentialsIncluded": false,
+  "nativePhoneScreenshots": 7,
+  "screenshotDimensions": [
+    1080,
+    1920
+  ],
+  "storeIconDimensions": [
+    512,
+    512
+  ],
+  "featureGraphicDimensions": [
+    1024,
+    500
+  ],
+  "uiLanguage": "de",
+  "storeTextLanguages": [
+    "de-DE",
+    "en-US"
+  ],
+  "binariesAppSourceCommit": "45ff0604a698f588b078fb9976f92b56cbc77bec",
+  "files": [
+    {
+      "path": "PLAY-CONSOLE-ANGABEN.txt",
+      "bytes": 2328,
+      "sha256": "891abcacce534aef90abe3ff301c53ddf3d6ff8808a563b6a1d4ce59ccfa48b5"
+    },
+    {
+      "path": "QUELLCODE.txt",
+      "bytes": 436,
+      "sha256": "d90980d1bd418a55a1310cbd2b3894448d633ded175d71aeffc408bfbd8e66a5"
+    },
+    {
+      "path": "START-HIER.txt",
+      "bytes": 4913,
+      "sha256": "c8c0ee8b7f9f85414d98aac263be5e0e1287c8118688d52058fa0737ce8ab0c0"
+    },
+    {
+      "path": "app/DEAD-BUTTON-1.1.0-UNSIGNED.aab",
+      "bytes": 51737202,
+      "sha256": "e454f8748cf8dcccdc75e1b4a264c4fd1708f80ae3360e35bb9f39428af54fd8"
+    },
+    {
+      "path": "graphics/feature-graphic-1024x500.png",
+      "bytes": 17718,
+      "sha256": "9b86b048e51c3e81cb3fd249399882b7526a442d8371fb0551c94fc2b8fb36da"
+    },
+    {
+      "path": "graphics/feature-graphic.svg",
+      "bytes": 905,
+      "sha256": "69a125c46cacbd089b4edcfdf9f81026961c1863cc30f4f317065eff75cb43d3"
+    },
+    {
+      "path": "graphics/icon-512.png",
+      "bytes": 6735,
+      "sha256": "4b5fa0967935facc6c976f98d8a1e7e4513f1dfe50dc092ef72ba18778d2eb74"
+    },
+    {
+      "path": "graphics/icon.svg",
+      "bytes": 436,
+      "sha256": "8e22ac97061bcafb0a40c57e5f75ef65de689f1dd4a0fc309c0b1f619758b5ba"
+    },
+    {
+      "path": "handytest/DEAD-BUTTON-1.1.0-HANDYTEST.apk",
+      "bytes": 72381151,
+      "sha256": "5030d01d190e21e17ddfb4178a86b85db2389ebb4039e637bd78256e5dff3b60"
+    },
+    {
+      "path": "privacy-vorlagen/privacy-policy.de.html",
+      "bytes": 3874,
+      "sha256": "24cc88bcec4b966086180f799fbb004ed0d332fa9db4c9f2855bf069f287d3da"
+    },
+    {
+      "path": "privacy-vorlagen/privacy-policy.de.md",
+      "bytes": 3389,
+      "sha256": "fed96b9e6c7700b64fc6689f25a0789245e7fb4e6d66ee03c665ae7c27a0c13a"
+    },
+    {
+      "path": "privacy-vorlagen/privacy-policy.en.html",
+      "bytes": 3340,
+      "sha256": "aedd9e0c34afcf3cb7c24d8400a0c305ad6aaf7b5a776fd91bb2fbd34dcc5069"
+    },
+    {
+      "path": "privacy-vorlagen/privacy-policy.en.md",
+      "bytes": 2859,
+      "sha256": "d87ea74ff295e95ad3772999ba5e5cd729fe4e1d63fb75d76780c67587690902"
+    },
+    {
+      "path": "screenshots/CAPTURE-MANIFEST.json",
+      "bytes": 67202,
+      "sha256": "d64f944a20767dfd8fd8bdf96977df26f046e5bc63eadb38de3a2a4e1ffdf61d"
+    },
+    {
+      "path": "screenshots/README.md",
+      "bytes": 1733,
+      "sha256": "cc3cc2895df46b19507051e05b59b5cc73887fb374722f27512bdd2c581a08be"
+    },
+    {
+      "path": "screenshots/phone/01-home.png",
+      "bytes": 65039,
+      "sha256": "5303f054420e5b3b62603d69173434912ed4810270fd325c63b70be14f904a08"
+    },
+    {
+      "path": "screenshots/phone/02-story.png",
+      "bytes": 115146,
+      "sha256": "428f020b4bd1f7a0217a1f9e9ce731020465a1d2d8aed65980fba0fd20c3e597"
+    },
+    {
+      "path": "screenshots/phone/03-freeze.png",
+      "bytes": 66243,
+      "sha256": "b51eff941c1b7c6f798e7f383d3211f783664d907fd824ef185c4c4a4b4d6e51"
+    },
+    {
+      "path": "screenshots/phone/04-rewind.png",
+      "bytes": 67270,
+      "sha256": "f8fc21b28241ce57e2ebe359e411ef9d5c8d3180bd9130dc7e2d8efb26bddf99"
+    },
+    {
+      "path": "screenshots/phone/05-combine.png",
+      "bytes": 67090,
+      "sha256": "670fc4f9104965e24127c432c3cc815dbccfb627186430ed40ed1d7f25b0d257"
+    },
+    {
+      "path": "screenshots/phone/06-infinite.png",
+      "bytes": 73361,
+      "sha256": "4a07fee8b6763a00b42ae0c7f8232b178e65b89634099adc4849cb21ee5a92a0"
+    },
+    {
+      "path": "screenshots/phone/07-daily.png",
+      "bytes": 68277,
+      "sha256": "34fe3ac8e2248fbc7fa5b3e086c0a329305921c6f0af368be21cb328b84e969a"
+    },
+    {
+      "path": "signing/CLOUD-SHELL-KURZSTART.md",
+      "bytes": 1752,
+      "sha256": "79c560aa07809f05fa2bd1c3f98b46c4cf43d6b17aa789bc76fce5d536758799"
+    },
+    {
+      "path": "signing/LIESMICH-SIGNIERUNG.md",
+      "bytes": 7098,
+      "sha256": "2302b3915e0db7403e473c012f97e90d1b05054d8991995b65c6fdf6b86708a2"
+    },
+    {
+      "path": "signing/PRUEFUNGEN.md",
+      "bytes": 2519,
+      "sha256": "e2ad81a62e42ac5b726d8361b737a3282ff631c37b332f54339d0b98ec45de73"
+    },
+    {
+      "path": "signing/Sign-Common.ps1",
+      "bytes": 2230,
+      "sha256": "d9bc81fb195c44c2ab5d48e7165705d8a863d268c5e08c95a51f0d5d68f0777f"
+    },
+    {
+      "path": "signing/create-upload-key.ps1",
+      "bytes": 2150,
+      "sha256": "219ea86d8bb9cadd28580aee51ce02795a014c49747d86ace5ffc9336a7f2a31"
+    },
+    {
+      "path": "signing/create-upload-key.sh",
+      "bytes": 1210,
+      "sha256": "30c2ea164d8dc403cc89d5574adfc71106296c2de189e8640b6abd78e60c42de"
+    },
+    {
+      "path": "signing/sign-upload.ps1",
+      "bytes": 6288,
+      "sha256": "6943ec82566d73d1a3514706e5cc278a1577197a94324a6271ff78d97005cf01"
+    },
+    {
+      "path": "signing/sign-upload.sh",
+      "bytes": 4402,
+      "sha256": "7875c2ba9fd6ea4168d4e271ceacadaacc93bcb93460f6f2941b3b9736691f8b"
+    },
+    {
+      "path": "signing/signing-common.sh",
+      "bytes": 1875,
+      "sha256": "bb208ad6d702a166625e7b6a897b43bea2e98bfbdd135afda6073cebdee2a0bd"
+    },
+    {
+      "path": "store/de-DE/full-description.txt",
+      "bytes": 1882,
+      "sha256": "012b954e2db8325380edc9c89de5ec19ae19ac4d0429b3d152d932e219106317"
+    },
+    {
+      "path": "store/de-DE/release-notes.txt",
+      "bytes": 350,
+      "sha256": "5d5f8efa285eac4af6006c917a55ce0cc9626ca8ee21c75e6ec84f0783c29ccc"
+    },
+    {
+      "path": "store/de-DE/short-description.txt",
+      "bytes": 80,
+      "sha256": "056354efca6c8cd60b6361c41358c9ea26a2ec676b7645911789c676783dd2db"
+    },
+    {
+      "path": "store/de-DE/title.txt",
+      "bytes": 12,
+      "sha256": "c10fdfa54d7afafa4a1e5e92d6c9cc1cc330d58d0bb247e90935f6dbee4ca9bd"
+    },
+    {
+      "path": "store/en-US/full-description.txt",
+      "bytes": 1648,
+      "sha256": "38c8b8ff8c905ed0eb6d9e21607aacb659e42a11bad6bf38d7c13e3deffd9589"
+    },
+    {
+      "path": "store/en-US/release-notes.txt",
+      "bytes": 328,
+      "sha256": "42bb9f581cc883d8870bdd9f9d76651201c70612063aa4eec9aa70f1cb2a5a98"
+    },
+    {
+      "path": "store/en-US/short-description.txt",
+      "bytes": 79,
+      "sha256": "02acf8342513f31b051ccf96c23ec869bb240b7796ac2f250d9310e005fb1c81"
+    },
+    {
+      "path": "store/en-US/title.txt",
+      "bytes": 12,
+      "sha256": "c10fdfa54d7afafa4a1e5e92d6c9cc1cc330d58d0bb247e90935f6dbee4ca9bd"
+    },
+    {
+      "path": "verification/HANDOFF-PRUEFSTAND.txt",
+      "bytes": 1265,
+      "sha256": "23b80388af578fc7edccc4cb93eb54c8cdd1c95a00127d140171a4108d895ab6"
+    },
+    {
+      "path": "verification/PRUEFBERICHT-1.1.md",
+      "bytes": 11838,
+      "sha256": "056dfe5694e0b99a731ec4b46234f367396028daf057bc5dbaa31310adad2fee"
+    },
+    {
+      "path": "verification/android-artifacts-1.1.json",
+      "bytes": 1726,
+      "sha256": "abbc1997455599f789a961672b8e0c0c3e124145ff237bcdc622606adae791ed"
+    },
+    {
+      "path": "verification/generation-benchmark-1.1.json",
+      "bytes": 1229,
+      "sha256": "de111d05f5bcaf2fdbc1e684cf9ab55841d95f1ea99415deff46f5b5bc6d15a3"
+    }
+  ],
+  "fileListExcludes": [
+    "HANDOFF-MANIFEST.json",
+    "SHA256SUMS"
+  ],
+  "privacyOwnerDetailsIncluded": false,
+  "privacyTemplatesNeedOwnerCompletion": true,
+  "ownerWillUseOwnPrivacyDetails": true
+}

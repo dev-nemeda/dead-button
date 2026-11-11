@@ -1,0 +1,21 @@
+MANUELLE UEBERGABE — PRUEFSTAND 11.11.2026
+
+App-Bundle und Test-APK unveraendert aus dem geprueften1.1-Stand uebernommen;
+SHA-256 und Bytegroessen vor dem Kopieren erneut verglichen.
+30 Python-Pruefungen und Quell-/Storetext-Preflight erneut bestanden.
+Neue Kurztexte: Deutsch77, Englisch78 Unicode-Zeichen, jeweils unter80.
+Grafiken exportiert und visuell betrachtet:512x512RGBA8 und1024x500RGB8.
+Bash-Signierhilfen:39 Signierungspruefungen sowie10 Key-Helfer-Pruefungen laut
+beiliegendem signing/PRUEFUNGEN.md; nur synthetische Testarchive/-schluessel.
+Optionaler PowerShell-Weg manuell geprueft, hier nicht ausgefuehrt.
+Neue Screenshot-Pruefungen und deren Herkunft siehe Aufnahme-Manifest.
+
+Kein echtes App-Bundle produktiv signiert, kein Upload-Key generiert,
+kein Google-Play-Upload oder Cloud-Release ausgefuehrt.
+Die App wurde weder funktional veraendert noch neu kompiliert.
+Neue Exportdateien und Storetexte aendern keine Story-Level oder Spielstaende.
+
+Root-Abschlusspruefung:7 native1080x1920PNG24 visuell betrachtet; Dateihashes,
+RGB-Gleichheit zu allen Rohaufnahmen und Manifestfelder erneut geprueft.
+AAB-CRC/Hash/fehlende Signatur, PNG-Formate, Textgrenzen, Bash-Syntax,
+keine privaten Schluessel und keine Symlinks im Paket erfolgreich geprueft.

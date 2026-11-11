@@ -1,0 +1,7 @@
+Repository: https://github.com/dev-nemeda/dead-button
+Release-Vorbereitung: https://github.com/dev-nemeda/dead-button/pull/2
+Gepruefter Quellstand: dec8790697fdea440a772c3e65080ae22e68dc59
+Funktionaler App-Quellstand: 45ff0604a698f588b078fb9976f92b56cbc77bec
+Application-ID: ch.nemeda.deadbutton
+Version: 1.1.0+110
+Die AAB ist ein bereits gebautes, noch unsigniertes Release-Bundle. Flutter ist zum reinen Signieren nicht erforderlich.
