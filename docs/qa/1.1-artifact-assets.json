@@ -1,0 +1,12 @@
+{
+  "DEAD-BUTTON-1.1.0-phone-test.apk": {
+    "generatedJsonEntries": 367,
+    "allGeneratedBytesMatchSource": true,
+    "storySha256": "8fca1559f913e1fa28d4b9f0bf80139f5b73a107568353a5b2e26c6493d51e8b"
+  },
+  "app-release.aab": {
+    "generatedJsonEntries": 367,
+    "allGeneratedBytesMatchSource": true,
+    "storySha256": "8fca1559f913e1fa28d4b9f0bf80139f5b73a107568353a5b2e26c6493d51e8b"
+  }
+}

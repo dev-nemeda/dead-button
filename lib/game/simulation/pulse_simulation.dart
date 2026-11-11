@@ -280,29 +280,40 @@ final class PulseSimulation {
         activated: active,
         pauseTicks: math.max(0, old.pauseTicks - 1),
       );
-      final a = definition.positionAtTick(old.motionTick);
-      final b = definition.positionAtTick(next.motionTick);
-      final rect = WorldRect(
-        left: -definition.width / 2,
-        top: -definition.height / 2,
-        width: definition.width.toDouble(),
-        height: definition.height.toDouble(),
-      );
-      for (var i = 1; i < travel.length; i++) {
-        final p = travel[i - 1];
-        final q = travel[i];
-        final t1 = (p.distance - before.distance) / level.pulseSpeed;
-        final t2 = (q.distance - before.distance) / level.pulseSpeed;
-        if (sweptCircleHitsRect(
-          p.point.x - (a.x + (b.x - a.x) * t1),
-          p.point.y - (a.y + (b.y - a.y) * t1),
-          q.point.x - (a.x + (b.x - a.x) * t2),
-          q.point.y - (a.y + (b.y - a.y) * t2),
-          level.pulseRadius.toDouble(),
-          rect,
-        )) {
-          hit = true;
-          break;
+      if (definition.isRotating) {
+        hit =
+            _rotorHitsTravel(
+              definition,
+              old.motionTick,
+              next.motionTick,
+              travel,
+            ) ||
+            hit;
+      } else {
+        final a = definition.positionAtTick(old.motionTick);
+        final b = definition.positionAtTick(next.motionTick);
+        final rect = WorldRect(
+          left: -definition.width / 2,
+          top: -definition.height / 2,
+          width: definition.width.toDouble(),
+          height: definition.height.toDouble(),
+        );
+        for (var i = 1; i < travel.length; i++) {
+          final p = travel[i - 1];
+          final q = travel[i];
+          final t1 = (p.distance - before.distance) / level.pulseSpeed;
+          final t2 = (q.distance - before.distance) / level.pulseSpeed;
+          if (sweptCircleHitsRect(
+            p.point.x - (a.x + (b.x - a.x) * t1),
+            p.point.y - (a.y + (b.y - a.y) * t1),
+            q.point.x - (a.x + (b.x - a.x) * t2),
+            q.point.y - (a.y + (b.y - a.y) * t2),
+            level.pulseRadius.toDouble(),
+            rect,
+          )) {
+            hit = true;
+            break;
+          }
         }
       }
       objects[definition.id] = next;
@@ -324,6 +335,45 @@ final class PulseSimulation {
       objects: objects,
       remainingUses: budgets,
     );
+  }
+
+  bool _rotorHitsTravel(
+    ObjectDefinition definition,
+    int oldTick,
+    int nextTick,
+    List<({WorldPoint point, int distance})> travel,
+  ) {
+    final cycle = definition.halfPeriodTicks * 2;
+    final phase = definition.phaseAtTick(oldTick);
+    final first = phase * 32 ~/ cycle;
+    // Keep the end unwrapped so the last-to-first sector is also swept.
+    final last = (phase + nextTick - oldTick) * 32 ~/ cycle;
+    final count = math.max(1, last - first);
+    for (var sector = 0; sector < count; sector++) {
+      final from = ObjectDefinition.rotationDirections[(first + sector) % 32];
+      final to = first == last
+          ? from
+          : ObjectDefinition.rotationDirections[(first + sector + 1) % 32];
+      for (var i = 1; i < travel.length; i++) {
+        final p = travel[i - 1].point;
+        final q = travel[i].point;
+        if (sweptCircleHitsRotatingCapsule(
+          p.x.toDouble(),
+          p.y.toDouble(),
+          q.x.toDouble(),
+          q.y.toDouble(),
+          level.pulseRadius.toDouble(),
+          center: definition.positionAtTick(oldTick),
+          fromDirection: from,
+          toDirection: to,
+          length: definition.height,
+          thickness: definition.width,
+        )) {
+          return true;
+        }
+      }
+    }
+    return false;
   }
 
   Map<String, Object?> exportSnapshot() => {

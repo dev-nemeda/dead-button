@@ -1,0 +1,7 @@
+36
+4096
+x86_64
+Android/sdk_slim_x86_64/emu64x:16/BE2A.250530.027/13847098:userdebug/test-keys
+Service package: found
+Service activity: found
+Service window: found

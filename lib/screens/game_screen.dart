@@ -5,6 +5,7 @@ import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
 
 import '../app/app_controller.dart';
+import '../app/app_navigation.dart';
 import '../game/engine/dead_button_game.dart';
 import '../game/engine/game_session.dart';
 import '../game/engine/scene_renderer.dart';
@@ -12,7 +13,9 @@ import '../game/simulation/pulse_simulation.dart';
 import '../game/tools/tool_command.dart';
 import '../levels/level_catalog.dart';
 import '../levels/level_definition.dart';
+import '../modes/mode_controller.dart';
 import '../settings/app_settings.dart';
+import 'mode_widgets.dart';
 import 'storage_notice.dart';
 
 String _toolLabel(GameTool tool) => tool.name.toUpperCase();
@@ -22,9 +25,10 @@ IconData _toolIcon(GameTool tool) => switch (tool) {
   GameTool.reset => Icons.restart_alt_rounded,
 };
 String _toolDescription(GameTool tool) => switch (tool) {
-  GameTool.pause => 'Hält ein Objekt für 3 Sekunden an. PULSE läuft weiter.',
+  GameTool.pause =>
+    'Hält ein Objekt für 3 Spielsekunden an. PULSE läuft weiter.',
   GameTool.rewind =>
-    'Versetzt ein Objekt bis zu 2 Sekunden in seine echte Vergangenheit.',
+    'Versetzt ein Objekt bis zu 2 Spielsekunden in seine echte Vergangenheit.',
   GameTool.reset => 'Versetzt nur dieses Objekt an seinen Anfang.',
 };
 
@@ -33,45 +37,88 @@ class GameScreen extends StatefulWidget {
     required this.controller,
     required this.level,
     this.catalog,
+    this.modeController,
+    this.generatedRun,
+    this.navigation,
     super.key,
-  });
+  }) : assert(generatedRun == null || modeController != null);
   final AppController controller;
   final LevelDefinition level;
   final LevelCatalog? catalog;
+  final ModeController? modeController;
+  final GeneratedRun? generatedRun;
+  final AppNavigation? navigation;
 
   @override
   State<GameScreen> createState() => _GameScreenState();
 }
 
-class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
+class _GameScreenState extends State<GameScreen>
+    with WidgetsBindingObserver, RouteAware {
   late final GameSession _session;
   late final Listenable _changes;
   DeadButtonGame? _game;
   Widget? _gameWidget;
   final GlobalKey _sceneKey = GlobalKey();
   final Map<String, Offset> _touchPositions = {};
+  Future<void>? _completion;
+  bool _openingNext = false;
+  bool _nextRequested = false;
+  String? _nextError;
+  int _navigationEpoch = 0;
+  ModalRoute<void>? _route;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     final runToken = widget.controller.runToken;
+    final generated = widget.generatedRun;
+    final modes = widget.modeController;
     _session = GameSession(
       level: widget.level,
-      snapshot: widget.controller.runForLevel(widget.level.id),
-      onSnapshot: (snapshot) =>
-          unawaited(widget.controller.saveRun(snapshot, runToken: runToken)),
-      onWon: () => unawaited(
-        widget.controller.completeLevel(widget.level.id, runToken: runToken),
-      ),
+      startCountdown: const Duration(seconds: 3),
+      playbackRate: widget.controller.settings.tempo.factor,
+      snapshot: generated == null
+          ? widget.controller.runForLevel(widget.level.id)
+          : modes!.snapshotFor(generated),
+      onSnapshot: (snapshot) {
+        if (generated == null) {
+          unawaited(widget.controller.saveRun(snapshot, runToken: runToken));
+        } else {
+          modes!.saveRun(generated, snapshot);
+        }
+      },
+      onWon: () {
+        if (generated == null) {
+          unawaited(
+            widget.controller.completeLevel(
+              widget.level.id,
+              runToken: runToken,
+            ),
+          );
+        } else {
+          _completion = modes!.complete(generated);
+          unawaited(_completion);
+        }
+      },
+      onAttempt: generated == null
+          ? null
+          : () => modes!.recordAttempt(generated),
       onFeedback: (event) => unawaited(widget.controller.feedback.emit(event)),
     );
-    _changes = Listenable.merge([_session, widget.controller]);
+    _changes = Listenable.merge([_session, widget.controller, modes]);
   }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    final route = ModalRoute.of<void>(context);
+    if (route != _route) {
+      widget.navigation?.unsubscribe(this);
+      _route = route;
+      if (route != null) widget.navigation?.subscribe(this, route);
+    }
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final textScaler = MediaQuery.textScalerOf(context);
@@ -93,6 +140,18 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
   }
 
   @override
+  void didPushNext() {
+    _navigationEpoch++;
+    _session.suspend();
+  }
+
+  @override
+  void didPop() {
+    _navigationEpoch++;
+    _session.suspend();
+  }
+
+  @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state != AppLifecycleState.resumed) _session.suspend();
   }
@@ -100,6 +159,8 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    widget.navigation?.unsubscribe(this);
+    _navigationEpoch++;
     _session.suspend();
     _game?.pauseEngine();
     _session.dispose();
@@ -121,6 +182,13 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
+                if (widget.generatedRun case final run?) ...[
+                  Text(
+                    '${run.challenge.difficulty.label} · Seed ${run.challenge.seed} · ${run.challenge.generatorVersion}',
+                    style: Theme.of(context).textTheme.labelLarge,
+                  ),
+                  const SizedBox(height: 16),
+                ],
                 Text(
                   widget.level.intro.isEmpty
                       ? 'PULSE folgt der Linie vom Startring zum Ziel. Verändere einzelne Objekte, damit der Weg frei bleibt.'
@@ -128,7 +196,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                 ),
                 const SizedBox(height: 16),
                 const Text(
-                  'Tippe ein Werkzeug an, dann ein Objekt. Du kannst Werkzeuge auch direkt auf ein Objekt ziehen. Die Zahl zeigt deine verbleibenden Einsätze.',
+                  'PULSE startet nach einem Countdown. Tippe ein Werkzeug an: Die Spielzeit steht still, während du ein Objekt wählst. Du kannst das Werkzeug auch direkt auf ein Objekt ziehen. Die Zahl zeigt deine verbleibenden Einsätze.',
                 ),
                 for (final tool in GameTool.values) ...[
                   const SizedBox(height: 16),
@@ -156,16 +224,26 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
     );
   }
 
-  String get _statusLabel => _session.suspended
+  String get _statusLabel => _session.isCountingDown
+      ? 'Start in ${_session.countdownSeconds} …'
+      : _session.selectedTool != null
+      ? 'Ziel wählen · Zeit steht'
+      : _session.suspended
       ? 'Spiel pausiert'
       : switch (_session.state.status) {
           SimulationStatus.ready => 'Bereit',
           SimulationStatus.running => 'PULSE läuft',
-          SimulationStatus.won => 'Ziel erreicht',
+          SimulationStatus.won =>
+            widget.generatedRun?.mode == GeneratedMode.daily
+                ? 'Tagesaufgabe geschafft'
+                : 'Ziel erreicht',
           SimulationStatus.lost => 'Kollision',
         };
 
   String get _message {
+    if (_session.isCountingDown) {
+      return 'Mach dich bereit. ABBRECHEN stoppt den Countdown.';
+    }
     if (_session.message != null) return _session.message!;
     if (_session.restorationNotice != null) return _session.restorationNotice!;
     if (_session.suspended) return 'Dein Lauf wartet. Setze ihn bewusst fort.';
@@ -177,11 +255,96 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
       SimulationStatus.running =>
         _session.selectedTool == null
             ? 'Werkzeug wählen, dann Objekt.'
-            : '${_toolLabel(_session.selectedTool!)}: Objekt antippen oder hierhin ziehen.',
-      SimulationStatus.won => 'Gut getimt. Der nächste Raum wartet.',
+            : '${_toolLabel(_session.selectedTool!)}: Wähle in Ruhe ein Objekt. Erneut antippen hebt die Auswahl auf.',
+      SimulationStatus.won =>
+        widget.generatedRun?.mode == GeneratedMode.daily
+            ? 'Morgen wartet die nächste Aufgabe. Du kannst diesen Raum erneut spielen.'
+            : 'Gut getimt. Der nächste Raum wartet.',
       SimulationStatus.lost =>
         'Weg blockiert. Versuche einen anderen Zeitpunkt.',
     };
+  }
+
+  String get _title {
+    final run = widget.generatedRun;
+    if (run == null) {
+      return '${widget.level.number.toString().padLeft(2, '0')} · ${widget.level.title}';
+    }
+    return run.mode == GeneratedMode.infinite
+        ? 'INFINITE ${run.index} · ${run.challenge.difficulty.label}'
+        : 'DAILY · ${run.date}';
+  }
+
+  Future<void> _nextGenerated() async {
+    final run = widget.generatedRun;
+    final modes = widget.modeController;
+    if (run == null || modes == null || _openingNext || modes.busy) return;
+    final epoch = ++_navigationEpoch;
+    final retry = _nextRequested;
+    setState(() {
+      _openingNext = true;
+      _nextRequested = true;
+      _nextError = null;
+    });
+    try {
+      await _completion;
+      final next = retry
+          ? await modes.openInfinite(run.index! + 1)
+          : await modes.next(run);
+      if (!mounted || epoch != _navigationEpoch || _route?.isCurrent != true) {
+        return;
+      }
+      if (next != null) {
+        unawaited(
+          Navigator.popAndPushNamed(
+            context,
+            '/generated-game',
+            arguments: next,
+          ),
+        );
+      } else {
+        setState(
+          () => _nextError =
+              modes.error ??
+              'Der nächste Raum konnte nicht geladen werden. Bitte versuche es erneut.',
+        );
+      }
+    } on Object {
+      if (mounted) {
+        setState(
+          () => _nextError =
+              'Der nächste Raum konnte nicht geladen werden. Bitte versuche es erneut.',
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _openingNext = false);
+    }
+  }
+
+  void _showLevels() {
+    _navigationEpoch++;
+    _session.suspend();
+    final navigation = widget.navigation;
+    if (navigation != null) {
+      navigation.showLevels(context);
+    } else {
+      unawaited(Navigator.popAndPushNamed(context, '/levels'));
+    }
+  }
+
+  void _continueAfterWin() {
+    if (widget.generatedRun?.mode == GeneratedMode.infinite) {
+      unawaited(_nextGenerated());
+      return;
+    }
+    final next = widget.catalog?.after(widget.level.id);
+    if (widget.generatedRun != null || next == null) {
+      _showLevels();
+    } else {
+      unawaited(
+        Navigator.popAndPushNamed(context, '/game', arguments: next.id),
+      );
+    }
   }
 
   @override
@@ -195,11 +358,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
         },
         child: Scaffold(
           appBar: AppBar(
-            title: Text(
-              '${widget.level.number.toString().padLeft(2, '0')} · ${widget.level.title}',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
+            title: Text(_title, maxLines: 1, overflow: TextOverflow.ellipsis),
             actions: [
               IconButton(
                 tooltip: 'Spielanleitung',
@@ -216,7 +375,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                     constraints.maxWidth >= 500;
                 final stage = Column(
                   children: [
-                    _status(theme, compact: constraints.maxHeight < 400),
+                    _status(theme, compact: constraints.maxHeight < 500),
                     Expanded(child: _stage()),
                   ],
                 );
@@ -241,7 +400,12 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                 return Column(
                   children: [
                     Expanded(child: stage),
-                    controls,
+                    ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxHeight: constraints.maxHeight * 0.55,
+                      ),
+                      child: SingleChildScrollView(child: controls),
+                    ),
                   ],
                 );
               },
@@ -259,7 +423,10 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          StorageNotice(controller: widget.controller),
+          if (widget.generatedRun == null)
+            StorageNotice(controller: widget.controller)
+          else
+            ModeStorageNotice(controller: widget.modeController!),
           Semantics(
             liveRegion: true,
             child: Text(
@@ -271,6 +438,11 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
               ),
             ),
           ),
+          if (widget.generatedRun != null && !compact)
+            Text(
+              widget.generatedRun!.challenge.difficulty.label,
+              style: theme.textTheme.labelSmall,
+            ),
           if (!compact || _session.message != null || _session.suspended)
             Semantics(
               liveRegion: _session.message != null,
@@ -312,6 +484,31 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                     ),
                   ),
                 ),
+                if (_session.isCountingDown)
+                  Positioned.fill(
+                    child: IgnorePointer(
+                      child: Center(
+                        child: Material(
+                          color: Theme.of(
+                            context,
+                          ).colorScheme.surfaceContainerHigh,
+                          shape: const CircleBorder(),
+                          child: Padding(
+                            padding: const EdgeInsets.all(24),
+                            child: Text(
+                              '${_session.countdownSeconds}',
+                              style: Theme.of(context).textTheme.displayMedium
+                                  ?.copyWith(
+                                    color: Theme.of(
+                                      context,
+                                    ).colorScheme.primary,
+                                  ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
                 Positioned.fill(
                   child: AnimatedBuilder(
                     animation: _session.frame,
@@ -397,7 +594,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
           enabled: _session.isRunning,
           label: 'Objekt ${object.label}',
           value: frozen
-              ? 'Eingefroren, ${(objectState.pauseTicks / 60).toStringAsFixed(1)} Sekunden'
+              ? 'Eingefroren, ${(objectState.pauseTicks / 60).toStringAsFixed(1)} Spielsekunden'
               : tool == null
               ? 'Werkzeug wählen'
               : valid
@@ -505,13 +702,43 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
         state.status == SimulationStatus.won ||
         state.status == SimulationStatus.lost;
     final next = widget.catalog?.after(widget.level.id);
-    final label = _session.isRunning
+    final generated = widget.generatedRun;
+    final modes = widget.modeController;
+    final nextBusy = _openingNext || (modes?.busy ?? false);
+    final won = state.status == SimulationStatus.won;
+    final hasNext =
+        generated?.mode == GeneratedMode.infinite ||
+        (generated == null && next != null);
+    final label = won
+        ? hasNext
+              ? 'WEITER'
+              : 'LEVELS'
+        : _session.isCountingDown
+        ? 'ABBRECHEN'
+        : _session.isRunning
         ? 'ANHALTEN'
         : _session.suspended
         ? 'FORTSETZEN'
         : terminal
         ? 'NEUSTART'
         : 'STARTEN';
+    final VoidCallback? primaryAction;
+    final IconData primaryIcon;
+    if (won) {
+      primaryAction = nextBusy ? null : _continueAfterWin;
+      primaryIcon = hasNext
+          ? Icons.arrow_forward_rounded
+          : Icons.grid_view_rounded;
+    } else if (_session.isCountingDown) {
+      primaryAction = _session.suspend;
+      primaryIcon = Icons.close_rounded;
+    } else if (_session.isRunning) {
+      primaryAction = _session.suspend;
+      primaryIcon = Icons.pause_circle_outline_rounded;
+    } else {
+      primaryAction = _session.startOrResume;
+      primaryIcon = Icons.play_arrow_rounded;
+    }
     return Material(
       color: theme.colorScheme.surfaceContainerLow,
       child: Padding(
@@ -535,21 +762,17 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                           ),
                           minimumSize: const Size(48, 48),
                         ),
-                        onPressed: _session.isRunning
-                            ? _session.suspend
-                            : _session.startOrResume,
-                        icon: Icon(
-                          _session.isRunning
-                              ? Icons.pause_circle_outline_rounded
-                              : Icons.play_arrow_rounded,
-                        ),
+                        onPressed: primaryAction,
+                        icon: Icon(primaryIcon),
                         label: Text(label, textAlign: TextAlign.center),
                       ),
                     ),
                     const SizedBox(width: 8),
                     IconButton.filledTonal(
-                      tooltip: 'Neustart',
-                      onPressed: _session.restart,
+                      tooltip: won ? 'Erneut spielen' : 'Neustart',
+                      onPressed: nextBusy || _nextRequested
+                          ? null
+                          : _session.restart,
                       icon: const Icon(Icons.restart_alt_rounded),
                     ),
                   ],
@@ -566,21 +789,25 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                 ),
                 if (state.status == SimulationStatus.won) ...[
                   const SizedBox(height: 4),
-                  TextButton.icon(
-                    onPressed: () => next == null
-                        ? Navigator.popAndPushNamed(context, '/levels')
-                        : Navigator.popAndPushNamed(
-                            context,
-                            '/game',
-                            arguments: next.id,
-                          ),
-                    icon: Icon(
-                      next == null
-                          ? Icons.grid_view_rounded
-                          : Icons.arrow_forward_rounded,
+                  if (generated != null) ...[
+                    if (nextBusy)
+                      const ModeLoading(
+                        label: 'Nächster Raum wird vorbereitet …',
+                      ),
+                    if (_nextError != null)
+                      ModeMessage(
+                        message: _nextError!,
+                        onRetry: nextBusy
+                            ? null
+                            : () => unawaited(_nextGenerated()),
+                      ),
+                  ],
+                  if (hasNext)
+                    TextButton.icon(
+                      onPressed: _showLevels,
+                      icon: const Icon(Icons.grid_view_rounded),
+                      label: const Text('LEVELS'),
                     ),
-                    label: Text(next == null ? 'LEVELS' : 'WEITER'),
-                  ),
                 ],
               ],
             ),

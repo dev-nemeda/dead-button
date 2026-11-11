@@ -1,0 +1,8 @@
+{
+  "serial": "emulator-5554",
+  "owned_pid": 14370,
+  "ready_for_limited_smoke": true,
+  "stop_reason": "stop requested by probe owner",
+  "owned_emulator_alive": false,
+  "elapsed_s": 1755.1
+}

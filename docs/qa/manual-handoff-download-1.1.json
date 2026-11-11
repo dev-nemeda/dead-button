@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-11",
+  "privateRepository": true,
+  "branch": "download/play-store-1.1-2026-11-11",
+  "commit": "3e3c17841ef52ceb9f0532e1d8b65839bcd092cd",
+  "httpStatus": 200,
+  "bytes": 86675067,
+  "sha256": "b3aeb5145008bc09c499fff3b0b805eda3fb2f2103ee52f7f559f2ed0a72eb08",
+  "downloadedZipCrcVerified": true,
+  "everyFileHashVerified": true,
+  "nativePhoneScreenshots": 7,
+  "bundleUnsigned": true,
+  "requiresGitHubLogin": true
+}

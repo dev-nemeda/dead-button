@@ -2,10 +2,10 @@
 
 ## Identität und Version
 
-Die Vorgabe ist `dev.nemeda.deadbutton`. Vor dem ersten Play-Upload muss der
-Eigentümer diesen Paketnamen verbindlich festlegen und seine Verfügbarkeit in
-seiner Play Console prüfen. Paketnamen sind bei Google Play eindeutig und
-dauerhaft; nach Veröffentlichung darf die Update-Identität nicht wechseln.
+Der Eigentümer hat `ch.nemeda.deadbutton` als finale Application-ID festgelegt.
+Sie ist der Standard für Builds und Release-Prüfungen. Vor dem ersten Play-Upload
+muss ihre Verfügbarkeit in der Play Console geprüft werden. Paketnamen sind
+eindeutig und dauerhaft; nach Veröffentlichung darf die Update-Identität nicht wechseln.
 Quelle: [Create and set up your app](https://support.google.com/googleplay/android-developer/answer/9859152?hl=en), abgerufen 2026-11-09.
 
 Die öffentliche Identität kann über `DEAD_BUTTON_APPLICATION_ID` oder die
@@ -13,7 +13,7 @@ Gradle-Eigenschaft `deadButtonApplicationId` gesetzt werden. Die Gradle-Eigensch
 hat Vorrang. Beispiel für eine bereits vom Eigentümer festgelegte Identität:
 
 ```sh
-DEAD_BUTTON_APPLICATION_ID=dev.nemeda.deadbutton flutter build appbundle --release
+DEAD_BUTTON_APPLICATION_ID=ch.nemeda.deadbutton flutter build appbundle --release
 ```
 
 Der Kotlin-Namespace bleibt `dev.nemeda.deadbutton`; die Manifest-Activity nennt
@@ -22,7 +22,9 @@ verändert dadurch nicht den Namen der tatsächlich vorhandenen Activity.
 Der Besitzer muss Start und Updates mit seiner finalen Identität prüfen.
 
 VersionName und VersionCode kommen aus `pubspec.yaml` über Flutter. Für diese
-Fassung ist `1.0.0+100` vorgesehen. Vor jedem Upload einen höheren, bisher unbenutzten VersionCode
+Fassung ist `1.1.0+110` vorgesehen. Laut Inhaber gibt es noch keine Play-Veröffentlichung.
+Die aktuelle [1.1-Checkliste](1.1/checklist.md) ergänzt diese Anleitung.
+Vor jedem Upload einen höheren, bisher unbenutzten VersionCode
 wählen und den gebauten Wert nachweisen; `--build-name`/`--build-number` können
 den Quellwert überschreiben. `compileSdk` und `targetSdk` sind explizit **36**;
 `minSdk` und NDK folgen der gepinnten Flutter-Version. Die tatsächlichen Werte
@@ -95,7 +97,7 @@ keine Bundle-Validierung. Mit einer separat bezogenen, geprüften offiziellen
 ```sh
 java -jar "$BUNDLETOOL_JAR" validate --bundle=build/app/outputs/bundle/release/app-release.aab
 java -jar "$BUNDLETOOL_JAR" dump manifest --bundle=build/app/outputs/bundle/release/app-release.aab --module=base > /tmp/dead-button-release-manifest.xml
-python3 tool/verify_release.py --application-id dev.nemeda.deadbutton --merged-manifest /tmp/dead-button-release-manifest.xml --aab build/app/outputs/bundle/release/app-release.aab
+python3 tool/verify_release.py --application-id ch.nemeda.deadbutton --merged-manifest /tmp/dead-button-release-manifest.xml --aab build/app/outputs/bundle/release/app-release.aab
 sha256sum build/app/outputs/bundle/release/app-release.aab
 ```
 

@@ -1,10 +1,16 @@
 # Store-Material · Vorlagen und Textentwürfe
 
-**Nicht veröffentlicht.** Die DE/EN-Texte beschreiben die geplante 1.0-Fassung
-mit 20 handgefertigten Levels. Vor Upload mit dem tatsächlich abgenommenen Build
+**Nicht veröffentlicht.** Die DE/EN-Texte beschreiben die vorbereitete 1.1-Fassung
+mit 20 Story-Levels, INFINITE und zyklischem DAILY. Vor Upload mit dem tatsächlich abgenommenen Build
 abgleichen. Anbieter-/Kontaktangaben und öffentliche Datenschutz-URL bleiben
 Eigentümeraufgaben. Die Datenschutzdateien enthalten absichtlich sichtbare
 Platzhalter und sind nicht unverändert veröffentlichbar.
+
+Die [manuelle Übergabe](handoff/README.md) enthält jetzt das AAB, Signierhilfen
+und alle Store-Dateien als Download-ZIP. Fertige PNG-Exporte liegen unter
+[final/](final/README.md), sieben echte Android-Aufnahmen unter
+[screenshots/phone/](screenshots/phone/). Die folgenden SVG-Vorlagen bleiben als
+bearbeitbare Entwurfsquellen erhalten; sie sind nicht die finalen Upload-Dateien.
 
 | Inhalt | Pfad | Status |
 | --- | --- | --- |
@@ -66,4 +72,5 @@ adb -s "$DEVICE_SERIAL" exec-out screencap -p > /tmp/dead-button-native-phone.pn
 Eine erfolgreiche ADB-Aufnahme beweist keine Spielabnahme. Screenshots visuell
 mit der installierten App vergleichen, sinnvoll benennen, passende Alt-Texte
 ergänzen und erst dann nach `store/screenshots/<locale>/` übernehmen. Dort sind
-derzeit keine echten nativen Store-Screenshots enthalten.
+seit der manuellen Übergabe echte native Store-Screenshots enthalten; genaue
+Herkunft und Prüfungen stehen im [Aufnahmemanifest](screenshots/CAPTURE-MANIFEST.json).

@@ -1,19 +1,25 @@
 Ein kleiner Eingriff im richtigen Moment verändert alles.
 
-In DEAD BUTTON beobachtest du bewegte Objekte und setzt deine Werkzeuge so ein, dass der Weg frei wird. Jeder Versuch folgt denselben Regeln. So kannst du aus einem Fehler lernen und einen anderen Zeitpunkt ausprobieren.
+PULSE bewegt sich von selbst zum Zielportal. Beobachte geometrische Räume und verändere einzelne Hindernisse, damit der Weg frei bleibt. Jeder Versuch folgt denselben Regeln.
 
 DREI WERKZEUGE
-PAUSE hält ein ausgewähltes Objekt drei Sekunden lang an.
-REWIND spult bis zu zwei Sekunden seiner aufgezeichneten Bewegung zurück.
+PAUSE hält ein Objekt drei Spielsekunden lang an.
+REWIND stellt bis zu zwei Sekunden seiner tatsächlich aufgezeichneten Bewegung wieder her.
 RESET versetzt ein Objekt in seinen Anfangszustand.
 
-Ziehe ein Werkzeug auf ein Objekt oder tippe zuerst auf das Werkzeug und dann auf sein Ziel. Du entscheidest, welche Eingabe dir liegt.
+Ziehe ein Werkzeug auf ein Objekt oder tippe erst auf das Werkzeug, dann auf sein Ziel. Während du zielst, steht die Spielzeit still. Ein Start-Countdown und das wählbare ruhige Tempo geben dir Raum zum Planen.
 
-20 HANDGEFERTIGTE LEVELS
-Vier Kapitel warten auf dich: FREEZE, REWIND, RESET und COMBINE. Jedes Kapitel bringt neue Zeitpuzzles. Im letzten Kapitel kombinierst du die Werkzeuge. Es gibt keine generierten Levels.
+STORY: 20 HANDGESTALTETE LEVELS
+FREEZE, REWIND, RESET und COMBINE führen durch vier Kapitel. Neue Werkzeuge, bewegliche Barrieren und ihre Zeitabläufe machen jeden Raum zum Puzzle.
 
-SPIELE IN DEINEM TEMPO
-Starte einen Versuch neu, kehre zu freigeschalteten Levels zurück und setze eine gespeicherte Sitzung fort. Fortschritt und Einstellungen bleiben lokal auf deinem Gerät. Wähle ein helles oder dunkles Theme und schalte Musik, Soundeffekte und Haptik getrennt ein oder aus.
+INFINITE: NEUE RÄUME
+Erspiele schrittweise weitere generierte Rätsel in vier Schwierigkeitsstufen. Der Spielkern prüft ihre Lösungen. Freigeschaltete Räume bleiben lokal gespeichert und erneut spielbar. Geprüfte mitgelieferte Aufgaben dienen als Reserve, falls die Erzeugung länger dauert. Aufgaben und Lösungsstrategien können sich wiederholen.
 
-OFFLINE SPIELBAR
-Ohne Konto, Werbung, In-App-Käufe, Analyse-Telemetrie oder Cloud-Anbindung. Alle Spielinhalte und Audiodateien sind enthalten. Zum Spielen brauchst du keine Internetverbindung.
+DAILY: EINE AUFGABE PRO TAG
+Eine freiwillige Herausforderung nach UTC-Kalendertag, ganz offline. Der feste Katalog umfasst 366 Aufgaben und wiederholt sich zyklisch. Die Geräteuhr bestimmt den Tag; es gibt keine globale Rangliste.
+
+DEIN SPIELGEFÜHL
+Setze gespeicherte Läufe fort. Wähle Systemdesign, Hell oder Dunkel. Musik, Soundeffekte, Haptik und reduzierte Animationen sind unabhängig einstellbar. Das Spiel funktioniert vollständig stumm.
+
+OFFLINE UND WERBEFREI
+Kein Konto, keine Werbung, In-App-Käufe, Abonnements, Analyse-Telemetrie oder Cloud-Anbindung. Alle Inhalte und Audiodateien sind enthalten. Fortschritt, Level und Einstellungen bleiben auf deinem Gerät.

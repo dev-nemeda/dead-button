@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="500" viewBox="0 0 1024 500" role="img" aria-labelledby="title desc">
+  <title id="title">DEAD BUTTON · PAUSE · REWIND · RESET</title>
+  <desc id="desc">Markengrafik mit PULSE, Pausenzeichen und geometrischem Weg. Keine Gameplay-Aufnahme.</desc>
+  <rect width="1024" height="500" fill="#10131A"/>
+  <path d="M64 306H292V118H420" fill="none" stroke="#33414D" stroke-width="3"/>
+  <circle cx="196" cy="306" r="64" fill="#7EE3D1"/>
+  <path d="M340 210H364V366H340ZM388 210H412V366H388Z" fill="#BAA7F5"/>
+  <text x="490" y="222" fill="#F0F3F6" font-family="DejaVu Sans" font-size="56" font-weight="700">DEAD</text>
+  <text x="490" y="286" fill="#F0F3F6" font-family="DejaVu Sans" font-size="56" font-weight="700">BUTTON</text>
+  <text x="490" y="339" fill="#7EE3D1" font-family="DejaVu Sans" font-size="22">PAUSE · REWIND · RESET</text>
+</svg>

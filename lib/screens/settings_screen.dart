@@ -4,12 +4,19 @@ import 'package:flutter/material.dart';
 
 import '../app/app_controller.dart';
 import '../design/layout.dart';
+import '../modes/mode_controller.dart';
 import '../settings/app_settings.dart';
+import 'mode_widgets.dart';
 import 'storage_notice.dart';
 
 class SettingsScreen extends StatelessWidget {
-  const SettingsScreen({required this.controller, super.key});
+  const SettingsScreen({
+    required this.controller,
+    this.modeController,
+    super.key,
+  });
   final AppController controller;
+  final ModeController? modeController;
 
   Future<void> _confirmReset(BuildContext context) async {
     final confirmed = await showDialog<bool>(
@@ -19,9 +26,11 @@ class SettingsScreen extends StatelessWidget {
           : null,
       builder: (context) => AlertDialog(
         title: const Text('Spielstand zurücksetzen?'),
-        content: const SingleChildScrollView(
+        content: SingleChildScrollView(
           child: Text(
-            'Deine abgeschlossenen Levels und der unterbrochene Lauf werden gelöscht. Du beginnst wieder bei Level 1. Deine Einstellungen bleiben erhalten.',
+            modeController == null
+                ? 'Deine abgeschlossenen Levels und der unterbrochene Lauf werden gelöscht. Du beginnst wieder bei Level 1. Deine Einstellungen bleiben erhalten.'
+                : 'Dein Fortschritt und alle gespeicherten Läufe in STORY, INFINITE und DAILY werden gelöscht. Du beginnst wieder bei Level 1. Deine Einstellungen bleiben erhalten.',
           ),
         ),
         actions: [
@@ -41,11 +50,13 @@ class SettingsScreen extends StatelessWidget {
     );
     if (confirmed != true) return;
     final saved = await controller.resetProgress();
+    final modes = modeController;
+    if (modes != null) await modes.resetProgress();
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            saved
+            saved && modes?.saveError == null
                 ? 'Spielstand zurückgesetzt. Level 1 ist bereit.'
                 : 'Für diese Sitzung zurückgesetzt. Bitte wiederhole das Speichern.',
           ),
@@ -56,7 +67,7 @@ class SettingsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
-    listenable: controller,
+    listenable: Listenable.merge([controller, modeController]),
     builder: (context, _) {
       final settings = controller.settings;
       void update(AppSettings value) =>
@@ -70,6 +81,8 @@ class SettingsScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 StorageNotice(controller: controller),
+                if (modeController != null)
+                  ModeStorageNotice(controller: modeController!),
                 Text(
                   'Dein Spielgefühl.',
                   style: Theme.of(context).textTheme.headlineLarge,
@@ -109,6 +122,31 @@ class SettingsScreen extends StatelessWidget {
                   onChanged: (value) {
                     if (value != null) update(settings.copyWith(theme: value));
                   },
+                ),
+                const SizedBox(height: 32),
+                Text(
+                  'Spieltempo',
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+                const SizedBox(height: 12),
+                DropdownButtonFormField<GameTempo>(
+                  initialValue: settings.tempo,
+                  isExpanded: true,
+                  decoration: const InputDecoration(
+                    labelText: 'Tempo',
+                    border: OutlineInputBorder(),
+                  ),
+                  items: [
+                    for (final tempo in GameTempo.values)
+                      DropdownMenuItem(value: tempo, child: Text(tempo.label)),
+                  ],
+                  onChanged: (value) {
+                    if (value != null) update(settings.copyWith(tempo: value));
+                  },
+                ),
+                const SizedBox(height: 12),
+                const Text(
+                  'Ruhig gibt dir mehr Zeit. Während du ein Werkzeugziel wählst, steht die Spielzeit in beiden Tempi still.',
                 ),
                 const SizedBox(height: 32),
                 Text(
@@ -212,7 +250,7 @@ class SettingsScreen extends StatelessWidget {
                   subtitle: const Text('Offline auf deinem Gerät'),
                   children: const [
                     Text(
-                      'DEAD BUTTON speichert Einstellungen, Fortschritt und den unterbrochenen Lauf ausschließlich auf deinem Gerät. Keine Daten werden übertragen. Es gibt keine Analyse, Werbung, Konten oder Cloud-Speicherung.',
+                      'DEAD BUTTON speichert Einstellungen, Fortschritt, erzeugte Level und unterbrochene Läufe ausschließlich auf deinem Gerät. Für DAILY bleiben Datum, Abschluss und Versuche lokal gespeichert. Keine Daten werden übertragen. Es gibt keine Analyse, Werbung, Konten oder Cloud-Speicherung.',
                     ),
                     SizedBox(height: 12),
                     Text(
@@ -222,7 +260,7 @@ class SettingsScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 32),
                 Text(
-                  'DEAD BUTTON · 1.0.0',
+                  'DEAD BUTTON · 1.1.0',
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
               ],

@@ -66,6 +66,9 @@ Future<GameSession> mountGame(
         levelOrder: ['interaction'],
       );
   if (controller == null) addTearDown(ownedController.dispose);
+  await ownedController.updateSettings(
+    ownedController.settings.copyWith(tempo: GameTempo.original),
+  );
   await tester.pumpWidget(
     MaterialApp(
       theme: AppTheme.forBrightness(Brightness.dark),
@@ -263,7 +266,7 @@ void main() {
   ) async {
     final session = await mountGame(tester);
     await tester.tap(find.text('STARTEN'));
-    await tester.pump();
+    await tester.pump(const Duration(seconds: 3));
     await tester.tap(find.byKey(const ValueKey('tool-pause')));
     await tester.pump();
     expect(session.selectedTool, GameTool.pause);
@@ -288,7 +291,7 @@ void main() {
   ) async {
     final session = await mountGame(tester);
     await tester.tap(find.text('STARTEN'));
-    await tester.pump();
+    await tester.pump(const Duration(seconds: 3));
     final start = tester.getCenter(find.byKey(const ValueKey('tool-reset')));
     final target = tester.getCenter(find.byKey(const ValueKey('target-b2')));
     await tester.dragFrom(start, target - start);
@@ -313,7 +316,7 @@ void main() {
     );
     final session = await mountGame(tester, controller: controller);
     await tester.tap(find.text('STARTEN'));
-    await tester.pump();
+    await tester.pump(const Duration(seconds: 3));
     expect(find.byType(Draggable<GameTool>), findsNothing);
     await tester.tap(find.byKey(const ValueKey('tool-rewind')));
     await tester.pump();
@@ -335,7 +338,7 @@ void main() {
       addTearDown(controller.dispose);
       final session = await mountGame(tester, controller: controller);
       await tester.tap(find.text('STARTEN'));
-      await tester.pump();
+      await tester.pump(const Duration(seconds: 3));
       session.advance(0.1);
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
       await tester.pump();
@@ -364,7 +367,7 @@ void main() {
   ) async {
     final session = await mountGame(tester);
     await tester.tap(find.text('STARTEN'));
-    await tester.pump();
+    await tester.pump(const Duration(seconds: 3));
     session.advance(0.1);
     await tester.pump();
     final room = tester.getRect(find.byKey(const ValueKey('game-scene')));
@@ -404,7 +407,7 @@ void main() {
         });
         final session = await mountGame(tester, level: close);
         await tester.tap(find.text('STARTEN'));
-        await tester.pump();
+        await tester.pump(const Duration(seconds: 3));
         if (mode == 'tap') {
           await tester.tap(find.byKey(const ValueKey('tool-pause')));
           await tester.pump();
@@ -458,7 +461,7 @@ void main() {
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       final session = await mountGame(tester);
       await tester.tap(find.text('STARTEN'));
-      await tester.pump();
+      await tester.pump(const Duration(seconds: 3));
       for (var i = 0; i < 54; i++) {
         session.advance(0.25);
       }

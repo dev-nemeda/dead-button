@@ -2,6 +2,14 @@ enum AppThemeMode { system, light, dark }
 
 enum InputMode { hybrid, tapOnly }
 
+enum GameTempo {
+  calm,
+  original;
+
+  double get factor => this == calm ? 0.7 : 1.0;
+  String get label => this == calm ? 'Ruhig' : 'Original';
+}
+
 final class AppSettings {
   const AppSettings({
     this.theme = AppThemeMode.system,
@@ -10,6 +18,7 @@ final class AppSettings {
     this.haptics = true,
     this.reduceMotion = false,
     this.inputMode = InputMode.hybrid,
+    this.tempo = GameTempo.calm,
   });
 
   factory AppSettings.fromJson(Map<String, dynamic> json) => AppSettings(
@@ -21,6 +30,7 @@ final class AppSettings {
     inputMode: InputMode.values.byName(
       json['inputMode'] as String? ?? 'hybrid',
     ),
+    tempo: GameTempo.values.byName(json['tempo'] as String? ?? 'calm'),
   );
 
   final AppThemeMode theme;
@@ -29,6 +39,7 @@ final class AppSettings {
   final bool haptics;
   final bool reduceMotion;
   final InputMode inputMode;
+  final GameTempo tempo;
 
   AppSettings copyWith({
     AppThemeMode? theme,
@@ -37,6 +48,7 @@ final class AppSettings {
     bool? haptics,
     bool? reduceMotion,
     InputMode? inputMode,
+    GameTempo? tempo,
   }) => AppSettings(
     theme: theme ?? this.theme,
     music: music ?? this.music,
@@ -44,6 +56,7 @@ final class AppSettings {
     haptics: haptics ?? this.haptics,
     reduceMotion: reduceMotion ?? this.reduceMotion,
     inputMode: inputMode ?? this.inputMode,
+    tempo: tempo ?? this.tempo,
   );
 
   Map<String, Object?> toJson() => {
@@ -53,5 +66,6 @@ final class AppSettings {
     'haptics': haptics,
     'reduceMotion': reduceMotion,
     'inputMode': inputMode.name,
+    'tempo': tempo.name,
   };
 }

@@ -18,6 +18,7 @@ Fortschritt, Einstellungen und fortsetzbare Spielsitzung bleiben lokal.
 Die Phase-2-Anforderung mit 20 Levels ersetzt die frühere Phase-1-Begrenzung;
 ein Levelgenerator gehört weiterhin nicht zum Umfang.
 
-`dev.nemeda.deadbutton` ist die konfigurierbare Vorgabe, keine bestätigte
-Play-Console-Reservierung. Der Eigentümer muss Identität, Anbieterangaben,
-Datenschutzkontakt, Veröffentlichungsgebiete und finale Assets bestätigen.
+Der Eigentümer hat **`ch.nemeda.deadbutton`** als finale Application-ID festgelegt.
+Sie ist in Build-Konfiguration und Release-Prüfung als Standard eingetragen.
+Die Play-Console-Verfügbarkeit, Anbieterangaben, Datenschutzkontakt,
+Veröffentlichungsgebiete und finale Assets bleiben zu prüfen.

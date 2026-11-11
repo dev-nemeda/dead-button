@@ -1,0 +1,10 @@
+base/lib/arm64-v8a/libapp.so: PT_LOAD alignments [65536, 65536, 65536]
+base/lib/arm64-v8a/libdartjni.so: PT_LOAD alignments [16384, 16384, 16384]
+base/lib/arm64-v8a/libdatastore_shared_counter.so: PT_LOAD alignments [16384, 16384, 16384, 16384]
+base/lib/arm64-v8a/libflutter.so: PT_LOAD alignments [65536, 65536, 65536]
+base/lib/x86_64/libapp.so: PT_LOAD alignments [65536, 65536, 65536]
+base/lib/x86_64/libdartjni.so: PT_LOAD alignments [16384, 16384, 16384]
+base/lib/x86_64/libdatastore_shared_counter.so: PT_LOAD alignments [16384, 16384, 16384, 16384]
+base/lib/x86_64/libflutter.so: PT_LOAD alignments [65536, 65536, 65536]
+PASS: static 16KB PT_LOAD alignment in 8 64-bit libraries.
+NOT CHECKED: 16KB-page runtime, device performance, APK ZIP alignment or production signing.

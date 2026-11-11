@@ -7,23 +7,28 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import '../design/app_theme.dart';
 import '../levels/level_definition.dart';
 import '../levels/level_catalog.dart';
+import '../modes/mode_controller.dart';
 import '../screens/game_screen.dart';
 import '../screens/home_screen.dart';
+import '../screens/infinite_history_screen.dart';
 import '../screens/levels_screen.dart';
 import '../screens/settings_screen.dart';
 import '../settings/app_settings.dart';
 import 'app_controller.dart';
+import 'app_navigation.dart';
 
 class DeadButtonApp extends StatefulWidget {
   const DeadButtonApp({
     required this.controller,
     required this.level,
     this.catalog,
+    this.modeController,
     super.key,
   });
   final AppController controller;
   final LevelDefinition level;
   final LevelCatalog? catalog;
+  final ModeController? modeController;
 
   @override
   State<DeadButtonApp> createState() => _DeadButtonAppState();
@@ -31,10 +36,20 @@ class DeadButtonApp extends StatefulWidget {
 
 class _DeadButtonAppState extends State<DeadButtonApp>
     with WidgetsBindingObserver {
+  final _navigation = AppNavigation();
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    unawaited(widget.modeController?.initialize());
+  }
+
+  @override
+  void didUpdateWidget(DeadButtonApp oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.modeController != widget.modeController) {
+      unawaited(widget.modeController?.initialize());
+    }
   }
 
   @override
@@ -59,6 +74,7 @@ class _DeadButtonAppState extends State<DeadButtonApp>
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: widget.controller,
     builder: (context, _) => MaterialApp(
+      navigatorObservers: [_navigation],
       title: 'DEAD BUTTON',
       debugShowCheckedModeBanner: false,
       locale: const Locale('de'),
@@ -109,12 +125,39 @@ class _DeadButtonAppState extends State<DeadButtonApp>
         switch (settings.name) {
           case '/levels':
             screen = LevelsScreen(
+              navigation: _navigation,
               controller: widget.controller,
               level: widget.level,
               catalog: catalog,
+              modeController: widget.modeController,
+              initialInfinite: settings.arguments == GeneratedMode.infinite,
             );
           case '/settings':
-            screen = SettingsScreen(controller: widget.controller);
+            screen = SettingsScreen(
+              controller: widget.controller,
+              modeController: widget.modeController,
+            );
+          case '/infinite-history':
+            final modes = widget.modeController;
+            screen = modes == null
+                ? LevelsScreen(controller: widget.controller, catalog: catalog)
+                : InfiniteHistoryScreen(controller: modes);
+          case '/generated-game':
+            final modes = widget.modeController;
+            final run = settings.arguments;
+            screen = modes != null && run is GeneratedRun
+                ? GameScreen(
+                    navigation: _navigation,
+                    controller: widget.controller,
+                    level: run.challenge.level,
+                    modeController: modes,
+                    generatedRun: run,
+                  )
+                : LevelsScreen(
+                    controller: widget.controller,
+                    catalog: catalog,
+                    modeController: modes,
+                  );
           case '/game':
             final id = settings.arguments is String
                 ? settings.arguments! as String
@@ -126,10 +169,12 @@ class _DeadButtonAppState extends State<DeadButtonApp>
                 controller: widget.controller,
                 level: widget.level,
                 catalog: catalog,
+                modeController: widget.modeController,
               );
             } else {
               unawaited(widget.controller.beginLevel(id));
               screen = GameScreen(
+                navigation: _navigation,
                 controller: widget.controller,
                 level: level,
                 catalog: catalog,
@@ -139,6 +184,7 @@ class _DeadButtonAppState extends State<DeadButtonApp>
             screen = HomeScreen(
               controller: widget.controller,
               level: widget.level,
+              modeController: widget.modeController,
             );
         }
         return _AppPageRoute(

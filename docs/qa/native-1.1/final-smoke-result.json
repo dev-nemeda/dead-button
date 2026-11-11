@@ -1,0 +1,13 @@
+{
+  "apk_sha256": "9c28f0f30bdbbe251b97a7e94e88c254cb019907ea2fea6f64aff3852c8d3967",
+  "source_commit": "05c9206",
+  "serial": "emulator-5554",
+  "software_atd": true,
+  "background_android_anrs_observed": true,
+  "formal_native_acceptance": false,
+  "device_facts": "36\n4096\nx86_64\nAndroid/sdk_slim_x86_64/emu64x:16/BE2A.250530.027/13847098:userdebug/test-keys\nService package: found\nService activity: found\nService window: found\n",
+  "launch_requested_utc": "2026-11-10T12:23:41.716902+00:00",
+  "seeded_100_snapshot_preserved_in_final_110": true,
+  "seed_provenance": "Explicit QA fixture; no earned gameplay claim",
+  "android_displayed_event_seen": true
+}

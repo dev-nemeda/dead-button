@@ -201,17 +201,28 @@ final class SceneRenderer {
     int tick,
   ) {
     final vertical = object.axis == MotionAxis.vertical;
-    canvas.drawLine(
-      vertical
-          ? Offset(object.fixed.toDouble(), object.min.toDouble())
-          : Offset(object.min.toDouble(), object.fixed.toDouble()),
-      vertical
-          ? Offset(object.fixed.toDouble(), object.max.toDouble())
-          : Offset(object.max.toDouble(), object.fixed.toDouble()),
-      Paint()
-        ..color = colors.outlineVariant
-        ..strokeWidth = 2,
-    );
+    if (object.isRotating) {
+      canvas.drawCircle(
+        Offset(object.fixed.toDouble(), object.min.toDouble()),
+        object.height / 2,
+        Paint()
+          ..color = colors.outlineVariant
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2,
+      );
+    } else {
+      canvas.drawLine(
+        vertical
+            ? Offset(object.fixed.toDouble(), object.min.toDouble())
+            : Offset(object.min.toDouble(), object.fixed.toDouble()),
+        vertical
+            ? Offset(object.fixed.toDouble(), object.max.toDouble())
+            : Offset(object.max.toDouble(), object.fixed.toDouble()),
+        Paint()
+          ..color = colors.outlineVariant
+          ..strokeWidth = 2,
+      );
+    }
     final frozen = state.pauseTicks > 0;
     final recent =
         state.lastTool != null &&
@@ -233,6 +244,19 @@ final class SceneRenderer {
         : recent && state.lastTool == GameTool.reset
         ? colors.onPrimary
         : colors.onTertiary;
+    if (object.isRotating) {
+      _paintRotor(
+        canvas,
+        object,
+        state,
+        tick,
+        color: color,
+        onColor: onColor,
+        effectColor: effectColor,
+        recent: recent,
+      );
+      return;
+    }
     final rect = object.rectAtTick(state.motionTick);
     final shape = Rect.fromLTWH(rect.left, rect.top, rect.width, rect.height);
     canvas.drawRRect(
@@ -279,6 +303,75 @@ final class SceneRenderer {
       canvas.drawLine(center - axis, center + axis, stroke);
       canvas.drawLine(center + axis, center + wing, stroke);
       canvas.drawLine(center + axis, center - wing, stroke);
+    }
+  }
+
+  void _paintRotor(
+    Canvas canvas,
+    ObjectDefinition object,
+    ObjectState state,
+    int tick, {
+    required Color color,
+    required Color onColor,
+    required Color effectColor,
+    required bool recent,
+  }) {
+    final position = object.positionAtTick(state.motionTick);
+    final center = Offset(position.x.toDouble(), position.y.toDouble());
+    final direction = object.rotationVectorAtTick(state.motionTick);
+    final halfLine = (object.height - object.width) / 2;
+    final end = Offset(
+      direction.x * halfLine / 1024,
+      direction.y * halfLine / 1024,
+    );
+    if (recent && !reduceMotion) {
+      final expansion = (tick - state.lastToolTick) * 1.5 + 8;
+      canvas.drawLine(
+        center - end,
+        center + end,
+        Paint()
+          ..color = effectColor.withValues(
+            alpha: (1 - (tick - state.lastToolTick) / 24) * 0.35,
+          )
+          ..strokeWidth = object.width + expansion * 2
+          ..strokeCap = StrokeCap.round,
+      );
+    }
+    canvas.drawLine(
+      center - end,
+      center + end,
+      Paint()
+        ..color = state.activated ? color : color.withValues(alpha: 0.6)
+        ..strokeWidth = object.width.toDouble()
+        ..strokeCap = StrokeCap.round,
+    );
+    final stroke = Paint()
+      ..color = onColor
+      ..strokeWidth = 3
+      ..strokeCap = StrokeCap.round;
+    if (state.pauseTicks > 0) {
+      for (final x in [-4.0, 4.0]) {
+        canvas.drawLine(center + Offset(x, -6), center + Offset(x, 6), stroke);
+      }
+    } else {
+      canvas.drawCircle(
+        center,
+        math.min(6, object.width / 4),
+        Paint()..color = onColor,
+      );
+      // A stationary clockwise cue remains legible with reduced motion too.
+      final radius = object.height / 2 + 8;
+      final orbit = Rect.fromCircle(center: center, radius: radius);
+      final arrow = Paint()
+        ..color = color
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3
+        ..strokeCap = StrokeCap.round;
+      canvas.drawArc(orbit, -math.pi / 2 - 0.35, 0.7, false, arrow);
+      final tip =
+          center + Offset(radius * math.sin(0.35), -radius * math.cos(0.35));
+      canvas.drawLine(tip, tip + const Offset(-8, -7), arrow);
+      canvas.drawLine(tip, tip + const Offset(-10, 4), arrow);
     }
   }
 

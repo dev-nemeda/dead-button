@@ -1,7 +1,7 @@
 name: dead_button
 description: An offline puzzle where the interface becomes the game.
 publish_to: none
-version: 1.0.0+100
+version: 1.1.0+110
 
 environment:
   sdk: '>=3.11.0 <4.0.0'
@@ -26,3 +26,4 @@ flutter:
   assets:
     - assets/levels/
     - assets/audio/
+    - assets/generated/g1/

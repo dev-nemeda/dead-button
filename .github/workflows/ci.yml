@@ -16,7 +16,7 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -32,6 +32,12 @@ jobs:
       - run: dart format --output=none --set-exit-if-changed lib test
       - run: flutter analyze
       - run: flutter test --coverage
+      - name: Benchmark 1000 generated candidates
+        timeout-minutes: 15
+        run: dart run tool/generation_benchmark.dart --count 1000 --output build/reports/generation-benchmark.json
+      - name: Verify frozen generator archive
+        timeout-minutes: 15
+        run: dart run tool/build_generated_assets.dart --verify
       - run: python3 -m unittest discover -s tool -p 'test_*.py'
       - run: python3 tool/verify_release.py
       - run: flutter build apk --debug
@@ -47,10 +53,11 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dead-button-1.0-checks
+          name: dead-button-1.1-checks
           if-no-files-found: ignore
           path: |
             coverage/lcov.info
+            build/reports/
             pubspec.lock
             build/app/outputs/flutter-apk/app-debug.apk
             build/app/outputs/bundle/release/app-release.aab

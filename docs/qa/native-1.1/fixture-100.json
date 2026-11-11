@@ -1,0 +1,30 @@
+{
+  "provenance": "Explicit QA fixture, not earned by gameplay",
+  "app_version_code": 100,
+  "serial": "emulator-5554",
+  "legacy_key": "flutter.dead_button.snapshot",
+  "snapshot": {
+    "schemaVersion": 2,
+    "settings": {
+      "theme": "dark",
+      "music": false,
+      "soundEffects": false,
+      "haptics": false,
+      "reduceMotion": true,
+      "inputMode": "tapOnly",
+      "tempo": "original"
+    },
+    "completed": [
+      "first_contact"
+    ],
+    "unlocked": [
+      "first_contact",
+      "level_02"
+    ],
+    "currentLevelId": "level_02",
+    "activeRun": null
+  },
+  "setting_compatibility": {
+    "tempo": "Additional forward-setting field unknown to 1.0; Original was observed only in 1.1 UI. This is not evidence of an old 1.0 tempo control."
+  }
+}

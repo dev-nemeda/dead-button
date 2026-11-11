@@ -3,13 +3,20 @@ import 'package:flutter/material.dart';
 import '../app/app_controller.dart';
 import '../design/layout.dart';
 import '../levels/level_definition.dart';
+import '../modes/mode_controller.dart';
 import 'pulse_preview.dart';
 import 'storage_notice.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({required this.controller, required this.level, super.key});
+  const HomeScreen({
+    required this.controller,
+    required this.level,
+    this.modeController,
+    super.key,
+  });
   final AppController controller;
   final LevelDefinition level;
+  final ModeController? modeController;
 
   @override
   Widget build(BuildContext context) {
@@ -57,7 +64,10 @@ class HomeScreen extends StatelessWidget {
                       ),
                     ],
                   );
-                  final actions = _Actions(controller: controller);
+                  final actions = _Actions(
+                    controller: controller,
+                    hasModes: modeController != null,
+                  );
                   if (constraints.maxWidth >= AppSpace.wide) {
                     return Row(
                       crossAxisAlignment: CrossAxisAlignment.center,
@@ -116,8 +126,9 @@ class HomeScreen extends StatelessWidget {
 }
 
 class _Actions extends StatelessWidget {
-  const _Actions({required this.controller});
+  const _Actions({required this.controller, required this.hasModes});
   final AppController controller;
+  final bool hasModes;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -150,6 +161,16 @@ class _Actions extends StatelessWidget {
         icon: const Icon(Icons.grid_view_rounded),
         label: const Text('LEVELS'),
       ),
+      if (hasModes) ...[
+        const SizedBox(height: 8),
+        Text(
+          'STORY · INFINITE · DAILY',
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.labelMedium?.copyWith(
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
+        ),
+      ],
       const SizedBox(height: 8),
       TextButton.icon(
         onPressed: () => Navigator.pushNamed(context, '/settings'),

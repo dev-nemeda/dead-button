@@ -11,6 +11,10 @@ import 'audio/feedback_service.dart';
 import 'audio/local_audio_backend.dart';
 import 'design/app_theme.dart';
 import 'levels/level_catalog.dart';
+import 'modes/generation_service.dart';
+import 'modes/mode_controller.dart';
+import 'modes/mode_repository.dart';
+import 'modes/mode_store.dart';
 import 'storage/app_repository.dart';
 import 'storage/preferences_store.dart';
 
@@ -33,11 +37,18 @@ Future<void> main() async {
       FeedbackService(LocalAudioBackend()),
       levelOrder: catalog.ids,
     );
+    final modeController = ModeController(
+      repository: ModeRepository(
+        PreferencesModeStore(SharedPreferencesAsync()),
+      ),
+      service: GenerationService(assetLoader: rootBundle.loadString),
+    );
     runApp(
       DeadButtonApp(
         controller: controller,
         level: catalog.levels.first,
         catalog: catalog,
+        modeController: modeController,
       ),
     );
   } on Object {

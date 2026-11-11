@@ -15,7 +15,7 @@ import zipfile
 
 
 ANDROID = "{http://schemas.android.com/apk/res/android}"
-MINIMUM_TARGET = 36  # Official requirement checked on 2026-11-09.
+MINIMUM_TARGET = 36  # Official requirement checked on 2026-11-10; docs/release/1.1/requirements.md.
 LAUNCHER = "dev.nemeda.deadbutton.MainActivity"
 FALSE_VALUES = {"false", "0", "0x0"}
 ALLOWED_PERMISSIONS = {"android.permission.VIBRATE"}
@@ -23,7 +23,7 @@ ALLOWED_PERMISSIONS = {"android.permission.VIBRATE"}
 SIGNATURE_LEVELS = {"signature", "0x00000002"}
 
 
-def inspect_manifest(path, application_id=None, *, require_sdk=True, version="1.0.0", version_code=100):
+def inspect_manifest(path, application_id=None, *, require_sdk=True, version="1.1.0", version_code=110):
     """Return findings from a source/merged XML manifest, including dependencies."""
     issues = []
     try:
@@ -174,9 +174,9 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--merged-manifest", type=Path, help="Text XML from processReleaseMainManifest or bundletool dump manifest")
-    parser.add_argument("--application-id", default="dev.nemeda.deadbutton", help="Owner-finalized identity expected in the built manifest")
-    parser.add_argument("--version", default="1.0.0")
-    parser.add_argument("--version-code", type=int, default=100, help="Expected release build number; separately check Play Console uniqueness")
+    parser.add_argument("--application-id", default="ch.nemeda.deadbutton", help="Owner-finalized identity expected in the built manifest")
+    parser.add_argument("--version", default="1.1.0")
+    parser.add_argument("--version-code", type=int, default=110, help="Expected release build number; separately check Play Console uniqueness")
     parser.add_argument("--aab", type=Path, help="Unsigned review AAB; signed upload artifacts are intentionally rejected")
     args = parser.parse_args(argv)
     issues = inspect_sources(args.root)
