@@ -1,0 +1,20 @@
+00:40 +626: /workspace/dead-button/test/generated_assets_test.dart: archived proof level-347.json wins, needs every action, and tolerates mixed boundaries
+00:40 +627: /workspace/dead-button/test/generated_assets_test.dart: archived proof level-348.json wins, needs every action, and tolerates mixed boundaries
+00:40 +628: /workspace/dead-button/test/generated_assets_test.dart: archived proof level-349.json wins, needs every action, and tolerates mixed boundaries
+00:40 +629: /workspace/dead-button/test/generated_assets_test.dart: archived proof level-350.json wins, needs every action, and tolerates mixed boundaries
+00:40 +630: /workspace/dead-button/test/generated_assets_test.dart: archived proof level-351.json wins, needs every action, and tolerates mixed boundaries
+00:40 +631: /workspace/dead-button/test/generated_assets_test.dart: archived proof level-352.json wins, needs every action, and tolerates mixed boundaries
+00:40 +632: /workspace/dead-button/test/generated_assets_test.dart: archived proof level-353.json wins, needs every action, and tolerates mixed boundaries
+00:40 +633: /workspace/dead-button/test/generated_assets_test.dart: archived proof level-354.json wins, needs every action, and tolerates mixed boundaries
+00:40 +634: /workspace/dead-button/test/generated_assets_test.dart: archived proof level-355.json wins, needs every action, and tolerates mixed boundaries
+00:40 +635: /workspace/dead-button/test/generated_assets_test.dart: archived proof level-356.json wins, needs every action, and tolerates mixed boundaries
+00:40 +636: /workspace/dead-button/test/generated_assets_test.dart: archived proof level-357.json wins, needs every action, and tolerates mixed boundaries
+00:40 +637: /workspace/dead-button/test/generated_assets_test.dart: archived proof level-358.json wins, needs every action, and tolerates mixed boundaries
+00:40 +638: /workspace/dead-button/test/generated_assets_test.dart: archived proof level-359.json wins, needs every action, and tolerates mixed boundaries
+00:40 +639: /workspace/dead-button/test/generated_assets_test.dart: archived proof level-360.json wins, needs every action, and tolerates mixed boundaries
+00:40 +640: /workspace/dead-button/test/generated_assets_test.dart: archived proof level-361.json wins, needs every action, and tolerates mixed boundaries
+00:40 +641: /workspace/dead-button/test/generated_assets_test.dart: archived proof level-362.json wins, needs every action, and tolerates mixed boundaries
+00:40 +642: /workspace/dead-button/test/generated_assets_test.dart: archived proof level-363.json wins, needs every action, and tolerates mixed boundaries
+00:41 +643: /workspace/dead-button/test/generated_assets_test.dart: archived proof level-364.json wins, needs every action, and tolerates mixed boundaries
+00:41 +644: /workspace/dead-button/test/generated_assets_test.dart: archived proof level-365.json wins, needs every action, and tolerates mixed boundaries
+00:41 +645: All tests passed!

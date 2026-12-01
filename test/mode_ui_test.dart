@@ -18,6 +18,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/fixtures.dart';
+import 'support/success_controls.dart';
 
 void main() {
   test(
@@ -134,6 +135,7 @@ void main() {
     await _win(tester, game.session);
     await tester.pump();
     expect(modes.infiniteCompleted, {1});
+    expectSuccessControls(tester, hasNext: true);
     expect(story.progress.completed, isEmpty);
     expect(
       find.descendant(
@@ -160,6 +162,7 @@ void main() {
     expect(modes.daily.completed, isTrue);
     expect(modes.daily.attempts, 1);
     expect(find.textContaining('Tagesaufgabe geschafft'), findsOneWidget);
+    expectSuccessControls(tester, hasNext: false);
     expect(find.text('WEITER'), findsNothing);
     expect(story.progress.completed, isEmpty);
     expect(story.unlockedLevelIds, {'first_contact'});
@@ -170,7 +173,7 @@ void main() {
       ),
       findsOneWidget,
     );
-    await tester.tap(find.byTooltip('Erneut spielen'));
+    await tester.tap(find.byKey(const ValueKey('replay-game-action')));
     await tester.pump();
     await _win(tester, game.session);
     expect(modes.daily.attempts, 2);
@@ -646,9 +649,8 @@ void main() {
       expect(find.text('WEITER').hitTestable(), findsOneWidget);
       for (final key in [
         'primary-game-action',
-        'tool-pause',
-        'tool-rewind',
-        'tool-reset',
+        'success-levels-action',
+        'replay-game-action',
       ]) {
         final control = find.byKey(ValueKey(key));
         await tester.ensureVisible(control);

@@ -11,8 +11,9 @@ Alles ist offline spielbar.
 
 Version **1.1.0+110** · Flutter / Dart / Flame · Material Design 3.
 
-Der aktuelle Prüfstand und die offenen Freigaben stehen in
-[docs/verification-1.1.md](docs/verification-1.1.md). Laut Inhaber ist noch keine
+Der aktuelle Prüfstand steht im
+[Bericht zur Erfolgsbedienung](docs/verification-playtest-ux.md), die offenen
+Freigaben im [1.1-Prüfbericht](docs/verification-1.1.md). Laut Inhaber ist noch keine
 Version in Play Console veröffentlicht. Ein technisch gebautes, unsigniertes
 Bundle ist noch keine Store-Veröffentlichungsfreigabe.
 
@@ -41,10 +42,7 @@ flutter pub get
 Die direkten Bibliotheken sind unverändert und exakt gepinnt: Flame 1.38.2,
 shared_preferences 2.5.6 und audioplayers 6.8.1. `pubspec.lock` pinnt auch die
 transitiven Abhängigkeiten. Lokale SDK-Pfade und Signierdateien bleiben außerhalb
-von Git. In dieser Cloud aktiviert
-`source /workspace/scratch/dead-button-tools/env.sh` die installierten Werkzeuge
-und Workspace-Caches; das ist eine lokale Hilfe, keine App-Abhängigkeit.
-Java-Downloads hinter einem Proxy benötigen passende JVM-Proxy-Properties und
+von Git. Java-Downloads hinter einem Proxy benötigen passende JVM-Proxy-Properties und
 weiterhin gültige CA-Verifikation; niemals TLS- oder Prüfsummenchecks deaktivieren.
 
 ## Starten und spielen
@@ -54,11 +52,11 @@ flutter devices
 flutter run -d <android-device-id>
 ```
 
-Eine installierbare [1.1-Test-APK (72,4 MB)](https://github.com/dev-nemeda/dead-button/raw/refs/heads/download/phone-test-1.1-2026-11-10/DEAD-BUTTON-1.1.0-phone-test.apk)
-liegt im privaten Repository. Auf dem Handy zuerst mit dem berechtigten GitHub-Konto
-anmelden. Android 7.0 oder neuer; universelles Testpaket mit lokaler Debugsignatur,
-kein Play-Release. Der echte Download wurde mit SHA-256 geprüft; Details stehen im
-[Prüfbericht](docs/verification-1.1.md).
+Der aktuelle Prüflauf einschließlich Test-APK und unsigniertem Release-Bundle
+steht im [Prüfbericht zur Erfolgsbedienung](docs/verification-playtest-ux.md).
+Android 7.0 oder neuer; Profile-APKs sind Testpakete mit lokaler Debugsignatur,
+kein Play-Release. Der frühere APK-Download und dessen Transfernachweis bleiben
+im [historischen 1.1-Prüfbericht](docs/verification-1.1.md) dokumentiert.
 
 1. **SPIELEN** öffnet den empfohlenen freigeschalteten Level; ein gespeicherter Lauf
    bietet **FORTSETZEN**. **LEVELS** zeigt Kapitel, Abschlüsse und nächste Aufgabe.
@@ -72,7 +70,9 @@ kein Play-Release. Der echte Download wurde mit SHA-256 geprüft; Details stehen
 6. Nach dem Anwenden laufen PULSE und andere Objekte weiter. Verbrauchte Werkzeuge sind deaktiviert;
    ungültige Ziele und widersprüchliche Effekte verbrauchen nichts.
 7. Die allgemeine Lauf-Pause hält die gesamte Simulation an. **NEUSTART** beginnt
-   den Level neu. Nach Erfolg ist **WEITER** die Hauptaktion; **LEVELS** führt zurück.
+   den Level neu. Nach Erfolg steht **WEITER** rechts anstelle des Neustarts;
+   **LEVELS** links führt zurück. **ERNEUT SPIELEN** bleibt darunter erreichbar.
+   Am Story-Ende und nach DAILY ist **LEVELS** die Hauptaktion.
 
 In **LEVELS** zwischen STORY und INFINITE wechseln. INFINITE schaltet den nächsten
 Raum nach jedem Erfolg frei; „BISHERIGE LEVELS“ öffnet gespeicherte Räume erneut.

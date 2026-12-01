@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "generatorVersion": "g1",
+  "candidateCount": 1000,
+  "validatedLevels": 393,
+  "discardedLevels": 607,
+  "rejectionReasons": {
+    "noSolutionInSearchDomain": 268,
+    "redundant": 339
+  },
+  "validationFailures": 0,
+  "byDifficulty": {
+    "easy": 97,
+    "medium": 89,
+    "hard": 140,
+    "expert": 67
+  },
+  "generationMicros": {
+    "min": 106,
+    "median": 18438,
+    "p95": 89750,
+    "max": 209598,
+    "sum": 28192314
+  },
+  "solverMicros": {
+    "min": 89,
+    "median": 18017,
+    "p95": 88849,
+    "max": 209097,
+    "sum": 27822468
+  },
+  "totalElapsedMicros": 29459355,
+  "simulationSteps": 19657268,
+  "maxCandidateSimulationSteps": 71206,
+  "recurringSolutionPatterns": {
+    "pause": 97,
+    "reset→rewind": 79,
+    "pause→pause→rewind→reset": 33,
+    "rewind": 65,
+    "rewind→reset": 61,
+    "pause→pause": 24,
+    "pause→reset→rewind": 27,
+    "pause→pause→reset→rewind": 7
+  },
+  "note": "Repeated tool-order patterns are reported honestly; they are not all distinct strategies.",
+  "host": {
+    "os": "linux",
+    "dart": "3.13.7 (stable) (Thu Oct 22 14:28:57 2026 -0700) on \"linux_x64\"",
+    "processors": 5,
+    "androidDeviceMeasurement": false
+  }
+}

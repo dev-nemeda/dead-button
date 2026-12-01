@@ -471,12 +471,7 @@ void main() {
       await tester.ensureVisible(find.text('LEVELS'));
       await tester.pump();
       expect(find.text('LEVELS').hitTestable(), findsOneWidget);
-      for (final key in [
-        'primary-game-action',
-        'tool-pause',
-        'tool-rewind',
-        'tool-reset',
-      ]) {
+      for (final key in ['primary-game-action', 'replay-game-action']) {
         await tester.ensureVisible(find.byKey(ValueKey(key)));
         await tester.pump();
         final rect = tester.getRect(find.byKey(ValueKey(key)));

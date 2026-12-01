@@ -7,6 +7,7 @@ import 'package:dead_button/audio/feedback_service.dart';
 import 'package:dead_button/game/engine/dead_button_game.dart';
 import 'package:dead_button/levels/level_catalog.dart';
 import 'package:dead_button/game/simulation/pulse_simulation.dart';
+import 'package:dead_button/screens/levels_screen.dart';
 import 'package:dead_button/settings/app_settings.dart';
 import 'package:dead_button/storage/app_repository.dart';
 import 'package:flame/game.dart';
@@ -15,6 +16,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'support/fixtures.dart';
 import 'support/memory_store.dart';
+import 'support/success_controls.dart';
 
 Future<void> settleRoute(WidgetTester tester) async {
   await tester.pump();
@@ -68,6 +70,7 @@ void main() {
     );
     await tester.pump();
     expect(firstSession.state.status, SimulationStatus.won);
+    expectSuccessControls(tester, hasNext: true);
     await tester.tap(find.text('WEITER'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 16));
@@ -98,6 +101,74 @@ void main() {
     expect(reloaded.runForLevel(catalog.levels[1].id)?['tick'], nextTick);
     expect(tester.takeException(), isNull);
   });
+
+  for (final theme in [AppThemeMode.light, AppThemeMode.dark]) {
+    testWidgets('last Story room offers levels and replay in ${theme.name}', (
+      tester,
+    ) async {
+      final catalog = screenCatalog();
+      final controller = screenController(catalog);
+      addTearDown(controller.dispose);
+      await controller.updateSettings(
+        controller.settings.copyWith(theme: theme, reduceMotion: true),
+      );
+      for (final level in catalog.levels.take(catalog.levels.length - 1)) {
+        await controller.completeLevel(level.id);
+      }
+      await tester.pumpWidget(
+        DeadButtonApp(
+          controller: controller,
+          level: catalog.levels.first,
+          catalog: catalog,
+        ),
+      );
+      await tester.tap(find.text('SPIELEN'));
+      await settleRoute(tester);
+      final game = tester
+          .widget<GameWidget<DeadButtonGame>>(
+            find.byType(GameWidget<DeadButtonGame>),
+          )
+          .game!;
+      game.pauseEngine();
+      final session = game.session..startOrResume();
+      final last = catalog.levels.last;
+      expect(session.simulation.level.id, last.id);
+      await tester.pump(const Duration(seconds: 3));
+      session.advance(0);
+      for (final action in last.solution!.actions) {
+        session.simulation.schedule(action);
+      }
+      session.advance(last.solution!.maxTicks / 60 / session.playbackRate);
+      await tester.pump();
+      expect(session.state.status, SimulationStatus.won);
+      expectSuccessControls(tester, hasNext: false);
+      await tester.ensureVisible(
+        find.byKey(const ValueKey('replay-game-action')),
+      );
+      await tester.tap(find.byKey(const ValueKey('replay-game-action')));
+      await tester.pump();
+      expect(session.state.status, SimulationStatus.ready);
+      expect(find.byKey(const ValueKey('tool-pause')), findsOneWidget);
+      expect(controller.progress.completed, contains(last.id));
+      session.startOrResume();
+      await tester.pump(const Duration(seconds: 3));
+      session.advance(0);
+      for (final action in last.solution!.actions) {
+        session.simulation.schedule(action);
+      }
+      session.advance(last.solution!.maxTicks / 60 / session.playbackRate);
+      await tester.pump();
+      expect(session.state.status, SimulationStatus.won);
+      await tester.ensureVisible(
+        find.byKey(const ValueKey('primary-game-action')),
+      );
+      await tester.tap(find.byKey(const ValueKey('primary-game-action')));
+      await settleRoute(tester);
+      expect(find.byType(LevelsScreen), findsOneWidget);
+      expect(find.byType(GameWidget<DeadButtonGame>), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+  }
 
   testWidgets(
     'campaign shows every chapter with only the first room unlocked',

@@ -75,9 +75,11 @@ DAILY eine einzelne Karte. Seed-/Versionsdetails stehen in der Hilfe, damit die
 Spielfläche groß bleibt. Fehler bieten Wiederholen, begrenzte Generierung zeigt
 einen Ladezustand, Reduce Motion ersetzt den animierten Loader durch ein Symbol.
 
-Nach einem Erfolg ersetzt WEITER den Start-/Neustart-Hauptbutton. Erneutspielen
-bleibt als sekundäres Icon, LEVELS als untere Rückkehraktion erreichbar. Ein
-abbrechbarer Countdown, 70-%-Tempo und angehaltene Zielwahl lösen das im
+Nach einem Erfolg steht WEITER als gefüllte Hauptaktion rechts an der bisherigen
+Neustart-Position. LEVELS steht links als tonale Rückkehraktion; ERNEUT SPIELEN
+ist darunter eine getrennte Textaktion. Die dann wirkungslosen Werkzeugbuttons
+werden ausgeblendet. Am Story-Ende und nach DAILY führt die Hauptaktion zu LEVELS.
+Ein abbrechbarer Countdown, 70-%-Tempo und angehaltene Zielwahl lösen das im
 Handytest berichtete gleichzeitige Auswählen/Zielen. Originaltempo bleibt wählbar.
 Dies verändert den Session-Zeitfluss, nicht Werkzeugdauer oder Physik in Ticks.
 Die Werkzeuge bleiben lesbar, Objekte besitzen mindestens 48 dp Treffflächen.
@@ -86,3 +88,6 @@ Zusätzliche Widgettests prüfen die Modi und Erfolgsaktionen bei 320×568 und
 568×320, Schriftfaktor 1.8 und 24 dp Systemleisten. Betrachtete Headless-Bilder
 belegen Layoutzustände; native Aufnahmen und Geräteabnahme werden im
 [1.1-Prüfbericht](docs/verification-1.1.md) getrennt ausgewiesen.
+
+Die zusätzliche Prüfung nach dem Handyfeedback ist im
+[Prüfbericht zur Erfolgsbedienung](docs/verification-playtest-ux.md) dokumentiert.

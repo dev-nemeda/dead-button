@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-01",
+  "baseCommit": "bfcbd2f4f06d630d77bd6a5d0c6958db7fe4a5a6",
+  "applicationId": "ch.nemeda.deadbutton",
+  "versionName": "1.1.0",
+  "versionCode": 110,
+  "minSdk": 24,
+  "targetSdk": 36,
+  "flutter": "3.47.9",
+  "dart": "3.13.7",
+  "jdk": "21.0.13.1+2",
+  "buildTools": "36.0.0",
+  "sourceScreenSha256": "c726c45aa8c19efbb20cf27c935f4c4c7a9bab6c42ffb661c000262d4bccf07e",
+  "artifacts": [
+    {
+      "kind": "profile-test-apk",
+      "path": "build/app/outputs/flutter-apk/app-profile.apk",
+      "bytes": 89129202,
+      "sha256": "12f329dcbdd66741357bea4a43d80333f09cccf536fb003141eb7e2a0719d207"
+    },
+    {
+      "kind": "unsigned-release-aab",
+      "path": "build/app/outputs/bundle/release/app-release.aab",
+      "bytes": 51739502,
+      "sha256": "cb5e9b44feea5b811609f47265125b01888e20812df07383efcea7e0ad96a376"
+    }
+  ],
+  "apkSigning": "External Android Debug test certificate; never for production",
+  "releaseSigning": "Unsigned; no key generated or production signing performed",
+  "bundletool": {
+    "version": "1.18.3",
+    "validateExitCode": 0,
+    "manifestCheckExitCode": 0
+  },
+  "zipalign": {
+    "pageSizeKilobytes": 16,
+    "exitCode": 0
+  },
+  "staticElfAlignment": {
+    "librariesChecked": 8,
+    "exitCode": 0,
+    "runtime16KBChecked": false
+  },
+  "downloadZip": {
+    "path": "build/distributions/DEAD-BUTTON-1.1.0-playtest.zip",
+    "bytes": 34891356,
+    "sha256": "d3da31a0adeeec4ca7802bd561b296298658b816aa245a0722115f0d6a3c313d",
+    "crcCheckPassed": true,
+    "containedApkSha256MatchesBuiltArtifact": true,
+    "phoneDownloadTested": false
+  }
+}
