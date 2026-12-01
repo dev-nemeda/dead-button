@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="flutter.dead_button.snapshot">{&quot;schemaVersion&quot;:2,&quot;settings&quot;:{&quot;theme&quot;:&quot;system&quot;,&quot;music&quot;:true,&quot;soundEffects&quot;:true,&quot;haptics&quot;:true,&quot;reduceMotion&quot;:false,&quot;inputMode&quot;:&quot;hybrid&quot;,&quot;tempo&quot;:&quot;calm&quot;},&quot;completed&quot;:[&quot;first_contact&quot;],&quot;unlocked&quot;:[&quot;first_contact&quot;,&quot;level_02&quot;],&quot;currentLevelId&quot;:&quot;first_contact&quot;,&quot;activeRun&quot;:null}</string>
+</map>

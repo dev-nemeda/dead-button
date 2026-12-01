@@ -1,0 +1,7 @@
+Starting: Intent { cmp=ch.nemeda.deadbutton/dev.nemeda.deadbutton.MainActivity }
+Status: ok
+Activity: ch.nemeda.deadbutton/dev.nemeda.deadbutton.MainActivity
+ThisTime: 4634
+TotalTime: 4634
+WaitTime: 4742
+Complete

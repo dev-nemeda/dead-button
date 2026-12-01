@@ -1,0 +1,9 @@
+type= raw events
+count= 7
+speed= 1.0
+start data >>
+Tap(444, 655)
+UserWait(500)
+Tap(210, 655)
+UserWait(5200)
+Tap(85, 713)

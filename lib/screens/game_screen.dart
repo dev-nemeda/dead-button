@@ -208,7 +208,7 @@ class _GameScreenState extends State<GameScreen>
                 ],
                 const SizedBox(height: 16),
                 const Text(
-                  'Ein eingefrorenes Objekt nimmt bis zum Ende des Countdowns kein weiteres Werkzeug an. Ungültige Aktionen kosten keinen Einsatz. ANHALTEN pausiert den ganzen Lauf.',
+                  'Solange PAUSE wirkt, nimmt dieses Objekt kein weiteres Werkzeug an. Ungültige Aktionen kosten keinen Einsatz. ANHALTEN pausiert den ganzen Lauf.',
                 ),
               ],
             ),
@@ -259,7 +259,9 @@ class _GameScreenState extends State<GameScreen>
       SimulationStatus.won =>
         widget.generatedRun?.mode == GeneratedMode.daily
             ? 'Morgen wartet die nächste Aufgabe. Du kannst diesen Raum erneut spielen.'
-            : 'Gut getimt. Der nächste Raum wartet.',
+            : _hasNextRoom
+            ? 'Gut getimt. Der nächste Raum wartet.'
+            : 'Raum geschafft. Wähle LEVELS oder spiele erneut.',
       SimulationStatus.lost =>
         'Weg blockiert. Versuche einen anderen Zeitpunkt.',
     };
@@ -274,6 +276,11 @@ class _GameScreenState extends State<GameScreen>
         ? 'INFINITE ${run.index} · ${run.challenge.difficulty.label}'
         : 'DAILY · ${run.date}';
   }
+
+  bool get _hasNextRoom =>
+      widget.generatedRun?.mode == GeneratedMode.infinite ||
+      (widget.generatedRun == null &&
+          widget.catalog?.after(widget.level.id) != null);
 
   Future<void> _nextGenerated() async {
     final run = widget.generatedRun;
@@ -701,14 +708,11 @@ class _GameScreenState extends State<GameScreen>
     final terminal =
         state.status == SimulationStatus.won ||
         state.status == SimulationStatus.lost;
-    final next = widget.catalog?.after(widget.level.id);
     final generated = widget.generatedRun;
     final modes = widget.modeController;
     final nextBusy = _openingNext || (modes?.busy ?? false);
     final won = state.status == SimulationStatus.won;
-    final hasNext =
-        generated?.mode == GeneratedMode.infinite ||
-        (generated == null && next != null);
+    final hasNext = _hasNextRoom;
     final label = won
         ? hasNext
               ? 'WEITER'
@@ -739,6 +743,17 @@ class _GameScreenState extends State<GameScreen>
       primaryAction = _session.startOrResume;
       primaryIcon = Icons.play_arrow_rounded;
     }
+    final actionStyle = FilledButton.styleFrom(
+      padding: EdgeInsets.symmetric(horizontal: won ? 8 : 12, vertical: 12),
+      minimumSize: const Size(48, 48),
+    );
+    final primaryButton = FilledButton.icon(
+      key: const ValueKey('primary-game-action'),
+      style: actionStyle,
+      onPressed: primaryAction,
+      icon: Icon(primaryIcon),
+      label: Text(label, textAlign: TextAlign.center),
+    );
     return Material(
       color: theme.colorScheme.surfaceContainerLow,
       child: Padding(
@@ -752,43 +767,64 @@ class _GameScreenState extends State<GameScreen>
               children: [
                 Row(
                   children: [
-                    Expanded(
-                      child: FilledButton.icon(
-                        key: const ValueKey('primary-game-action'),
-                        style: FilledButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 12,
+                    if (won && hasNext) ...[
+                      Expanded(
+                        child: FilledButton.tonalIcon(
+                          key: const ValueKey('success-levels-action'),
+                          style: actionStyle,
+                          onPressed: _showLevels,
+                          icon: const Icon(Icons.grid_view_rounded),
+                          label: const Text(
+                            'LEVELS',
+                            textAlign: TextAlign.center,
                           ),
-                          minimumSize: const Size(48, 48),
                         ),
-                        onPressed: primaryAction,
-                        icon: Icon(primaryIcon),
-                        label: Text(label, textAlign: TextAlign.center),
                       ),
+                      const SizedBox(width: 8),
+                    ],
+                    Expanded(
+                      child: won && !hasNext
+                          ? KeyedSubtree(
+                              key: const ValueKey('success-levels-action'),
+                              child: primaryButton,
+                            )
+                          : primaryButton,
                     ),
-                    const SizedBox(width: 8),
-                    IconButton.filledTonal(
-                      tooltip: won ? 'Erneut spielen' : 'Neustart',
-                      onPressed: nextBusy || _nextRequested
-                          ? null
-                          : _session.restart,
-                      icon: const Icon(Icons.restart_alt_rounded),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                Row(
-                  children: [
-                    for (final tool in GameTool.values) ...[
-                      if (tool != GameTool.values.first)
-                        const SizedBox(width: 8),
-                      Expanded(child: _toolButton(tool)),
+                    if (!won) ...[
+                      const SizedBox(width: 8),
+                      IconButton.filledTonal(
+                        tooltip: 'Neustart',
+                        onPressed: nextBusy || _nextRequested
+                            ? null
+                            : _session.restart,
+                        icon: const Icon(Icons.restart_alt_rounded),
+                      ),
                     ],
                   ],
                 ),
-                if (state.status == SimulationStatus.won) ...[
-                  const SizedBox(height: 4),
+                const SizedBox(height: 8),
+                if (!won)
+                  Row(
+                    children: [
+                      for (final tool in GameTool.values) ...[
+                        if (tool != GameTool.values.first)
+                          const SizedBox(width: 8),
+                        Expanded(child: _toolButton(tool)),
+                      ],
+                    ],
+                  ),
+                if (won) ...[
+                  TextButton.icon(
+                    key: const ValueKey('replay-game-action'),
+                    style: TextButton.styleFrom(
+                      minimumSize: const Size(48, 48),
+                    ),
+                    onPressed: nextBusy || _nextRequested
+                        ? null
+                        : _session.restart,
+                    icon: const Icon(Icons.replay_rounded),
+                    label: const Text('ERNEUT SPIELEN'),
+                  ),
                   if (generated != null) ...[
                     if (nextBusy)
                       const ModeLoading(
@@ -802,12 +838,6 @@ class _GameScreenState extends State<GameScreen>
                             : () => unawaited(_nextGenerated()),
                       ),
                   ],
-                  if (hasNext)
-                    TextButton.icon(
-                      onPressed: _showLevels,
-                      icon: const Icon(Icons.grid_view_rounded),
-                      label: const Text('LEVELS'),
-                    ),
                 ],
               ],
             ),

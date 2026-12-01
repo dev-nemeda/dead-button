@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-01",
+  "platform": "Android 7.0 / API 24 AOSP x86_64",
+  "displayPixels": [
+    480,
+    800
+  ],
+  "displayDensityDpi": 160,
+  "theme": "System / Light",
+  "hardwareAcceleration": false,
+  "install": {
+    "command": "adb install --no-streaming -r build/app/outputs/flutter-apk/app-profile.apk",
+    "result": "Success"
+  },
+  "launch": {
+    "activity": "ch.nemeda.deadbutton/dev.nemeda.deadbutton.MainActivity",
+    "result": "Status: ok"
+  },
+  "checks": {
+    "firstStoryRoomWonUsingNativeTouch": "passed",
+    "toolSelectionFreezesWorld": "observed in screenshot; automated coverage also passed",
+    "successActionsVisibleWithoutUnusedTools": "passed",
+    "nextOpensSecondStoryRoom": "passed",
+    "firstCompletionPersistsAfterForceStopAndRelaunch": "passed",
+    "nativeReplayAndSuccessLevelsButtons": "not separately tested; automated navigation tests passed",
+    "androidSystemBack": "not confirmed by screenshots; native verification remains open",
+    "nativeDarkLargeTextDailyAndFinalStory": "not tested; automated coverage passed"
+  },
+  "seededVictoryFixture": false,
+  "productionSigning": false,
+  "limitations": [
+    "No physical device test",
+    "No 60 FPS measurement",
+    "No 16 KB runtime test",
+    "No phone download test of the new ZIP"
+  ],
+  "review": {
+    "code": "No material regression. Final-room copy and actual end-of-story Levels navigation assertion corrected.",
+    "screenshots": "Independent review of home, ready, selected-tool, success at 480x800 Light found no visible defect."
+  }
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "kind": "apk",
+    "checkedJsonFiles": 369,
+    "allBytesIdenticalToSource": true
+  },
+  {
+    "kind": "aab",
+    "checkedJsonFiles": 369,
+    "allBytesIdenticalToSource": true
+  }
+]

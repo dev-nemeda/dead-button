@@ -1,0 +1,17 @@
+{
+  "attempts": 1029,
+  "accepted": 366,
+  "rejected": {
+    "noSolutionInSearchDomain": 428,
+    "redundant": 235
+  },
+  "elapsedMicros": 41186365,
+  "generatorVersion": "g1",
+  "verificationOnly": true,
+  "fallbacks": {
+    "easy": 32,
+    "medium": 32,
+    "hard": 32,
+    "expert": 32
+  }
+}
